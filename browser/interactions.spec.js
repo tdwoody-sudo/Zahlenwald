@@ -135,3 +135,55 @@ test("help levels, analogy and equality with empty communities", async ({ page }
   await press(page, "Gleich viele");
   await expect(page.getByText("Beide Gemeinschaften haben gleich viele Lumis.")).toBeVisible();
 });
+
+test("book uses its six recordings and falls back when a clip is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.mediaStarted = [];
+    document.addEventListener("playing", event => {
+      if (event.target instanceof HTMLAudioElement) window.mediaStarted.push(event.target.currentSrc);
+    }, true);
+    // Detached Audio elements do not bubble through the document.
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      return play.call(this).then(() => { window.mediaStarted.push(this.currentSrc); });
+    };
+  });
+  await seed(page, { luna: ["count-field", [4, 0]], amelia: ["count-field", [3, 0]] });
+  await page.evaluate(() => {
+    const key = "zahlenwald-v2";
+    const data = JSON.parse(localStorage.getItem(key));
+    for (const profile of Object.values(data.profiles)) {
+      profile.voice = true;
+      profile.story.seen = profile.story.seen.filter(value => value !== "book");
+    }
+    localStorage.setItem(key, JSON.stringify(data));
+  });
+  await page.reload();
+  for (const [label, guide] of [["Luna", "lottel"], ["Amelia", "yoto"]]) {
+    await start(page, label);
+    await press(page, "Zauberbuch");
+    for (let i = 1; i <= 3; i++) {
+      const expected = `book_${guide}_0${i}_v1.mp3`;
+      await expect.poll(() => page.evaluate(file => window.mediaStarted.some(url => url.endsWith(file)), expected)).toBe(true);
+      await press(page, "Weiter");
+    }
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await press(page, "Schließen");
+    await press(page, "Menü");
+    await press(page, "Zur Figurenauswahl");
+  }
+
+  await page.evaluate(() => {
+    const key = "zahlenwald-v2";
+    const data = JSON.parse(localStorage.getItem(key));
+    data.profiles.luna.story.seen = data.profiles.luna.story.seen.filter(value => value !== "book");
+    localStorage.setItem(key, JSON.stringify(data));
+  });
+  await page.reload();
+  await page.route("**/book_lottel_01_v1.mp3", route => route.fulfill({ status: 404 }));
+  await start(page, "Luna");
+  await press(page, "Zauberbuch");
+  await expect(page.locator(".caption .comic-word-visible").first()).toBeVisible();
+  await press(page, "Weiter");
+  await expect.poll(() => page.evaluate(() => window.mediaStarted.some(url => url.endsWith("book_lottel_02_v1.mp3")))).toBe(true);
+});
