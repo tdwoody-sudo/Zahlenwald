@@ -4,6 +4,8 @@ Grundlage sind die am 6. Dezember 2026 aus Drive gelesenen Dokumente 00–06 und
 
 ## Prüfumfang und Nachweise
 
+GitHub Actions hat den Prüfstand `369f112` mit **43 Node-Tests und 24 Chromium-Tests** erfolgreich geprüft. Die 24 Browser-Tests umfassen acht Desktop-Teilmengen der Parametermatrix und 16 Kapitel- und Interaktionstests verteilt auf Desktop und emuliertes Touch. Die acht Wiederholungen der vollständigen Parametermatrix auf dem Touch-Projekt sind bewusst aus der Suite ausgenommen. [Testlauf](https://github.com/tdwoody-sudo/Zahlenwald/actions/runs/47705151756) · [Screenshots und Ergebnisdateien](https://github.com/tdwoody-sudo/Zahlenwald/actions/runs/47705151756/artifacts/16010948683)
+
 - 1.638 zulässige Kombinationen bei der Obergrenze 10 einschließlich früher Familien mit eigenem Limit 5. 7.245 Modellfälle über alle ganzzahligen Obergrenzen 1–10 einschließlich wiederkehrender Tupel in anderen Zahlenräumen. Der Modelltest prüft vollständige Domänen, Zustandsübergänge, Lösungswerte, Alternativen bei Zerlegung, Überauswahl bei Reisen, Zurücklegen und Duplikatsperre.
 - Die Parameter-Browsermatrix nutzt gespeicherte Aufgaben als reproduzierbare Startzustände und löst die Aufgaben über die Bedienelemente der regulären Seite. Sie verwendet DOM-Klicks und die reguläre Formularübermittlung. Grafiken, Audiodateien und Schrift sind nur in dieser Massenprüfung blockiert. Die Kapitel- und Interaktionssuite nutzt zusätzlich echte Browseraktionen, einschließlich Maus, Tastatur und emuliertem Touch.
 - Die Kapitelprüfung schreibt pro Familie Start- und Erfolgs-Screenshot sowie die gelöste konkrete Instanz als `familieninteraktionen.json`. Die Tests prüfen den Kapitelabschluss für Luna und Amelia einschließlich F01 und F03.
