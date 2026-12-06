@@ -347,3 +347,16 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   }
   .groups:has(.wagon) .wagon { min-height: 113px; }
 }
+
+.companion-dialogue .caption {
+  max-width: min(94%, 660px);
+  max-height: 48dvh;
+  overflow: auto;
+  margin: 0;
+  padding: 3px 8px;
+  color: #482d16;
+  font: clamp(16px, 2.2vw, 21px)/1.4 Georgia, serif;
+  border: solid transparent;
+  border-width: 13px 17px;
+  border-image: url(assets/ast.webp) 112 fill stretch;
+}

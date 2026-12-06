@@ -1,0 +1,128 @@
+Profil	Ereignis	Seite	Zeile	Darstellung	Bild	Dialog-ID	Aufnahme	Sprecher	Text
+luna	intro	1	1	Geschichtenbuch	C-L01	C-L01.01.LUNA.v1	assets/audio/voices/de/intro/c_l01_01_luna_v1.mp3	Luna	Was bist du denn für ein süßes kleines Wesen?
+luna	intro	1	2	Geschichtenbuch	C-L01	C-L01.02.LOTTEL.v1	assets/audio/voices/de/intro/c_l01_02_lottel_v1.mp3	Lottel	Ich bin Lottel! Ein ganz hervorragender Schwimmer! Oh … huch! Da war ein Stein.
+luna	intro	1	3	Geschichtenbuch	C-L01	C-L01.03.LUNA.v1	assets/audio/voices/de/intro/c_l01_03_luna_v1.mp3	Luna	Du kannst sprechen?!
+luna	intro	1	4	Geschichtenbuch	C-L01	C-L01.04.LOTTEL.v1	assets/audio/voices/de/intro/c_l01_04_lottel_v1.mp3	Lottel	Natürlich! Unter Wasser hört man mich nur so schlecht. Hihi!
+luna	intro	2	1	Geschichtenbuch	C-L02	C-L02.01.LOTTEL.v1	assets/audio/voices/de/intro/c_l02_01_lottel_v1.mp3	Lottel	Weißt du, Luna, viele meiner kleinen Freunde haben ihr Zuhause verloren. Die Wälder brauchen unsere Hilfe.
+luna	intro	2	2	Geschichtenbuch	C-L02	C-L02.02.LUNA.v1	assets/audio/voices/de/intro/c_l02_02_luna_v1.mp3	Luna	Die Armen! Können wir ihnen nicht helfen?
+luna	intro	2	3	Geschichtenbuch	C-L02	C-L02.03.LOTTEL.v1	assets/audio/voices/de/intro/c_l02_03_lottel_v1.mp3	Lottel	Deshalb habe ich dich gesucht. Der Wald hat dich ausgewählt. Aber helfen musst du nur, wenn du es selbst möchtest.
+luna	intro	2	4	Geschichtenbuch	C-L02	C-L02.04.LUNA.v1	assets/audio/voices/de/intro/c_l02_04_luna_v1.mp3	Luna	Natürlich möchte ich helfen!
+luna	intro	3	1	Geschichtenbuch	C-L03	C-L03.01.LOTTEL.v1	assets/audio/voices/de/intro/c_l03_01_lottel_v1.mp3	Lottel	Wenn wir uns verbinden, können wir gemeinsam die Magie des Waldes wirken.
+luna	intro	3	2	Geschichtenbuch	C-L03	C-L03.02.LUNA.v1	assets/audio/voices/de/intro/c_l03_02_luna_v1.mp3	Luna	Aber ich weiß doch gar nicht, wie man zaubert!
+luna	intro	3	3	Geschichtenbuch	C-L03	C-L03.03.LOTTEL.v1	assets/audio/voices/de/intro/c_l03_03_lottel_v1.mp3	Lottel	Das macht nichts! Als ich schwimmen lernte, bin ich auch ständig irgendwo angestoßen. Wir lernen einfach zusammen!
+luna	intro	4	1	Geschichtenbuch	C-L04	C-L04.01.LOTTEL.v1	assets/audio/voices/de/intro/c_l04_01_lottel_v1.mp3	Lottel	Komm, Luna! Ich zeige dir den magischen Wald. Dort gibt es die wunderbarsten Teiche! Ähm … und natürlich meine Freunde.
+luna	intro	4	2	Geschichtenbuch	C-L04	C-L04.02.LUNA.v1	assets/audio/voices/de/intro/c_l04_02_luna_v1.mp3	Luna	Bleibst du bei mir?
+luna	intro	4	3	Geschichtenbuch	C-L04	C-L04.03.LOTTEL.v1	assets/audio/voices/de/intro/c_l04_03_lottel_v1.mp3	Lottel	Immer! Und wenn wir einen Teich finden, machen wir eine kleine Badepause. Versprochen?
+luna	I01	1	1	Geschichtenbuch	C-N01	I01.LUNA.STORY01.v1	assets/audio/p1/i01_luna_story01_v1.mp3	Luna	Oh, wer bist du denn?
+luna	I01	1	2	Geschichtenbuch	C-N01	I01.LOTTEL.STORY02.v1	assets/audio/p1/i01_lottel_story02_v1.mp3	Lottel	Das ist ein Lumis. Lumis gehören zum Volk der Numari. Er sagt, dass er seine Freunde vermisst.
+luna	I01	1	3	Geschichtenbuch	C-N01	I01.LUNA.STORY03.v1	assets/audio/p1/i01_luna_story03_v1.mp3	Luna	Du kannst ihn verstehen?
+luna	I01	1	4	Geschichtenbuch	C-N01	I01.LOTTEL.STORY04.v1	assets/audio/p1/i01_lottel_story04_v1.mp3	Lottel	Natürlich! Ich verstehe die Sprache der Lebewesen. Lernen wir die Lumis erst einmal kennen.
+luna	I01	1	5	Geschichtenbuch	C-N01	I01.LUNA.STORY05.v1	assets/audio/p1/i01_luna_story05_v1.mp3	Luna	Hallo, kleiner Lumis! Ich bin Luna.
+luna	I02	1	1	Begleiterdialog auf der Lichtung		I02.LUNA.STORY01.v1	assets/audio/p1/i02_luna_story01_v1.mp3	Luna	Huch! Die kleinen Lumis laufen ja überall herum!
+luna	I02	2	1	Begleiterdialog auf der Lichtung		I02.LOTTEL.STORY02.v1	assets/audio/p1/i02_lottel_story02_v1.mp3	Lottel	Oh ja! Fast so durcheinander wie ich beim Schwimmen.
+luna	I02	3	1	Begleiterdialog auf der Lichtung		I02.LUNA.STORY03.v1	assets/audio/p1/i02_luna_story03_v1.mp3	Luna	Wie soll ich sie denn alle zählen?
+luna	I02	4	1	Begleiterdialog auf der Lichtung		I02.LOTTEL.STORY04.v1	assets/audio/p1/i02_lottel_story04_v1.mp3	Lottel	Schau! Die Lumis zeigen uns eine Ordnung. Wenn fünf zusammenstehen, können wir die anderen leichter erkennen.
+luna	I03	1	1	Begleiterdialog auf der Lichtung		I03.LUNA.STORY01.v1	assets/audio/p1/i03_luna_story01_v1.mp3	Luna	Warum gehen die kleinen Lumis auseinander?
+luna	I03	2	1	Begleiterdialog auf der Lichtung		I03.LOTTEL.STORY02.v1	assets/audio/p1/i03_lottel_story02_v1.mp3	Lottel	Manche mögen die Sonne, andere lieber den Schatten. Ich würde natürlich den Teich nehmen!
+luna	I03	3	1	Begleiterdialog auf der Lichtung		I03.LUNA.STORY03.v1	assets/audio/p1/i03_luna_story03_v1.mp3	Luna	Sind es denn immer noch genauso viele?
+luna	I03	4	1	Begleiterdialog auf der Lichtung		I03.LOTTEL.STORY04.v1	assets/audio/p1/i03_lottel_story04_v1.mp3	Lottel	Finden wir es heraus. Sie sind ja alle noch hier.
+luna	I04	1	1	Geschichtenbuch	C-R01	I04.LUNA.STORY01.v1	assets/audio/p1/i04_luna_story01_v1.mp3	Luna	Lottel, denkt der kleine Lumis noch an seine Freunde?
+luna	I04	1	2	Geschichtenbuch	C-R01	I04.LOTTEL.STORY02.v1	assets/audio/p1/i04_lottel_story02_v1.mp3	Lottel	Ja. Sie sind noch in einem Wald, in dem sie kein sicheres Zuhause mehr haben.
+luna	I04	1	3	Geschichtenbuch	C-R01	I04.LUNA.STORY03.v1	assets/audio/p1/i04_luna_story03_v1.mp3	Luna	Können wir sie nicht endlich zu uns holen?
+luna	I04	2	1	Geschichtenbuch	C-R02	I04.LOTTEL.STORY04.v1	assets/audio/p1/i04_lottel_story04_v1.mp3	Lottel	Jetzt können wir es versuchen! Gib mir deine Hand. Gemeinsam wirken wir den Rettungszauber.
+luna	I04	2	2	Geschichtenbuch	C-R02	I04.LUNA.STORY05.v1	assets/audio/p1/i04_luna_story05_v1.mp3	Luna	Kommt zu uns, kleine Lumis!
+luna	F01	1	1	Begleiterdialog auf der Lichtung		ADAPT.LOTTEL.F01.v1	assets/audio/p1/adapt_lottel_f01_v1.mp3	Lottel	Juhu! Der Rettungszauber gehört jetzt zu deiner Magie.
+luna	I05	1	1	Begleiterdialog auf der Lichtung		I05.LUNA.STORY01.v1	assets/audio/p1/i05_luna_story01_v1.mp3	Luna	Schau mal, Lottel! Es kommen immer mehr!
+luna	I05	2	1	Begleiterdialog auf der Lichtung		I05.LOTTEL.STORY02.v1	assets/audio/p1/i05_lottel_story02_v1.mp3	Lottel	Bald brauche ich eine größere Willkommensrede. Oder eine kleinere, damit ich sie mir merken kann.
+luna	I05	3	1	Begleiterdialog auf der Lichtung		I05.LUNA.STORY03.v1	assets/audio/p1/i05_luna_story03_v1.mp3	Luna	Ist es eigentlich wichtig, welche Gruppe zuerst kommt?
+luna	I05	4	1	Begleiterdialog auf der Lichtung		I05.LOTTEL.STORY04.v1	assets/audio/p1/i05_lottel_story04_v1.mp3	Lottel	Probieren wir es aus!
+luna	I06	1	1	Geschichtenbuch	C-S01	I06.LUNA.STORY01.v1	assets/audio/p1/i06_luna_story01_v1.mp3	Luna	Was erzählen die kleinen Lumis denn?
+luna	I06	1	2	Geschichtenbuch	C-S01	I06.LOTTEL.STORY02.v1	assets/audio/p1/i06_lottel_story02_v1.mp3	Lottel	Einige möchten weiterziehen und ein neues Zuhause finden.
+luna	I06	2	1	Geschichtenbuch	C-S02	I06.LUNA.STORY03.v1	assets/audio/p1/i06_luna_story03_v1.mp3	Luna	Aber wir haben sie doch gerade erst gerettet!
+luna	I06	3	1	Geschichtenbuch	C-S03	I06.LOTTEL.STORY04.v1	assets/audio/p1/i06_lottel_story04_v1.mp3	Lottel	Keine Sorge. Sie bleiben im magischen Wald. Sie möchten nur einen anderen Teil davon kennenlernen.
+luna	I06	3	2	Geschichtenbuch	C-S03	I06.LUNA.STORY05.v1	assets/audio/p1/i06_luna_story05_v1.mp3	Luna	Dann helfen wir ihnen bei ihrer Reise!
+luna	I06	4	1	Geschichtenbuch	C-S04	I06.LOTTEL.STORY06.v1	assets/audio/p1/i06_lottel_story06_v1.mp3	Lottel	Genau. Versammle zuerst alle, die mitreisen möchten, auf der Reiselichtung. Dann öffnen wir gemeinsam das Lichttor.
+luna	F03	1	1	Begleiterdialog auf der Lichtung		ADAPT.LOTTEL.F03.v1	assets/audio/p1/adapt_lottel_f03_v1.mp3	Lottel	Jetzt kannst du auch den Reisezauber wirken!
+luna	I07	1	1	Begleiterdialog auf der Lichtung		I07.LUNA.STORY01.v1	assets/audio/p1/i07_luna_story01_v1.mp3	Luna	Die Lumis warten auf jemanden!
+luna	I07	2	1	Begleiterdialog auf der Lichtung		I07.LOTTEL.STORY02.v1	assets/audio/p1/i07_lottel_story02_v1.mp3	Lottel	Ja! Sie haben noch Platz für weitere Freunde.
+luna	I07	3	1	Begleiterdialog auf der Lichtung		I07.LUNA.STORY03.v1	assets/audio/p1/i07_luna_story03_v1.mp3	Luna	Aber wie viele fehlen denn?
+luna	I07	4	1	Begleiterdialog auf der Lichtung		I07.LOTTEL.STORY04.v1	assets/audio/p1/i07_lottel_story04_v1.mp3	Lottel	Wir wissen, wie viele schon da sind. Und wir wissen, wie viele es werden sollen. Den Rest finden wir gemeinsam heraus.
+luna	I08	1	1	Begleiterdialog auf der Lichtung		I08.LUNA.STORY01.v1	assets/audio/p1/i08_luna_story01_v1.mp3	Luna	Diese Gruppe sieht viel größer aus!
+luna	I08	2	1	Begleiterdialog auf der Lichtung		I08.LOTTEL.STORY02.v1	assets/audio/p1/i08_lottel_story02_v1.mp3	Lottel	Vielleicht stehen sie nur weiter auseinander. Wollen wir genauer hinschauen?
+luna	I08	3	1	Begleiterdialog auf der Lichtung		I08.LUNA.STORY03.v1	assets/audio/p1/i08_luna_story03_v1.mp3	Luna	Wir könnten jedem Lumis einen Freund aus der anderen Gruppe zuordnen.
+luna	I08	4	1	Begleiterdialog auf der Lichtung		I08.LOTTEL.STORY04.v1	assets/audio/p1/i08_lottel_story04_v1.mp3	Lottel	Gute Idee! Dann sehen wir, ob welche übrig bleiben.
+luna	I09	1	1	Geschichtenbuch	C-F01	I09.LUNA.STORY01.v1	assets/audio/p1/i09_luna_story01_v1.mp3	Luna	Lottel! Warum leuchtet denn plötzlich der ganze Wald?
+luna	I09	1	2	Geschichtenbuch	C-F01	I09.LOTTEL.STORY02.v1	assets/audio/p1/i09_lottel_story02_v1.mp3	Lottel	Die Lumis möchten mit uns feiern. Sie freuen sich, dass wir ihnen geholfen haben.
+luna	I09	1	3	Geschichtenbuch	C-F01	I09.LUNA.STORY03.v1	assets/audio/p1/i09_luna_story03_v1.mp3	Luna	Als wir angekommen sind, war hier fast niemand.
+luna	I09	1	4	Geschichtenbuch	C-F01	I09.LOTTEL.STORY04.v1	assets/audio/p1/i09_lottel_story04_v1.mp3	Lottel	Und jetzt schau mal! Viele kleine Wesen können gemeinsam etwas ganz Großes bewirken.
+luna	I09	1	5	Geschichtenbuch	C-F01	I09.LUNA.STORY05.v1	assets/audio/p1/i09_luna_story05_v1.mp3	Luna	Ich bin froh, dass ich dich gefunden habe.
+luna	I09	1	6	Geschichtenbuch	C-F01	I09.LOTTEL.STORY06.v1	assets/audio/p1/i09_lottel_story06_v1.mp3	Lottel	Ich auch, Luna. Ich auch. Und jetzt … gibt es hier irgendwo einen Festteich?
+luna	book	1	1	Geschichtenbuch	C-B01	BOOK.LOTTEL.01.v1	assets/audio/p1/book_lottel_01_v1.mp3	Lottel	Oh, das ist dein Zauberzahlenbuch! Es bewahrt die Zahlen und Zauber, die wir entdecken.
+luna	book	2	1	Geschichtenbuch	C-B02	BOOK.LOTTEL.02.v1	assets/audio/p1/book_lottel_02_v1.mp3	Lottel	Schau, die Tinte bewegt sich! Wenn sich die Mengen verändern, verändern sich auch die passenden Zahlen im Buch.
+luna	book	3	1	Geschichtenbuch	C-B03	BOOK.LOTTEL.03.v1	assets/audio/p1/book_lottel_03_v1.mp3	Lottel	Du kannst immer wieder nachschauen, was wir entdeckt haben.
+amelia	intro	1	1	Geschichtenbuch	C-A01	C-A01.01.YOTO.v1	assets/audio/voices/de/intro/c_a01_01_yoto_v1.mp3	Yoto	Ein interessantes Buch! Steht da auch etwas über Bambus? Ich hätte nämlich gerade ein bisschen Hunger.
+amelia	intro	1	2	Geschichtenbuch	C-A01	C-A01.02.AMELIA.v1	assets/audio/voices/de/intro/c_a01_02_amelia_v1.mp3	Amelia	Was denn? Moment mal … ein sprechender Panda?!
+amelia	intro	1	3	Geschichtenbuch	C-A01	C-A01.03.YOTO.v1	assets/audio/voices/de/intro/c_a01_03_yoto_v1.mp3	Yoto	Oh! Wie unhöflich von mir. Ich bin Yoto!
+amelia	intro	1	4	Geschichtenbuch	C-A01	C-A01.04.AMELIA.v1	assets/audio/voices/de/intro/c_a01_04_amelia_v1.mp3	Amelia	Das ist eigentlich unmöglich!
+amelia	intro	1	5	Geschichtenbuch	C-A01	C-A01.05.YOTO.v1	assets/audio/voices/de/intro/c_a01_05_yoto_v1.mp3	Yoto	Das dachte ich auch mal, als ich versucht habe, auf einen besonders dünnen Ast zu klettern. Der Ast hatte übrigens recht.
+amelia	intro	2	1	Geschichtenbuch	C-A02	C-A02.01.YOTO.v1	assets/audio/voices/de/intro/c_a02_01_yoto_v1.mp3	Yoto	Die Menschen haben ihre Verbindung zur Natur verloren. Viele meiner kleinen Freunde brauchen deshalb unsere Hilfe.
+amelia	intro	2	2	Geschichtenbuch	C-A02	C-A02.02.AMELIA.v1	assets/audio/voices/de/intro/c_a02_02_amelia_v1.mp3	Amelia	Was kann ich denn dagegen tun?
+amelia	intro	2	3	Geschichtenbuch	C-A02	C-A02.03.YOTO.v1	assets/audio/voices/de/intro/c_a02_03_yoto_v1.mp3	Yoto	Eine ganze Menge! Der Wald hat dich ausgewählt. Möchtest du mit mir seine Geheimnisse entdecken und meinen Freunden helfen?
+amelia	intro	2	4	Geschichtenbuch	C-A02	C-A02.04.AMELIA.v1	assets/audio/voices/de/intro/c_a02_04_amelia_v1.mp3	Amelia	Ja. Aber du musst mir alles ganz genau erklären.
+amelia	intro	2	5	Geschichtenbuch	C-A02	C-A02.05.YOTO.v1	assets/audio/voices/de/intro/c_a02_05_yoto_v1.mp3	Yoto	Sehr gerne! Aber zwischendurch brauchen wir unbedingt eine kleine Essenspause.
+amelia	intro	3	1	Geschichtenbuch	C-A03	C-A03.01.YOTO.v1	assets/audio/voices/de/intro/c_a03_01_yoto_v1.mp3	Yoto	Die Natur besitzt eine verborgene Sprache. Wenn wir sie verstehen, können wir gemeinsam wunderbare Dinge bewirken.
+amelia	intro	3	2	Geschichtenbuch	C-A03	C-A03.02.AMELIA.v1	assets/audio/voices/de/intro/c_a03_02_amelia_v1.mp3	Amelia	Und welche Sprache ist das?
+amelia	intro	3	3	Geschichtenbuch	C-A03	C-A03.03.YOTO.v1	assets/audio/voices/de/intro/c_a03_03_yoto_v1.mp3	Yoto	Die Mathematik!
+amelia	intro	3	4	Geschichtenbuch	C-A03	C-A03.04.AMELIA.v1	assets/audio/voices/de/intro/c_a03_04_amelia_v1.mp3	Amelia	Mathematik ist Magie?
+amelia	intro	3	5	Geschichtenbuch	C-A03	C-A03.05.YOTO.v1	assets/audio/voices/de/intro/c_a03_05_yoto_v1.mp3	Yoto	Oh ja! Und das Schönste ist: Man muss nicht alles sofort können. Zum Glück!
+amelia	intro	4	1	Geschichtenbuch	C-A04	C-A04.01.AMELIA.v1	assets/audio/voices/de/intro/c_a04_01_amelia_v1.mp3	Amelia	Weißt du eigentlich alles über diesen Wald?
+amelia	intro	4	2	Geschichtenbuch	C-A04	C-A04.02.YOTO.v1	assets/audio/voices/de/intro/c_a04_02_yoto_v1.mp3	Yoto	Fast alles! Na gut … einiges. Aber ich weiß, wo die leckersten Pflanzen wachsen!
+amelia	intro	4	3	Geschichtenbuch	C-A04	C-A04.03.AMELIA.v1	assets/audio/voices/de/intro/c_a04_03_amelia_v1.mp3	Amelia	Dann finden wir den Rest gemeinsam heraus.
+amelia	intro	4	4	Geschichtenbuch	C-A04	C-A04.04.YOTO.v1	assets/audio/voices/de/intro/c_a04_04_yoto_v1.mp3	Yoto	Genau! Auf ins Abenteuer!
+amelia	I01	1	1	Geschichtenbuch	C-N01	I01.AMELIA.STORY01.v1	assets/audio/p1/i01_amelia_story01_v1.mp3	Amelia	So ein Wesen habe ich noch nie in einem Buch gesehen.
+amelia	I01	1	2	Geschichtenbuch	C-N01	I01.YOTO.STORY02.v1	assets/audio/p1/i01_yoto_story02_v1.mp3	Yoto	Ein Lumis. Einer der kleinen Entdecker und Sammler des Numari-Volkes.
+amelia	I01	1	3	Geschichtenbuch	C-N01	I01.AMELIA.STORY03.v1	assets/audio/p1/i01_amelia_story03_v1.mp3	Amelia	Was sagt er?
+amelia	I01	1	4	Geschichtenbuch	C-N01	I01.YOTO.STORY04.v1	assets/audio/p1/i01_yoto_story04_v1.mp3	Yoto	Er vermisst seine Freunde im bedrohten Wald. Zuerst lernen wir die Lumis und ihre Mengen kennen.
+amelia	I01	1	5	Geschichtenbuch	C-N01	I01.AMELIA.STORY05.v1	assets/audio/p1/i01_amelia_story05_v1.mp3	Amelia	Dann zeig mir, wie ich sie verstehen kann.
+amelia	I02	1	1	Begleiterdialog auf der Lichtung		I02.AMELIA.STORY01.v1	assets/audio/p1/i02_amelia_story01_v1.mp3	Amelia	Es muss doch eine einfachere Möglichkeit geben, sie zu zählen.
+amelia	I02	2	1	Begleiterdialog auf der Lichtung		I02.YOTO.STORY02.v1	assets/audio/p1/i02_yoto_story02_v1.mp3	Yoto	Eine ausgezeichnete Überlegung. Ordnung kann uns helfen, Mengen schneller zu erkennen.
+amelia	I02	3	1	Begleiterdialog auf der Lichtung		I02.AMELIA.STORY03.v1	assets/audio/p1/i02_amelia_story03_v1.mp3	Amelia	Deshalb stellen sich die Lumis zu fünft zusammen?
+amelia	I02	4	1	Begleiterdialog auf der Lichtung		I02.YOTO.STORY04.v1	assets/audio/p1/i02_yoto_story04_v1.mp3	Yoto	Genau. Fünf und die übrigen Lumis ergeben gemeinsam die ganze Menge.
+amelia	I03	1	1	Begleiterdialog auf der Lichtung		I03.AMELIA.STORY01.v1	assets/audio/p1/i03_amelia_story01_v1.mp3	Amelia	Die Lumis haben sich auf zwei Gruppen verteilt.
+amelia	I03	2	1	Begleiterdialog auf der Lichtung		I03.YOTO.STORY02.v1	assets/audio/p1/i03_yoto_story02_v1.mp3	Yoto	Richtig. Eine Gemeinschaft muss nicht immer an einem einzigen Ort stehen.
+amelia	I03	3	1	Begleiterdialog auf der Lichtung		I03.AMELIA.STORY03.v1	assets/audio/p1/i03_amelia_story03_v1.mp3	Amelia	Aber ihre Gesamtzahl bleibt gleich?
+amelia	I03	4	1	Begleiterdialog auf der Lichtung		I03.YOTO.STORY04.v1	assets/audio/p1/i03_yoto_story04_v1.mp3	Yoto	Genau das können wir gemeinsam untersuchen.
+amelia	I04	1	1	Geschichtenbuch	C-R01	I04.AMELIA.STORY01.v1	assets/audio/p1/i04_amelia_story01_v1.mp3	Amelia	Wir können die Mengen der Lumis jetzt verstehen. Hilft uns das auch bei ihrer Rettung?
+amelia	I04	1	2	Geschichtenbuch	C-R01	I04.YOTO.STORY02.v1	assets/audio/p1/i04_yoto_story02_v1.mp3	Yoto	Gewiss. Mit unserer gemeinsamen Magie können wir ihre Freunde aus dem bedrohten Wald hierherholen.
+amelia	I04	1	3	Geschichtenbuch	C-R01	I04.AMELIA.STORY03.v1	assets/audio/p1/i04_amelia_story03_v1.mp3	Amelia	Wie funktioniert dieser Zauber?
+amelia	I04	2	1	Geschichtenbuch	C-R02	I04.YOTO.STORY04.v1	assets/audio/p1/i04_yoto_story04_v1.mp3	Yoto	Wir führen die vorhandenen und die hinzukommenden Lumis zusammen. Das ist der Rettungszauber.
+amelia	I04	2	2	Geschichtenbuch	C-R02	I04.AMELIA.STORY05.v1	assets/audio/p1/i04_amelia_story05_v1.mp3	Amelia	Dann lass es uns gemeinsam versuchen.
+amelia	F01	1	1	Begleiterdialog auf der Lichtung		ADAPT.YOTO.F01.v1	assets/audio/p1/adapt_yoto_f01_v1.mp3	Yoto	Der Rettungszauber ist nun freigeschaltet.
+amelia	I05	1	1	Begleiterdialog auf der Lichtung		I05.AMELIA.STORY01.v1	assets/audio/p1/i05_amelia_story01_v1.mp3	Amelia	Wenn zuerst die andere Gruppe ankommt, verändert das dann die Gesamtzahl?
+amelia	I05	2	1	Begleiterdialog auf der Lichtung		I05.YOTO.STORY02.v1	assets/audio/p1/i05_yoto_story02_v1.mp3	Yoto	Eine interessante Frage. Die Reihenfolge verändert sich, aber wir führen dieselben Mengen zusammen.
+amelia	I05	3	1	Begleiterdialog auf der Lichtung		I05.AMELIA.STORY03.v1	assets/audio/p1/i05_amelia_story03_v1.mp3	Amelia	Dann müsste das Ergebnis gleich bleiben.
+amelia	I05	4	1	Begleiterdialog auf der Lichtung		I05.YOTO.STORY04.v1	assets/audio/p1/i05_yoto_story04_v1.mp3	Yoto	Überprüfen wir deine Vermutung.
+amelia	I06	1	1	Geschichtenbuch	C-S01	I06.AMELIA.STORY01.v1	assets/audio/p1/i06_amelia_story01_v1.mp3	Amelia	Was haben die Lumis vor?
+amelia	I06	1	2	Geschichtenbuch	C-S01	I06.YOTO.STORY02.v1	assets/audio/p1/i06_yoto_story02_v1.mp3	Yoto	Sie möchten eine neue Lichtung besiedeln. Allerdings wollen nicht alle mitreisen.
+amelia	I06	2	1	Geschichtenbuch	C-S02	I06.AMELIA.STORY03.v1	assets/audio/p1/i06_amelia_story03_v1.mp3	Amelia	Dann müssen wir herausfinden, wie viele aufbrechen und wie viele hierbleiben.
+amelia	I06	3	1	Geschichtenbuch	C-S03	I06.YOTO.STORY04.v1	assets/audio/p1/i06_yoto_story04_v1.mp3	Yoto	Ausgezeichnet. Dafür benötigen wir einen neuen Zauber: den Reisezauber.
+amelia	I06	3	2	Geschichtenbuch	C-S03	I06.AMELIA.STORY05.v1	assets/audio/p1/i06_amelia_story05_v1.mp3	Amelia	Wir versammeln also zuerst die richtige Anzahl auf der Reiselichtung?
+amelia	I06	4	1	Geschichtenbuch	C-S04	I06.YOTO.STORY06.v1	assets/audio/p1/i06_yoto_story06_v1.mp3	Yoto	Ganz genau. Und anschließend schicken wir sie gemeinsam auf ihre Reise.
+amelia	F03	1	1	Begleiterdialog auf der Lichtung		ADAPT.YOTO.F03.v1	assets/audio/p1/adapt_yoto_f03_v1.mp3	Yoto	Der Reisezauber ist nun freigeschaltet.
+amelia	I07	1	1	Begleiterdialog auf der Lichtung		I07.AMELIA.STORY01.v1	assets/audio/p1/i07_amelia_story01_v1.mp3	Amelia	Diesmal kennen wir schon die gewünschte Gesamtzahl.
+amelia	I07	2	1	Begleiterdialog auf der Lichtung		I07.YOTO.STORY02.v1	assets/audio/p1/i07_yoto_story02_v1.mp3	Yoto	Richtig. Aber einen Teil der Menge kennen wir noch nicht.
+amelia	I07	3	1	Begleiterdialog auf der Lichtung		I07.AMELIA.STORY03.v1	assets/audio/p1/i07_amelia_story03_v1.mp3	Amelia	Dann müssen wir herausfinden, wie viele fehlen.
+amelia	I07	4	1	Begleiterdialog auf der Lichtung		I07.YOTO.STORY04.v1	assets/audio/p1/i07_yoto_story04_v1.mp3	Yoto	Genau. Addition und Subtraktion können uns dabei beide helfen.
+amelia	I08	1	1	Begleiterdialog auf der Lichtung		I08.AMELIA.STORY01.v1	assets/audio/p1/i08_amelia_story01_v1.mp3	Amelia	Wie können wir herausfinden, welche Gemeinschaft mehr Bewohner hat?
+amelia	I08	2	1	Begleiterdialog auf der Lichtung		I08.YOTO.STORY02.v1	assets/audio/p1/i08_yoto_story02_v1.mp3	Yoto	Wir können die Mengen zählen oder die Lumis paarweise zuordnen.
+amelia	I08	3	1	Begleiterdialog auf der Lichtung		I08.AMELIA.STORY03.v1	assets/audio/p1/i08_amelia_story03_v1.mp3	Amelia	Die übrigen Lumis zeigen uns dann den Unterschied.
+amelia	I08	4	1	Begleiterdialog auf der Lichtung		I08.YOTO.STORY04.v1	assets/audio/p1/i08_yoto_story04_v1.mp3	Yoto	Genau. Und beide Gemeinschaften bleiben dabei vollständig erhalten.
+amelia	I09	1	1	Geschichtenbuch	C-F01	I09.AMELIA.STORY01.v1	assets/audio/p1/i09_amelia_story01_v1.mp3	Amelia	Was haben die Lumis denn vorbereitet?
+amelia	I09	1	2	Geschichtenbuch	C-F01	I09.YOTO.STORY02.v1	assets/audio/p1/i09_yoto_story02_v1.mp3	Yoto	Ein kleines Fest. Sie möchten sich bei uns bedanken.
+amelia	I09	1	3	Geschichtenbuch	C-F01	I09.AMELIA.STORY03.v1	assets/audio/p1/i09_amelia_story03_v1.mp3	Amelia	Wir haben wirklich schon eine Menge entdeckt. Dabei gibt es bestimmt noch so viel, das wir nicht wissen.
+amelia	I09	1	4	Geschichtenbuch	C-F01	I09.YOTO.STORY04.v1	assets/audio/p1/i09_yoto_story04_v1.mp3	Yoto	Zum Glück! Sonst wäre unser Abenteuer ja schon vorbei.
+amelia	I09	1	5	Geschichtenbuch	C-F01	I09.AMELIA.STORY05.v1	assets/audio/p1/i09_amelia_story05_v1.mp3	Amelia	Dann haben wir noch einiges vor uns.
+amelia	I09	1	6	Geschichtenbuch	C-F01	I09.YOTO.STORY06.v1	assets/audio/p1/i09_yoto_story06_v1.mp3	Yoto	Ganz bestimmt. Aber zuerst sollten wir herausfinden, wo die Festmahlzeit versteckt ist.
+amelia	book	1	1	Geschichtenbuch	C-B01	BOOK.YOTO.01.v1	assets/audio/p1/book_yoto_01_v1.mp3	Yoto	Das ist dein Zauberzahlenbuch. Es bewahrt unsere Zahlen und die entdeckten Zauber.
+amelia	book	2	1	Geschichtenbuch	C-B02	BOOK.YOTO.02.v1	assets/audio/p1/book_yoto_02_v1.mp3	Yoto	Sieh dir die wandelnde Tinte an. Das Buch hält fest, wie sich die Mengen durch unsere Handlungen verändern.
+amelia	book	3	1	Geschichtenbuch	C-B03	BOOK.YOTO.03.v1	assets/audio/p1/book_yoto_03_v1.mp3	Yoto	Du kannst unsere Entdeckungen jederzeit erneut betrachten.

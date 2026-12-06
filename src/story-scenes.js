@@ -26,7 +26,7 @@ export async function storyLibrary() {
   const response = await fetch("assets/audio/p1-manifest.json");
   if (!response.ok) throw Error("Audioregister konnte nicht geladen werden.");
   const manifest = await response.json();
-  const clip = id => manifest[id] && { source: "assets/audio/p1/" + manifest[id].file };
+  const clip = id => manifest[id] && { id, source: "assets/audio/p1/" + manifest[id].file };
   return {
     scenes(type, character) {
       const { id, name, guide } = character;
@@ -35,7 +35,7 @@ export async function storyLibrary() {
         ...scene, intro: true, voiceClips: scene.dialogue.map(([speaker], i) => {
           const key = `${scene.image}.${String(i + 1).padStart(2, "0")}.${speaker.toUpperCase()}.v1`;
           const recording = introRecordings[key];
-          return recording && { ...recording, source: "assets/audio/voices/de/intro/" + recording.file };
+          return recording && { id: key, ...recording, source: "assets/audio/voices/de/intro/" + recording.file };
         })
       }));
       if (type === "book") return book[speakers[1]].map((text, i) => ({

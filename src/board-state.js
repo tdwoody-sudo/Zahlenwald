@@ -115,7 +115,7 @@ export function prompt(task) {
     "five-add": "Wie viele Lumis sind es zusammen?",
     compare: mechanic === "compare" ? "Welche Gemeinschaft hat mehr Lumis?" : "Wie viele Lumis hat eine Gemeinschaft mehr?",
     story: a >= b ? `${b} Lumis möchten zu ${a} Lumis auf die Lichtung. Welche Handlung passt?` :
-      `Beim Fest sind ${a + b} Lumis. ${b} möchten auf eine andere Lichtung. Welche Handlung passt?`
+      `Für das Fest versammeln sich ${a + b} Lumis. ${b} möchten auf eine andere Lichtung. Welche Handlung passt?`
   })[kind];
 }
 
@@ -123,13 +123,14 @@ export function equationChoices(task) {
   const { a, b, kind } = task;
   const sum = a + b;
   const rest = a - b;
+  const different = value => value === task.scope ? value - 1 : value + 1;
   const text = kind === "inverse" ? [
     `${b} + ${rest} = ${a} und ${a} − ${rest} = ${b}`,
-    `${b} + ${rest} = ${a} und ${a} + ${rest} = ${b}`
+    `${b} + ${rest} = ${a} und ${a} − ${rest} = ${different(b)}`
   ] : kind === "swap" ? [
     `${a} + ${b} = ${b} + ${a}`, `${a} + ${b} = ${b} + ${b}`
   ] : kind === "join" ? [
-    `${a} + ${b} = ${sum}`, `${a} + ${b} = ${sum + 1}`
-  ] : [`${a} − ${b} = ${rest}`, `${a} − ${b} = ${rest + 1}`];
+    `${a} + ${b} = ${sum}`, `${a} + ${b} = ${different(sum)}`
+  ] : [`${a} − ${b} = ${rest}`, `${a} − ${b} = ${different(rest)}`];
   return text.map((label, index) => ({ label, value: index ? null : expected(task) }));
 }

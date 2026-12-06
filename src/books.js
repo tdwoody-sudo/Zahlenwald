@@ -49,19 +49,21 @@ export function numberBook(dialog, dock, close) {
 export function storyBook({ image, caption, restart, next }) {
   const book = document.createElement("section");
   book.className = "comic";
-  const spread = document.createElement("div");
-  spread.className = "story-spread";
-  const pages = document.createElement("div");
-  pages.className = "story-pages";
   if (image) {
+    const spread = document.createElement("div");
+    spread.className = "story-spread";
+    const pages = document.createElement("div");
+    pages.className = "story-pages";
     const art = new Image();
     art.src = `assets/comics/${image}.webp`;
     art.alt = "";
-    pages.append(art);
+    pages.append(art, caption);
+    spread.append(pages);
+    book.append(spread);
+  } else {
+    book.classList.add("companion-dialogue");
+    book.append(caption);
   }
-  pages.append(caption);
-  spread.append(pages);
-  book.append(spread);
   if (restart && next) {
     const controls = document.createElement("div");
     controls.className = "comic-controls";

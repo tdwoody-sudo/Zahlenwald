@@ -393,8 +393,11 @@ $("help").onclick = () => {
 
 function thirdHint(current) {
   const d = current.draft;
+  if (d.phase === "travel" && count(d, "travel") === current.b) return prompt(current);
   if (d.phase === "travel") return "Vergleiche die Reisenden mit dem Auftrag. Schiebe einen Lumi in die passende Richtung.";
+  if (d.phase === "pair" && canConfirm(current)) return "Schau, welche Lumis ohne Partner geblieben sind.";
   if (d.phase === "pair") return "Wähle einen freien Lumi und suche ihm einen freien Partner mit der anderen Rune.";
+  if (d.phase === "move" && canConfirm(current)) return prompt(current);
   if (d.phase === "move") return "Wähle einen Lumi und verschiebe ihn auf die andere Fläche. Prüfe danach, was sich verändert hat.";
   if (current.kind === "compare") return "Ordne in Gedanken jedem Lumi einen Partner zu. Schau, ob einer ohne Partner bleibt.";
   if (current.kind === "count") return "Beginne links und zähle jeden Lumi genau einmal.";

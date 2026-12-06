@@ -43,7 +43,7 @@ function groups(task) {
   if (layout === "travel") return ["left", "travel"];
   if (layout === "mixed") return ["reference", "left", "right"];
   if (layout === "swap") return ["forward", "reverse"];
-  if (["split", "select", "compare", "join", "discover", "split-choice", "story"].includes(kind)) return ["left", "right"];
+  if (["split", "select", "compare", "join", "discover", "split-choice", "story", "part"].includes(kind)) return ["left", "right"];
   if (d.tokens.some(token => token.community === "wagon") && d.phase === "move") return ["left", "wagon"];
   return ["left"];
 }

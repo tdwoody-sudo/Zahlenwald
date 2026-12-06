@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import { expected } from "../src/families.js";
 import { equationChoices } from "../src/board-state.js";
@@ -70,20 +71,29 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   await page.screenshot({ path: info.outputPath("intro.png") });
   await press(page, "Vorlesen");
   const families = new Set();
+  const cases = new Map();
   for (let step = 0; step < 240; step++) {
     await expect(page.locator(".comic, .game-scene, .chapter-end")).toBeVisible();
     if (await page.locator(".chapter-end").count()) break;
     if (await page.locator(".comic").count()) {
+      if (!(await page.locator(".comic img").count())) {
+        await expect(page.locator(".companion-dialogue")).toBeVisible();
+        await expect(page.locator(".story-spread")).toHaveCount(0);
+      }
       await press(page, "Weiter");
       continue;
     }
     const task = await current(page, id);
     if (task.result) {
+      if (!families.has(task.family)) {
+        await page.screenshot({ path: info.outputPath(task.family + "-erfolg.png") });
+      }
+      if (!cases.has(task.family)) cases.set(task.family, { id: task.id, params: task.params, result: task.result });
       families.add(task.family);
       await press(page, "Weiter");
       continue;
     }
-    if (!families.has(task.family) && ["count-field", "build-five", "split-fixed", "travel-portal", "difference-pairs"].includes(task.family)) {
+    if (!families.has(task.family)) {
       await page.screenshot({ path: info.outputPath(task.family + ".png") });
     }
     await solve(page, task);
@@ -91,6 +101,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   await expect(page.getByText("Kapitel I abgeschlossen")).toBeVisible();
   await page.screenshot({ path: info.outputPath("abschluss.png") });
   expect(families.size).toBe(30);
+  await writeFile(info.outputPath("familieninteraktionen.json"), JSON.stringify(Object.fromEntries(cases), null, 2));
   const { profiles } = await read(page);
   expect(profiles[id].learning.world.completed).toHaveLength(9);
   expect(profiles[id].spells).toEqual(["F01", "F03"]);
