@@ -1,0 +1,247 @@
+{
+  "status": "review candidate; optional texture for existing procedural renderer",
+  "size": [
+    128,
+    80
+  ],
+  "anchor": [
+    64,
+    40
+  ],
+  "anchorSpace": "local pixel center on ground",
+  "projection": "already flattened preview aspect; renderer determines final footprint, no double perspective",
+  "filter": "nearest",
+  "assets": [
+    {
+      "path": "assets/hybrid/pixelgrass/BG-01-Standard/PG-01.png",
+      "season": "BG-01-Standard",
+      "variant": 1,
+      "sha256": "e131bc987f69ad03a0961122095000f8bd1cb5eb1642deb90c76e281bd2ea716",
+      "sampleRGB": [
+        165,
+        208,
+        37
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-01-Standard/PG-02.png",
+      "season": "BG-01-Standard",
+      "variant": 2,
+      "sha256": "19e714830d5d2555ede6a97c96bb393ad705c30684dece9947d4cf6d50b40160",
+      "sampleRGB": [
+        165,
+        208,
+        37
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-01-Standard/PG-03.png",
+      "season": "BG-01-Standard",
+      "variant": 3,
+      "sha256": "9efb7d058161d84888fd7029e3a6d0359f8bc854e882da50864fb8e211bbeef1",
+      "sampleRGB": [
+        165,
+        208,
+        37
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-02-Morgen/PG-01.png",
+      "season": "BG-02-Morgen",
+      "variant": 1,
+      "sha256": "ff6e6a7c84f677d2d40811a5ad1527a90b38dae22cfa9b1e072fb8aa4f3351c8",
+      "sampleRGB": [
+        213,
+        210,
+        54
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-02-Morgen/PG-02.png",
+      "season": "BG-02-Morgen",
+      "variant": 2,
+      "sha256": "641af100ed1c52899fe5fc2415eeac0b4f4795eda29c1bf750399c9605221c02",
+      "sampleRGB": [
+        213,
+        210,
+        54
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-02-Morgen/PG-03.png",
+      "season": "BG-02-Morgen",
+      "variant": 3,
+      "sha256": "6cc3847b699965f609423165c67d58c053dc3ee4ffcb3f4922c85e7ab1c4a648",
+      "sampleRGB": [
+        213,
+        210,
+        54
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-03-Fruehling/PG-01.png",
+      "season": "BG-03-Fruehling",
+      "variant": 1,
+      "sha256": "4b3286c9a7de0e9ce88ac6b75fc1ef59f415e684fd781e3e7c0a4030dc086bb5",
+      "sampleRGB": [
+        164,
+        216,
+        60
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-03-Fruehling/PG-02.png",
+      "season": "BG-03-Fruehling",
+      "variant": 2,
+      "sha256": "46ef42f77ed363aff7d07bc9b2879c7cc3080a575c27e1b32e7a72efa72dedb3",
+      "sampleRGB": [
+        164,
+        216,
+        60
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-03-Fruehling/PG-03.png",
+      "season": "BG-03-Fruehling",
+      "variant": 3,
+      "sha256": "2bd56b65b349264bf814ee949988d276464f57aeca1c098ecacc7d180598c551",
+      "sampleRGB": [
+        164,
+        216,
+        60
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-04-Herbst/PG-01.png",
+      "season": "BG-04-Herbst",
+      "variant": 1,
+      "sha256": "e0fe06c113d130de38a7db05d56233770151f61e71d9638779cf1adbb705b213",
+      "sampleRGB": [
+        195,
+        137,
+        46
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-04-Herbst/PG-02.png",
+      "season": "BG-04-Herbst",
+      "variant": 2,
+      "sha256": "04e2cfe0be1d97a7c5d9e97176858c95419a482c832d28e59158337d444ab0c7",
+      "sampleRGB": [
+        195,
+        137,
+        46
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-04-Herbst/PG-03.png",
+      "season": "BG-04-Herbst",
+      "variant": 3,
+      "sha256": "94c1adea074e75d123819f7973c47cc53565a4a4270d0befae72606c129f1b63",
+      "sampleRGB": [
+        195,
+        137,
+        46
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-05-Winter/PG-01.png",
+      "season": "BG-05-Winter",
+      "variant": 1,
+      "sha256": "da59b01ec501866aee1c1eb37ec0a4a5e2e82315e077c63753345a926106b812",
+      "sampleRGB": [
+        185,
+        203,
+        223
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-05-Winter/PG-02.png",
+      "season": "BG-05-Winter",
+      "variant": 2,
+      "sha256": "5963500b9158504845ca9d6bee8bf4068b7fe98a5a625c9c38515378e102d1b9",
+      "sampleRGB": [
+        185,
+        203,
+        223
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-05-Winter/PG-03.png",
+      "season": "BG-05-Winter",
+      "variant": 3,
+      "sha256": "fe50b3dbb77b4f0fb4f21856700f224e3eff710b1668b4a126e0c68ea5f18fee",
+      "sampleRGB": [
+        185,
+        203,
+        223
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-06-Mondlicht/PG-01.png",
+      "season": "BG-06-Mondlicht",
+      "variant": 1,
+      "sha256": "dfb4e9ac0570abfcd651b30dc66d3636faa060358456a70e0814c569434e7c44",
+      "sampleRGB": [
+        48,
+        95,
+        111
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-06-Mondlicht/PG-02.png",
+      "season": "BG-06-Mondlicht",
+      "variant": 2,
+      "sha256": "32557548743c852d9f7023c8286d3b4b8428a6254f5d2727a132ee3ce6a99ef6",
+      "sampleRGB": [
+        48,
+        95,
+        111
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-06-Mondlicht/PG-03.png",
+      "season": "BG-06-Mondlicht",
+      "variant": 3,
+      "sha256": "7f700dc23e5f12a2434001186c5ca3ed4470401bb7d3b63668e73ee36e4c0c9b",
+      "sampleRGB": [
+        48,
+        95,
+        111
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-07-Regen/PG-01.png",
+      "season": "BG-07-Regen",
+      "variant": 1,
+      "sha256": "3f140ab413c4af06e60407efb129809bf43125a6643c1a5035deecc5131042d3",
+      "sampleRGB": [
+        111,
+        167,
+        83
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-07-Regen/PG-02.png",
+      "season": "BG-07-Regen",
+      "variant": 2,
+      "sha256": "b748a4e8550c3f9dabda8819fd3773c9c97049b20fdedfcd6a7529fb9ce21070",
+      "sampleRGB": [
+        111,
+        167,
+        83
+      ]
+    },
+    {
+      "path": "assets/hybrid/pixelgrass/BG-07-Regen/PG-03.png",
+      "season": "BG-07-Regen",
+      "variant": 3,
+      "sha256": "96d758323ab80720e1947899f6a791a64a41d3cb9996b8e1fcaf63bb669b0510",
+      "sampleRGB": [
+        111,
+        167,
+        83
+      ]
+    }
+  ]
+}

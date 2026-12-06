@@ -1,0 +1,7 @@
+# Zahlenwald – Hybrid-Grafikübergabe
+Alle Pfade relativ zum Repository. Neue Assets neben Altbestand installieren, Renderer gezielt umstellen. Keine alten Dateien blind überschreiben. Manifest enthält echte Rastermaße, Zeilenfolge links nach rechts. GIF nur Vorschau.
+BG-01 ersetzt zunächst Standardlichtung; übrige sechs erhalten. Bodenprojektion neu kalibrieren. FG-G02 und FG-G03 ersetzen ältere Varianten. FG-Module unabhängig mit Bodenanker, phasenversetzt, proportional. Ebenen: Hintergrund, Kontaktschatten, hintere Objektteile, Numari nach Fuß-Y, vordere Objektteile, Vordergrundvegetation, Wetter unter UI.
+PT-01 statisch; PT-04 auf Öffnung kalibrieren, 16 Frames vorwärts, letzten Frame halten bis letzter Numari vollständig durch, rückwärts schließen. PT-05 Loop fehlt. PT-08-09 nur Referenz, nicht als Toranimation einsetzen.
+ST-01 nur Vorschau: Geometrie nicht garantiert fest, keine separaten Segmente. Bis zur Trennung statischen Frame nutzen, Runen separat pulsieren lassen, alten Ring als Fallback behalten. Keine Änderung der Rechenlogik.
+FX-snow/rain: echte Quellframes nicht 16:9; nicht verzerren, proportional kacheln/beschneiden und visuell prüfen; Loop-Naht nicht garantiert. FX-01 universeller Effekt.
+Offen: Bodenübergänge Einzeldateien nicht identifiziert, modulare Steine, separate Blatt-/Schmetterlingsebene, PT-05, Winterhintergrund. Keine GitHub-Änderung. Browserprüfung aller Ebenen, Touch, Größen, Portalreise, Neustart und Wetter erforderlich.

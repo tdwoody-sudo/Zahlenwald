@@ -1,0 +1,227 @@
+{
+  "BG-01": {
+    "path": "assets/hybrid/BG-01.png",
+    "size": [
+      1672,
+      941
+    ],
+    "frames": 1,
+    "anchor": [
+      836,
+      940
+    ]
+  },
+  "PT-01": {
+    "path": "assets/hybrid/PT-01.png",
+    "size": [
+      443,
+      443
+    ],
+    "frames": 1,
+    "anchor": [
+      221,
+      414
+    ]
+  },
+  "FG-L": {
+    "atlas": "FG-L.png",
+    "gif": "FG-L.gif",
+    "frameWidth": 426,
+    "frameHeight": 362,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      213,
+      354
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-L.png"
+  },
+  "FG-R": {
+    "atlas": "FG-R.png",
+    "gif": "FG-R.gif",
+    "frameWidth": 427,
+    "frameHeight": 346,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      213,
+      338
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-R.png"
+  },
+  "FG-G01": {
+    "atlas": "FG-G01.png",
+    "gif": "FG-G01.gif",
+    "frameWidth": 491,
+    "frameHeight": 79,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      245,
+      71
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-G01.png"
+  },
+  "FG-G02": {
+    "frameWidth": 469,
+    "frameHeight": 314,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      234,
+      306
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-G02.png"
+  },
+  "FG-B01": {
+    "atlas": "FG-B01.png",
+    "gif": "FG-B01.gif",
+    "frameWidth": 356,
+    "frameHeight": 283,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      178,
+      275
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-B01.png"
+  },
+  "FG-B02": {
+    "atlas": "FG-B02.png",
+    "gif": "FG-B02.gif",
+    "frameWidth": 350,
+    "frameHeight": 322,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      175,
+      314
+    ],
+    "loop": true,
+    "path": "assets/hybrid/FG-B02.png"
+  },
+  "FG-G03": {
+    "frameWidth": 1300,
+    "frameHeight": 263,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "durationMs": 500,
+    "anchor": [
+      650,
+      250
+    ],
+    "path": "assets/hybrid/FG-G03.png",
+    "frameDurationMs": 500,
+    "loop": true
+  },
+  "ST-01": {
+    "path": "assets/hybrid/ST-01.png",
+    "frameWidth": 439,
+    "frameHeight": 440,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 250,
+    "loop": true,
+    "status": "preview_only_geometry_not_fixed",
+    "anchor": [
+      219,
+      439
+    ]
+  },
+  "PT-04": {
+    "path": "assets/hybrid/PT-04.png",
+    "frameWidth": 312,
+    "frameHeight": 308,
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "frameDurationMs": 100,
+    "loop": false,
+    "status": "preview_check",
+    "anchor": [
+      156,
+      307
+    ]
+  },
+  "FX-01": {
+    "path": "assets/hybrid/FX-01.png",
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 120,
+    "loop": false,
+    "status": "preview_check",
+    "anchor": [
+      221,
+      442
+    ]
+  },
+  "FX-snow": {
+    "path": "assets/hybrid/FX-snow.png",
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 350,
+    "loop": true,
+    "status": "preview_check_aspect_ratio_source_not_16_9",
+    "anchor": [
+      221,
+      442
+    ],
+    "displayAspectRatio": "16:9"
+  },
+  "FX-rain": {
+    "path": "assets/hybrid/FX-rain.png",
+    "frameWidth": 887,
+    "frameHeight": 221,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 180,
+    "loop": true,
+    "status": "preview_check_aspect_ratio_source_not_16_9",
+    "anchor": [
+      443,
+      220
+    ],
+    "displayAspectRatio": "16:9"
+  },
+  "PT-08-09": {
+    "path": "assets/hybrid/PT-08-09.png",
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "loop": true,
+    "status": "preview_only_combined",
+    "anchor": [
+      221,
+      442
+    ]
+  }
+}

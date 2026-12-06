@@ -1,0 +1,58 @@
+[
+  {
+    "path": "assets/waldlichtung.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "approved_graphics"
+  },
+  {
+    "path": "assets/waldlichtung-morgen.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "review"
+  },
+  {
+    "path": "assets/waldlichtung-bluete.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "approved_graphics"
+  },
+  {
+    "path": "assets/waldlichtung-herbst.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "approved_graphics"
+  },
+  {
+    "path": "assets/waldlichtung-mond.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "approved_graphics"
+  },
+  {
+    "path": "assets/waldlichtung-nebel.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "approved_graphics"
+  },
+  {
+    "path": "assets/waldlichtung-regen.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "review"
+  }
+]

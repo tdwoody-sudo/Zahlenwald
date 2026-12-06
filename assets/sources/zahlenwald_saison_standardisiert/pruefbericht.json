@@ -1,0 +1,185 @@
+{
+  "assets": 81,
+  "changes": [
+    {
+      "id": "BG-01-Standard/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-01-Standard/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-01-Standard/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-01-Standard/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-01-Standard/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-02-Morgen/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-02-Morgen/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-02-Morgen/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-02-Morgen/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-02-Morgen/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-03-Fruehling/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-03-Fruehling/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-03-Fruehling/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-03-Fruehling/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-03-Fruehling/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-04-Herbst/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-04-Herbst/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-04-Herbst/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-04-Herbst/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-04-Herbst/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-05-Winter/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-05-Winter/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-05-Winter/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-05-Winter/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-05-Winter/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-06-Mondlicht/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-06-Mondlicht/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-06-Mondlicht/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-06-Mondlicht/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-06-Mondlicht/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    },
+    {
+      "id": "BG-07-Regen/FG-L",
+      "changedFrames": 7,
+      "fixedFromY": 296
+    },
+    {
+      "id": "BG-07-Regen/FG-R",
+      "changedFrames": 7,
+      "fixedFromY": 283
+    },
+    {
+      "id": "BG-07-Regen/FG-G01",
+      "changedFrames": 7,
+      "fixedFromY": 64
+    },
+    {
+      "id": "BG-07-Regen/FG-B01",
+      "changedFrames": 7,
+      "fixedFromY": 232
+    },
+    {
+      "id": "BG-07-Regen/FG-B02",
+      "changedFrames": 7,
+      "fixedFromY": 264
+    }
+  ],
+  "limitations": [
+    "fixed lower 18% candidate; visual seam and root mask check pending",
+    "portal/ring design not corrected",
+    "runtime loader not checked"
+  ]
+}

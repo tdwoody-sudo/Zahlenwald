@@ -1,3 +1,5 @@
+import { playGameSound } from "../story-scenes.js";
+
 function narrateComic(chapter, caption) {
   const turns = (chapter.dialogue ?? [["", chapter.text]]).map(([speaker, text]) => ({
     speaker, text, words: [...text.matchAll(/\S+/gu)]
@@ -187,3 +189,5 @@ function narrateComic(chapter, caption) {
     playGameSound("comicVoiceEnd");
   };
 }
+
+export { narrateComic };

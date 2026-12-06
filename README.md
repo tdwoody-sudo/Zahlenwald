@@ -1,18 +1,26 @@
 # Zahlenwald
 
-Technischer Neuaufbau. Referenz und Assetquelle: [Zahlenwesen](https://github.com/tdwoody-sudo/Zahlenwesen). Verbindliche Wissensbasis: [Projektordner](https://drive.google.com/drive/folders/1_IgiwpCyy8hAPyNJVVlQ0HYbigTwWbSZ).
+Kapitel I „Die ersten Freunde des Waldes“ mit den getrennten Spielständen Luna/Lottel und Amelia/Yoto. Die Spielstände liegen im lokalen Browserspeicher. [Verbindliche Projektgrundlagen](https://drive.google.com/drive/folders/1_IgiwpCyy8hAPyNJVVlQ0HYbigTwWbSZ)
 
-## Architektur
-Eine gemeinsame Spielengine, Waldprojektion, Numari-Darstellung, Interaktions- und Animationssteuerung. Aufgabenfamilien liefern Daten und Validatoren, keine eigenen Renderer. Lernengine, Story und dauerhafte Fähigkeiten bleiben getrennt. Zwei unabhängige versionierte Spielstände (Luna/Lottel, Amelia/Yoto). Gemeinsames Zauberbuch als Overlay.
+## Lokal starten
 
-## Entwicklungsphasen
-- P0: Fundament, Einstiegsmenü, globale UI, Waldgrafiken, Buch.
-- P1: gemeinsame Spielengine.
-- P2: bestehende mathematische Grundmechaniken.
-- P3: 30 adaptive Sollfamilien.
-- P4: Story, Audio, narrative Freischaltungen.
-- P5: Migration und Gesamtabnahme.
+```sh
+npm install
+npm start
+```
 
-Keine neuen Lerninhalte vor Konsolidierung. Jede Phase erfordert automatisierte Tests und tatsächliche Browserabnahme (Desktop/Touch). Keine Freigabe aufgrund ungetesteter Commits. Alte Spielstände und Assets bleiben erhalten.
+Die Anwendung läuft auf Port 3000. `?wald=1` bis `?wald=7` wählt den saisonalen Hintergrund.
 
-Status: P0 offen; Architekturgrundsätze dokumentiert, noch keine Spielimplementierung.
+## Tests
+
+```sh
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+Die Browser-Suite durchläuft die 30 Familien und den Kapitelabschluss auf Desktop und mit emuliertem Touch. Sie prüft außerdem Ziehen, Tastaturbedienung, Rücknahme, Wiederaufnahme und die Portalzustände.
+
+## Projektstruktur
+
+`src/families.js` definiert die Aufgabenfamilien und ihre Zuordnung zu den Kompetenzen. Aufgabenzustand, Renderer, Story und adaptive Auswahl bleiben getrennt. Die Originalgrafiken und Metadaten stammen aus dem Projektordner und aus dem Referenzrepository. `assets/audio/p1-manifest.json` hält die bestätigten Dialog-IDs, Quelldateien und Größen fest. [Zahlenwesen](https://github.com/tdwoody-sudo/Zahlenwesen)

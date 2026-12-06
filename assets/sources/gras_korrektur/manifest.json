@@ -1,0 +1,28 @@
+{
+  "FG-G03": {
+    "frameWidth": 570,
+    "frameHeight": 113,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      285,
+      105
+    ],
+    "loop": true
+  },
+  "FG-G02": {
+    "frameWidth": 469,
+    "frameHeight": 314,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      234,
+      306
+    ],
+    "loop": true
+  }
+}

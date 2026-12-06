@@ -1,0 +1,1 @@
+Seven seasonal variants. Use manifest paths; identical alpha, dimensions and anchors checked for all 70 object images. Existing preview restrictions remain. Rain colors derived from paired BG pixels. No game code changed.

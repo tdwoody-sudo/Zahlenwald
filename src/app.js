@@ -1,9 +1,417 @@
-import {characters,load,save,reset} from "./store.js";
-const $=id=>document.getElementById(id);let data,active=null;const seasons=["BG-01-Standard","BG-02-Morgen","BG-03-Fruehling","BG-04-Herbst","BG-05-Winter","BG-06-Mondlicht","BG-07-Regen"];const requested=Number(new URLSearchParams(location.search).get("wald")||1);const season=seasons[requested-1]||seasons[0];document.documentElement.style.setProperty("--forest-image",`url("assets/hybrid/seasons/${season}/BG-01.webp")`);
-function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;return b;}
-function home(){active=null;$("forest").hidden=true;$("home").hidden=false;$("characters").replaceChildren();for(const c of characters){const p=data.profiles[c.id],card=document.createElement("article");card.className="character";const h=document.createElement("h2");h.textContent=c.name+" & "+c.guide;const portrait=document.createElement("img");portrait.src="assets/characters/"+c.id+"-auswahl.webp";portrait.alt=c.name+" und "+c.guide;card.append(portrait,h,button(p.started?"Weiterspielen":"Beginnen",()=>open(c.id)));if(p.started)card.append(button("Spielstand löschen",()=>{if(confirm(c.name+"s Spielstand wirklich löschen?")){data=reset(data,c.id);save(localStorage,data);home();}}));$("characters").append(card);}}
-function open(id){active=id;data.profiles[id].started=true;save(localStorage,data);$("home").hidden=true;$("forest").hidden=false;}
-$("menu").onclick=()=>$("menu-dialog").showModal();$("close-menu").onclick=()=>$("menu-dialog").close();$("exit").onclick=()=>{$("menu-dialog").close();home();};
-$("book").onclick=()=>{$("spells").textContent=data.profiles[active].spells.join(", ")||"Noch keine Zauber entdeckt.";$("book-dialog").showModal();};$("close-book").onclick=()=>$("book-dialog").close();
-$("help").onclick=()=>{$("task").textContent="Diese Lichtung ist noch nicht freigegeben.";};$("voice").onclick=()=>{const b=$("voice"),on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));if("speechSynthesis" in window){speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance($("task").textContent);u.lang="de-DE";speechSynthesis.speak(u);}}};
-try{data=load(localStorage);home();}catch(e){$("error").textContent="Spielstand konnte nicht gelesen werden. Er wurde nicht überschrieben.";}
+import { characters, load, save, reset } from "./store.js";
+import { chapterMissions, expected } from "./families.js";
+import { AttemptEvaluator, LearnerProfile, MissionSelector } from "./reference/learning-engine.js";
+import { action, canConfirm, confirmAction, count, initial, prompt } from "./board-state.js";
+import { button, installDrag, moveToken, renderBoard } from "./numari.js";
+import { playDeparture } from "./animation.js";
+import { playGameSound, storyLibrary } from "./story-scenes.js";
+import { narrateComic } from "./reference/comic-audio.js";
+import "./reference/sound.js";
+
+const $ = id => document.getElementById(id);
+const seasons = ["BG-01-Standard", "BG-02-Morgen", "BG-03-Fruehling", "BG-04-Herbst", "BG-05-Winter", "BG-06-Mondlicht", "BG-07-Regen"];
+const season = seasons[Number(new URLSearchParams(location.search).get("wald") || 1) - 1] ?? seasons[0];
+document.documentElement.style.setProperty("--forest-image", `url(assets/hybrid/seasons/${season}/BG-01.webp)`);
+const board = $("board");
+let data, active, selected, story, stopNarration, busy, feedback;
+const profile = () => data.profiles[active];
+const character = () => characters.find(c => c.id === active);
+const learner = () => profile().learning;
+const persist = () => save(localStorage, data);
+const task = () => learner().world.active;
+const stories = storyLibrary();
+
+function stopVoice() {
+  stopNarration?.();
+  stopNarration = null;
+  window.speechSynthesis?.cancel();
+}
+
+function speak() {
+  if (!profile().voice || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance($("task").textContent);
+  utterance.lang = "de-DE";
+  window.speechSynthesis.speak(utterance);
+}
+
+function home() {
+  stopVoice();
+  active = null;
+  story = null;
+  $("forest").hidden = true;
+  $("home").hidden = false;
+  $("characters").replaceChildren();
+  for (const c of characters) {
+    const p = data.profiles[c.id];
+    const card = document.createElement("article");
+    card.className = "character";
+    const title = document.createElement("h2");
+    title.textContent = c.name + " & " + c.guide;
+    const portrait = new Image();
+    portrait.src = `assets/characters/${c.id}-auswahl.webp`;
+    portrait.alt = "";
+    card.append(portrait, title, button(p.started ? "Weiterspielen" : "Beginnen", () => open(c.id)));
+    if (p.started) card.append(button("Spielstand löschen", () => {
+      if (!confirm(c.name + "s Spielstand wirklich löschen?")) return;
+      data = reset(data, c.id);
+      persist();
+      home();
+    }));
+    $("characters").append(card);
+  }
+}
+
+async function open(id) {
+  const library = await stories.catch(() => null);
+  if (!library) {
+    $("error").textContent = "Das Audioregister konnte nicht geladen werden.";
+    return;
+  }
+  active = id;
+  selected = feedback = null;
+  const p = profile();
+  p.started = true;
+  p.voice ??= true;
+  p.story.seen ??= [];
+  if (!p.learning.world) {
+    p.learning = LearnerProfile.create(id, character().name);
+    p.learning.spells = p.spells.slice();
+  }
+  p.learning.world.reviews = 0;
+  persist();
+  $("home").hidden = true;
+  $("forest").hidden = false;
+  updateVoiceButton();
+  if (p.story.pending) showStory(library, p.story.pending.type, p.story.pending.index);
+  else continueChapter(library);
+}
+
+function startStory(library, type) {
+  showStory(library, type, 0);
+}
+
+function showStory(library, type, index) {
+  stopVoice();
+  const scenes = library.scenes(type, character());
+  if (index >= scenes.length) {
+    profile().story.seen.push(type);
+    delete profile().story.pending;
+    persist();
+    story = null;
+    if (type === "book") showBook();
+    continueChapter(library);
+    return;
+  }
+  story = { library, type, index, scene: scenes[index] };
+  profile().story.pending = { type, index };
+  persist();
+  renderStory();
+}
+
+function renderStory() {
+  stopVoice();
+  const { library, type, index, scene } = story;
+  $("task").textContent = type === "intro" ? "Das Abenteuer beginnt" : type === "book" ? "Das Zauberzahlenbuch" :
+    chapterMissions.find(m => m.id === type)?.title ?? "Ein neuer Zauber";
+  const comic = document.createElement("section");
+  comic.className = "comic";
+  if (scene.image) {
+    const art = new Image();
+    art.src = `assets/comics/${scene.image}.webp`;
+    art.alt = "";
+    comic.append(art);
+  }
+  const caption = document.createElement("p");
+  caption.className = "caption";
+  const controls = document.createElement("div");
+  controls.className = "comic-controls";
+  controls.append(button("Neustart", () => showStory(library, type, 0)), button("Weiter", () => showStory(library, type, index + 1)));
+  comic.append(caption, controls);
+  board.replaceChildren(comic);
+  if (profile().voice) stopNarration = narrateComic(scene, caption);
+  else caption.textContent = scene.dialogue.map(([name, text]) => name + ": " + text).join(" ");
+}
+
+async function continueChapter(library = null) {
+  library ??= await stories;
+  const p = profile();
+  const { world } = learner();
+  const seen = p.story.seen;
+  if (!seen.includes("intro")) return startStory(library, "intro");
+  const spell = learner().spells.find(id => !seen.includes(id) && ["F01", "F03"].includes(id));
+  if (spell) return startStory(library, spell);
+  const mission = chapterMissions[world.mission];
+  if (!mission) {
+    if (!seen.includes("I09")) return startStory(library, "I09");
+    $("task").textContent = "Die ersten Freunde des Waldes";
+    const done = document.createElement("section");
+    done.className = "chapter-end";
+    const image = new Image();
+    image.src = "assets/comics/C-F01.webp";
+    image.alt = "Die Lumis feiern ihr Waldfest";
+    const text = document.createElement("p");
+    text.textContent = "Kapitel I abgeschlossen";
+    done.append(image, text);
+    board.replaceChildren(done);
+    return;
+  }
+  if (mission.id !== "I09" && !seen.includes(mission.id)) {
+    return startStory(library, mission.id);
+  }
+  const next = MissionSelector.next(learner());
+  p.spells = learner().spells.slice();
+  persist();
+  if (!next) return continueChapter(library);
+  if (!world.seen.includes(mission.id)) {
+    world.seen.push(mission.id);
+    persist();
+  }
+  if (!next.draft.tokens) {
+    next.draft = initial(next);
+    persist();
+  }
+  render();
+  if (next.draft.departing) await depart();
+  else speak();
+}
+
+function render() {
+  const current = task();
+  const focus = document.activeElement?.dataset.token;
+  $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
+    current.result === "correct" ? solution(current) : feedback || prompt(current);
+  renderBoard(board, current, season, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
+  if (focus) board.querySelector(`[data-token="${focus}"]`)?.focus({ preventScroll: true });
+}
+
+function solution(current) {
+  const answer = expected(current);
+  if (current.kind === "compare" && current.mechanic === "compare") {
+    return answer === 0 ? "Beide Gemeinschaften haben gleich viele Lumis." :
+      `Die Gemeinschaft mit ${Math.max(current.a, current.b)} Lumis ist größer.`;
+  }
+  if (current.kind === "discover" || current.kind === "split") {
+    return `${count(current.draft, "left")} + ${count(current.draft, "right")} = ${current.a}`;
+  }
+  if (current.kind === "swap") return `${current.a} + ${current.b} = ${current.b} + ${current.a} = ${current.a + current.b}`;
+  if (current.mechanic.includes("travel")) return `${current.a} − ${current.b} = ${current.a - current.b}`;
+  if (current.kind === "story") return answer ? "Die Lumis kommen zu ihren Freunden auf die Lichtung." :
+    `${current.b} Lumis reisen weiter. ${current.a} Lumis bleiben auf der Lichtung.`;
+  if (current.family === "missing-inverse") return `${current.b} + ${answer} = ${current.a} und ${current.a} − ${current.b} = ${answer}`;
+  return `${answer} Lumis`;
+}
+
+function onToken(id) {
+  if (busy) return;
+  const current = task();
+  const d = current.draft;
+  if (current.family === "count-field" && current.help >= 2) {
+    d.marked ??= [];
+    d.marked = d.marked.includes(id) ? d.marked.filter(mark => mark !== id) : [...d.marked, id];
+    return changed();
+  }
+  if (selected && d.phase !== "pair") {
+    const zone = d.tokens.find(token => token.id === id)?.group;
+    if (action(current, selected, zone)) return changed();
+  }
+  if (d.phase === "pair") {
+    const existing = current.draft.pairs.findIndex(pair => pair.includes(id));
+    if (existing >= 0) {
+      current.draft.pairs.splice(existing, 1);
+      return changed();
+    }
+    if (selected && selected !== id) {
+      if (action(current, selected, id)) return changed();
+    }
+  }
+  selected = selected === id ? null : id;
+  render();
+}
+
+function changed() {
+  selected = feedback = null;
+  persist();
+  render();
+}
+
+function onZone(zone) {
+  if (busy) return;
+  const current = task();
+  if (selected && action(current, selected, zone)) return changed();
+  if (current.draft.phase !== "answer") return;
+  if (current.kind === "compare") return onAnswer(zone === "left" ? 1 : -1);
+  if (["select", "split-choice"].includes(current.kind)) return onAnswer(count(current.draft, zone));
+}
+
+function onAnswer(answer) {
+  if (busy) return;
+  const current = task();
+  const result = AttemptEvaluator.submit(learner(), current.sequence, answer);
+  selected = null;
+  feedback = result === "retry" ? "Schau noch einmal genau hin. " + prompt(current) : null;
+  if (result === "correct") {
+    if (current.kind === "story") {
+      if (answer === 0) current.draft.tokens = current.draft.tokens.filter(token => token.community === "left");
+      else current.draft.tokens.forEach(token => { token.group = "left"; });
+    }
+    playGameSound("taskComplete");
+  }
+  persist();
+  render();
+}
+
+async function depart() {
+  const current = task();
+  busy = true;
+  await playDeparture(board);
+  busy = false;
+  current.draft.tokens = current.draft.tokens.filter(token => token.group !== "travel");
+  delete current.draft.departing;
+  if (current.mechanic === "travel") onAnswer(expected(current));
+  else {
+    current.draft.phase = "answer";
+    changed();
+    speak();
+  }
+}
+
+function onConfirm() {
+  if (busy) return;
+  const current = task();
+  if (!canConfirm(current)) return onAnswer(null);
+  if (current.draft.phase === "travel" && current.b > 0) {
+    current.draft.departing = true;
+    persist();
+    return depart();
+  }
+  const result = confirmAction(current);
+  if (result === "correct") onAnswer(expected(current));
+  else {
+    changed();
+    speak();
+  }
+}
+
+function onNext() {
+  const current = task();
+  feedback = selected = null;
+  if (current.result === "demonstrated") {
+    learner().world.active = null;
+    MissionSelector.next(learner(), Date.now(), current);
+  } else MissionSelector.advance(learner());
+  persist();
+  void continueChapter();
+}
+
+function showBook() {
+  const content = $("spells");
+  content.replaceChildren();
+  for (const spell of profile().spells) {
+    const p = document.createElement("p");
+    p.textContent = { F01: "Rettungszauber", F03: "Reisezauber" }[spell];
+    content.append(p);
+  }
+  if (!content.childElementCount) content.textContent = "Die ersten Zauber warten im Wald auf dich.";
+  if (!story && task()?.result === "correct") {
+    const entry = document.createElement("p");
+    entry.textContent = solution(task());
+    content.append(entry);
+  }
+  $("book-dialog").showModal();
+}
+
+installDrag(board, (id, target, zone) => {
+  if (!busy && moveToken(task(), id, target, zone)) changed();
+});
+$("menu").onclick = () => { if (!busy) $("menu-dialog").showModal(); };
+$("close-menu").onclick = () => $("menu-dialog").close();
+$("exit").onclick = () => { $("menu-dialog").close(); home(); };
+$("restart").onclick = () => {
+  $("menu-dialog").close();
+  if (story) return showStory(story.library, story.type, 0);
+  if (!task() || task().result) return;
+  task().draft = initial(task());
+  changed();
+};
+$("book").onclick = async () => {
+  if (busy) return;
+  if (story || profile().story.seen.includes("book")) showBook();
+  else startStory(await stories, "book");
+};
+$("close-book").onclick = () => $("book-dialog").close();
+
+function updateVoiceButton() {
+  $("voice").setAttribute("aria-pressed", String(profile().voice));
+  $("voice").textContent = profile().voice ? "🔊" : "🔇";
+}
+
+$("voice").onclick = () => {
+  profile().voice = !profile().voice;
+  persist();
+  updateVoiceButton();
+  stopVoice();
+  if (story) renderStory();
+  else if (profile().voice) speak();
+};
+
+$("help").onclick = () => {
+  if (busy || story || !task() || task().result) return;
+  const current = task();
+  current.help = Math.min(4, current.help + 1);
+  if (current.help === 1) {
+    persist();
+    speak();
+    return;
+  }
+  if (current.help === 2) feedback = "Schau dir die Gemeinschaften und ihre Anordnung an. " + prompt(current);
+  if (current.help === 3) {
+    feedback = thirdHint(current);
+    const d = current.draft;
+    const source = d.phase === "travel" && count(d, "travel") > current.b ? "travel" :
+      d.phase === "move" && ["add", "five-add", "missing", "build"].includes(current.kind) ? "wagon" :
+      current.kind === "join" ? "right" : "left";
+    d.hintToken = d.tokens.find(token => token.group === source && !d.pairs.some(pair => pair.includes(token.id)))?.id;
+  }
+  if (current.help === 4) {
+    demonstrate(current);
+    AttemptEvaluator.demonstrate(learner(), current.sequence);
+  }
+  persist();
+  render();
+  speak();
+};
+
+function thirdHint(current) {
+  const d = current.draft;
+  if (d.phase === "travel") return "Vergleiche die Reisenden mit dem Auftrag. Schiebe einen Lumi in die passende Richtung.";
+  if (d.phase === "pair") return "Wähle einen freien Lumi und suche ihm einen freien Partner mit der anderen Rune.";
+  if (d.phase === "move") return "Wähle einen Lumi und verschiebe ihn auf die andere Fläche. Prüfe danach, was sich verändert hat.";
+  if (current.kind === "compare") return "Ordne in Gedanken jedem Lumi einen Partner zu. Schau, ob einer ohne Partner bleibt.";
+  if (current.kind === "count") return "Beginne links und zähle jeden Lumi genau einmal.";
+  return "Schau zuerst auf eine sichtbare Teilmenge. Überlege, wie die andere Teilmenge dazu passt.";
+}
+
+function demonstrate(current) {
+  const d = current.draft;
+  if (d.phase === "pair") {
+    const left = d.tokens.filter(token => token.community === "left");
+    const right = d.tokens.filter(token => token.community === "right");
+    d.pairs = left.slice(0, right.length).map((token, i) => [token.id, right[i].id]);
+  } else if (d.phase === "travel") {
+    d.tokens = d.tokens.slice(current.b);
+  } else if (d.phase === "move") {
+    const split = ["split", "discover", "join"].includes(current.kind);
+    const target = ({ split: current.b, discover: 1, join: current.a + current.b, build: current.a,
+      missing: current.a, inverse: current.a })[current.kind] ?? current.a + current.b;
+    d.tokens.forEach((token, i) => { token.group = i < target ? "left" : split ? "right" : "wagon"; });
+  }
+  d.phase = "answer";
+}
+
+try {
+  data = load(localStorage);
+  home();
+} catch {
+  $("error").textContent = "Der Spielstand konnte nicht gelesen werden.";
+}

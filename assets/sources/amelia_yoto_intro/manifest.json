@@ -1,0 +1,47 @@
+{
+  "replaces": [
+    "C-A01",
+    "C-A02",
+    "C-A03",
+    "C-A04"
+  ],
+  "companion": "Yoto",
+  "assets": [
+    {
+      "id": "C-A01",
+      "scene": "Schulbibliothek",
+      "png": "C-A01.png",
+      "webp": "C-A01.webp",
+      "width": 828,
+      "height": 462,
+      "target": "assets/comics/C-A01.webp"
+    },
+    {
+      "id": "C-A02",
+      "scene": "Waldvision",
+      "png": "C-A02.png",
+      "webp": "C-A02.webp",
+      "width": 827,
+      "height": 462,
+      "target": "assets/comics/C-A02.webp"
+    },
+    {
+      "id": "C-A03",
+      "scene": "Magisches Bündnis",
+      "png": "C-A03.png",
+      "webp": "C-A03.webp",
+      "width": 828,
+      "height": 465,
+      "target": "assets/comics/C-A03.webp"
+    },
+    {
+      "id": "C-A04",
+      "scene": "Portal",
+      "png": "C-A04.png",
+      "webp": "C-A04.webp",
+      "width": 827,
+      "height": 465,
+      "target": "assets/comics/C-A04.webp"
+    }
+  ]
+}

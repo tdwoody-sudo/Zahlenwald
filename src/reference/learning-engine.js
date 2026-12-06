@@ -1,3 +1,6 @@
+import { skillCatalog } from "./skill-catalog.js";
+import { chapterMissions, familyDefinitions, expected } from "../families.js";
+
 const learningConfig = Object.freeze({
   independentFamilies: 2,
   practicePerFamily: 2,
@@ -32,36 +35,14 @@ const TaskFamilyRegistry = (() => {
   const families = {};
   function define(id, key, form, scope, kind, generate, source, options = {}) {
     families[id] = Object.freeze({ id, skill: "K-" + key, form, scope, kind, generate, source, grade: 1,
-      formation: typeof pixelGrass === "undefined" ? undefined : pixelGrass.settings(id), ...options });
+      ...options });
   }
-  const numbers = (max, min = 0) => Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
-  const pairs = (max, relation) => numbers(max).flatMap(a => numbers(max).filter(b => relation(a, b)).map(b => [a, b]));
-  define("count-field", "A01", "Lichtung", 5, "count", max => numbers(max).map(a => [a]));
-  define("count-row", "A01", "Reihe", 5, "count", max => numbers(max).map(a => [a]));
-  define("count-ten", "A01", "Lichtung", 10, "count", max => numbers(max).map(a => [a]));
-  define("count-ten-row", "A01", "Reihe", 10, "count", max => numbers(max).map(a => [a]));
-  define("five-frame", "A02", "Fünferfeld", 10, "count", max => numbers(max).map(a => [a]));
-  define("five-parts", "A02", "Fünfergruppen", 10, "count", max => numbers(max).map(a => [a]));
-  define("split-open", "A05", "Zwei Lichtungen", 10, "split", max => numbers(max, 1).map(a => [a]), [7]);
-  define("split-fixed", "A05", "Teil und Ganzes", 10, "split", max => pairs(max, (a, b) => a > 0 && b <= a), [7, 0]);
-  define("rescue-add", "C02", "Lichtung", 5, "add", max => pairs(max, (a, b) => a > 0 && b > 0 && a + b <= max), [2, 3]);
-  define("rescue-join", "C01", "Zwei Gruppen", 5, "join", max => pairs(max, (a, b) => a > 0 && b > 0 && a + b <= max), [3, 2]);
-  define("add-meadow", "C02", "Lichtung", 10, "add", max => pairs(max, (a, b) => b > 0 && a + b <= max));
-  define("add-join", "C01", "Zwei Gruppen", 10, "join", max => pairs(max, (a, b) => a > 0 && b > 0 && a + b <= max));
-  define("swap-groups", "C04", "Zwei Gruppen", 10, "swap", max => pairs(max, (a, b) => a > 0 && b > 0 && a !== b && a + b <= max));
-  define("swap-equation", "C04", "Gleichung", 10, "swap", max => pairs(max, (a, b) => a > 0 && b > 0 && a !== b && a + b <= max));
-  define("travel-portal", "D01", "Lichtung", 10, "subtract", max => pairs(max, (a, b) => b > 0 && b <= a), [8, 3]);
-  define("travel-remaining", "D01", "Gleichung", 10, "remain", max => pairs(max, (a, b) => b > 0 && b <= a));
-  define("missing-friends", "D02", "Zielmenge", 10, "missing", max => pairs(max, (a, b) => a > b), [7, 4]);
-  define("missing-inverse", "D02", "Gleichung", 10, "missing", max => pairs(max, (a, b) => a > b));
-  define("missing-parts", "C03", "Zwei Gruppen", 10, "missing", max => pairs(max, (a, b) => a > b));
-  define("missing-equation", "C03", "Gleichung", 10, "missing", max => pairs(max, (a, b) => a > b));
-  define("compare-groups", "A04", "Zwei Gruppen", 10, "compare", max => pairs(max, () => true), [8, 5]);
-  define("compare-pairs", "A04", "Paare", 10, "compare", max => pairs(max, () => true));
-  define("difference-pairs", "D03", "Paare", 10, "difference", max => pairs(max, (a, b) => a !== b), [8, 5]);
-  define("difference-equation", "D03", "Gleichung", 10, "difference", max => pairs(max, () => true));
-  define("inverse-groups", "D04", "Zwei Gruppen", 10, "remain", max => pairs(max, (a, b) => b > 0 && a > b));
-  define("inverse", "D04", "Gleichung", 10, "remain", max => pairs(max, (a, b) => b > 0 && a > b));
+  for (const family of familyDefinitions) {
+    define(family.id, family.skill, family.id, family.scope, family.kind, family.generate, family.source, {
+      mechanic: family.mechanic, layout: family.layout, expected,
+      validate: (task, answer) => answer === expected(task)
+    });
+  }
 
   function limit(family, maximum) { return Math.min(family.scope, maximum); }
   return {
@@ -70,7 +51,7 @@ const TaskFamilyRegistry = (() => {
     create(family, params, maximum, sequence, review = false) {
       const [a, b = 0] = params;
       return {
-        family: family.id, skill: family.skill, form: family.form, kind: family.kind, params,
+        family: family.id, mechanic: family.mechanic, layout: family.layout, skill: family.skill, form: family.form, kind: family.kind, params,
         scope: limit(family, maximum), a, b, review,
         id: "I:" + family.id + ":" + params.join("-"), sequence,
         help: 0, errors: 0, draft: {}, result: null
@@ -78,18 +59,6 @@ const TaskFamilyRegistry = (() => {
     }
   };
 })();
-
-const chapterMissions = [
-  ["I01", "Die Sprache der Lumis", ["count-field", "count-row"], "lumis"],
-  ["I02", "Gemeinsam sind wir stärker", ["five-frame", "count-ten", "five-parts", "count-ten-row"]],
-  ["I03", "Die geteilte Lichtung", ["split-open", "split-fixed"]],
-  ["I04", "Die erste Rettung", ["rescue-add", "rescue-join"], null, "F01"],
-  ["I05", "Immer mehr Lumis", ["add-meadow", "swap-groups", "swap-equation", "add-join"]],
-  ["I06", "Neue Wege", ["travel-portal", "travel-remaining"], "reise", "F03"],
-  ["I07", "Die fehlenden Freunde", ["missing-friends", "missing-equation", "missing-inverse", "missing-parts"]],
-  ["I08", "Zwei Gemeinschaften", ["compare-groups", "difference-pairs", "compare-pairs", "difference-equation"]],
-  ["I09", "Das Fest der Lumis", ["inverse", "split-fixed", "add-meadow", "missing-equation", "difference-pairs", "inverse-groups"]]
-].map(([id, title, families, story, spell]) => ({ id, title, families, story, spell }));
 
 const AttemptEvaluator = (() => {
   const day = time => Math.floor(time / 86400000);
@@ -155,7 +124,7 @@ const AttemptEvaluator = (() => {
     form.correct++;
     task.result = "correct";
     const today = day(now);
-    if (task.help < 2 && task.errors === 0) {
+    if (task.help < 2 && task.errors === 0 && task.kind !== "discover") {
       const firstEvidence = Object.values(entry.independent);
       entry.independent[task.family] ??= { day: today, form: task.form };
       if (Object.keys(entry.independent).length >= learningConfig.independentFamilies) {
@@ -286,3 +255,5 @@ const ProgressStore = {
     return profile;
   }
 };
+
+export { SkillRegistry, LearnerProfile, TaskFamilyRegistry, AttemptEvaluator, MissionSelector };

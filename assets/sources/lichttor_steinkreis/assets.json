@@ -1,0 +1,44 @@
+{
+  "portal": {
+    "frameSize": [
+      512,
+      384
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "anchor": [
+      256,
+      365
+    ],
+    "durationMs": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "loop": false,
+    "frames": [
+      "lichttor_01.png",
+      "lichttor_02.png",
+      "lichttor_03.png",
+      "lichttor_04.png",
+      "lichttor_05.png",
+      "lichttor_06.png"
+    ]
+  },
+  "ring": {
+    "file": "steinkreis.png",
+    "size": [
+      616,
+      255
+    ],
+    "anchor": [
+      308,
+      254
+    ]
+  }
+}

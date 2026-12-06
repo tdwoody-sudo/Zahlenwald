@@ -1,0 +1,17 @@
+{
+  "size": [
+    960,
+    540
+  ],
+  "files": [
+    "waldlichtung.webp",
+    "waldlichtung-morgen.webp",
+    "waldlichtung-bluete.webp",
+    "waldlichtung-herbst.webp",
+    "waldlichtung-mond.webp",
+    "waldlichtung-nebel.webp",
+    "waldlichtung-regen.webp"
+  ],
+  "rain": "cool palette derived from standard; animated rain separate",
+  "status": "prepared; game test pending"
+}

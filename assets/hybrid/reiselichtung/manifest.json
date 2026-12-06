@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "coordinateSpace": "local pixels top-left",
+  "notes": "Proposed loader schema; decorations outside usable polygon; procedural ring and travel path by code. FX03 is rune fade, not travel path. Seasonal color variants only, not snow geometry.",
+  "assets": [
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "040eaf7a30316bd8f95f808a3dc38e2cc7445747434c98de8d9e92d093ec0fc4",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "5a4a444222004e83164c8530bac8ebaba0f58dc936906a68a0681baa9049b621",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c67ff3d94529b877f26ada6f275e2815b64ce4c9808a0011d0c9225e4aa0560e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "0d003edb0e2c1fea8c85159840abe3475a254204601b0884fc8186a9d537bad9",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "9372c9ab61ea77d349c410e9042ecdd1e22fdb433e58f90d5ff4d09eae60dddf",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a82100b2a07aad7d059c1d47dcadd9f47f8afc0f6b41112e9fb6bdf000cae6a3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "11b4c7379ececaec350a68c7b491ae73688b6f639ccf6bcc0fd394660421353c",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "4314248171280ef55ebce8e45cd97d1a81229259a89f21ffb15ddfaf23b6fbb6",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "6ee86299756550b242c4c69ab74ab3af328e1dc0d1afda8366556c1d181766a0",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "5ef1572605772478d872d398e9fdbc30bc812344ab264c6deb0c227e978730ca",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "b1438808da33da08c72b6defc61966e4b801fadb9cc2d56c44316f6e162bfd54",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c08b47cdf4a211adba06586323ccea717c146b5f23c07b375bdc8e117e4dad98",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "3be9f7bed3c0bf73745dc438c6edc335ebec71266a24b2bf9ef41dda3dd6b754",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "0e42e47d8088e41f2f73c459de5e7587a83a4eee419aaa16e08e894c02afcb77",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "bbd1b77870878d54d6a5563b61b527cf3b5a85e41f5d35f628139642ce7ab0aa",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "5e1b32b0619919e39bbbe51b9c264980bf998f36c98f811eed469e037faf74d1",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-01-Standard/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "6ee9750f1bf31a845ab075e420eddb5a5f61748078367cf0e9b8cd5ad50d8607",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "37318a7ace8c58a949e21c75897964bbf09f0f6c2cb8dad9e2d2eff984933877",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "b1cfc66f2c67bbfac504eee11e2a9ac581968ac1c706065ca31158c28941387c",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "69e26eb9ac2db7fb045097974764974ef9741f6a0e1dd768b61311d901461be0",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "05d276ad7a0c8e70ab99f9d2974b16af86a9cb1f427ea9bc6049ccee8a9faf08",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f59ede0e9553c29405e46535e224f327454daeb88526774b420a39e9b6ff2abe",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "fc11311d3d48e21e5c12ca55fd26d18a133748e4261108bc39aaae22c82020d5",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "98683e1c46af5fee9111212e1796c7653d094c712f1a6042fd752aa5681cbe20",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "0366804aa1a84cb2ad1c4f7e6caeb7bd7887633fa0983ce53eb0efa89a85dff9",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "ff212bd17d53e98b9d1ed4f6acfd432f6aa5c5f969ae513b35d06e7cb29e7a34",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "e3d1ac7b41e001815581c8ca7d660515b9e3edc66d5d41fb360eaceb9f391d0c",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "314077a9b9e1a6fb80f8f6c7ae99c79747ec4f631d15664931f214a602685216",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "60fba08cf75176ede29e4e00b28786d40798b476af9971cfae88efbbeb1de60e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "79cfa7f820d2543403ad34dde733f57ac4ef80819e5363e71e12342b98310c52",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "fba4de5140796f91f21ac9a4b16c399287773c32bfb51036c2ce7b5f79730c78",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "2a6741845ce2e8836922736a0572713b655d9fe5c8c2b83646cd364b990b026f",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "e7f42748fb31c8d87d666386c7f230d53926bbce0e0efa867c8027b1d784f9ce",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-02-Morgen/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "818d5ae08542cb5979a0385a709fc7738645dd363e911776539a87730aa9ab83",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "7786026b9916859b2d9526472bab8f427ddc8326f4c825e7d549ef48cd2ed645",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "3dd67888238aa1ef5c5c77ca2896806b09244883d525748cf93ca6bb8d083a6a",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "befca6ec3f0cc512b7ed264d2a501d0241e68eb6638371d811575b3fa21f2396",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "ee0aff984dc359e34078d96f55d66564b315452cbe3836ab973a3baff5e14b16",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c7e94802ff55326ba3fd2c1493d3ed5b806c36f692a354fce2d0a59dd4462762",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "8b799991e41424278740bc8d4cf08170f31f8f03770fc12afab71a07480142e5",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f71d539a7ba6b5eede58385bb0322390bafe0f0d5be6f6255c263abb5d81fd5f",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "7571f6e3b9c0cb2c8a93926035c35171fb8ca1b260c15bca8a90c4bd9dbdb49d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c23d81a0cfa3d8bca67d236ba72a1321819675bbde976bf8a63674ae70ab8a36",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "0482fd84834786693125d2cc1a14ec5b61d9f268de6e6f739618eb6894cec8d7",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c5527a06bb49570d801d5237fe562533b8e128093becfa3d4b06b69435cf632f",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "d76b0bbd5d153a93b0bc1672231e87479ccb931a4456972db32414e86988d44e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c941e0eb54a3ee001b4bc39d22b710b76e6a0675e53adcd09a1f1b66142143bc",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "3a190b1eba98343804b148eda1755d30b2a3a97f7a2a7eb41bfa3364da11ebc1",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "b918fb48fcfa1a73c1c6beca47a5a18940c2f784a3083fb5476191f047291065",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f66e935fdd31c9d68ba903a2b74d1c3f827d7cbd7d5b66eb8a898856958b6301",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-03-Fruehling/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "515eea90c6eecc6ade30b125618ec2e064569b756dd2d65b312198d2ae95613b",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "6422a93423817818f92f30c4de089593a1ad641dad8bd8b2d7d7974d8a9d1028",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "8b2f5fb01ebf027c1a95550739db263319e990be5f4a2e1a82ace8de355a6874",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "6feed9f590fc1723a3bfcf5b6c3091cfb86b90226aa0aa361a9ce28b95567733",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "5314a81d9d646817ce14fd57a34631d5caee9996f6e1bfef4dd14782be234712",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "9b81793341a97e0463d494698038caaab169b7b9770a9e735676d66c46b80884",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "85482cb665328c912194c0787b336101c59bfa08fe2a7c1472fe406ddd4f9cb4",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "01c4cb770328f13282abca0e25cc25b505e7549f977cdeed6f3e0b512a97588c",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f4201666fa98b283900c880cfe401addd58a6566b7c201d32598250da385cbfd",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "649b6b055fe4aa75f25a472bc422f359e71249aafefd2cac931c9ee60eef9ad6",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "7b351d423c1d1547a2297983454cb25c4a22d1183b8fb0ff611e8a5e5fc77fd6",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "cd30f1bea2c238f1bce6ded6087e87de4d47503c3f329eaddf1709d72193da56",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "98be53ffff5756fb900a6afed2eef97e3eb930d08d6ad1a2ca17eccb922c72b1",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "04eb96a3fb0cfdd530b67948d464756002db432d3b470cb7b4ca451345545ec8",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "599fe18f2779565320407920483475b40ec3389602d72d289565a9eb9982bc4d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "9bc9e50cef5623d7c17b801c9374e3a828a0bf8641b61c1c56ce4af93d4d022c",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "b07c1c4cec597776f85b5543e310db1a555fd835f8252b03306d3e5c19a4ee6b",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-04-Herbst/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "722bdca499c920e0684188402448d17f71d4eee8835c2422cb7513e7f8d4c0d3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "2b837141d21f23c4b8ea25aa8a97a3a59d76d94e3cb8cbb690696c2fd147020d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "ee1dd02e1e184ac1c0b81d67facd7a0b36c872843c0c7735000e428316420bde",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "30287b08ada151ce8c6598401c16ccc47ca28459e128eb5da401c6bea54b33b9",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f4db213802900834344daf06eaebec81d0b41ddb521c8f1c47c62f501886277d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "d2b325b823271990b9d68a101325db4fdaf9898c3bbcd7b25b11cf03c5ad5457",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "253e3796a92829d094587de3e6eeb608f482b151b19152578f232f7c396820c2",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c10978a484a71155d4b9136139026c5c5e1f92d5b75281ae035ea4cca6734d41",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "ac7b522de4535f851c8127e017e2a2081a587512cc02620927e9cdbe98841eb3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "dabe054c1d82a5dd3e3c477a16a63153bab2318a36113650ca4d04e287a4a628",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "3c91abc8288320c4ae602254e3437878e21ff3e02969cb1f2e2cec678ef50abb",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "14301d70fee8776cbdfea85b9a0e4bfd4c2d97b47057be08b1a14bb6cc5e2a6b",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "05ce60c697524864df4c666cd733834c785bf535fd4caca012427ceded0d4974",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "412ebaa8e578dd5841d1eaddd4adbd34df34fa13a4105521e789b5f95055fc10",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "91fdef9158ffc408e65e77ae2ce388f17e73c762695490bfab940062a5ca7e78",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "3281ad9f3031a5182e946aeff6927073bd6e19f417e400b83e3e6bcfab5d60e7",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "88c1580ab62873e6d4ae1fedbcd2696fcabe074494c395a69e316cdc47f768ad",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-05-Winter/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "675bddea55847a27783d3265f528d47c15787275d44f6b0ad5ff06b86e7548ca",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "460c1d9b40393a1680acc9c8688c09bff59dd7aa6bca849caa8b5df144fd170d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "0bec7dc7170d36368e8edb6c81b4efd770e5130d203298d9547db620d6142f4b",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "01c515f160498eda6eb8e0a3da575c1bf99b45b560879789456e3923d6c53e3f",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "80415e9ca0b0ffd3c065c4bc2bfcbdb5e2eebacea2773b425200d73633a5028d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "85f604a872d50581720e212feab61a7ba1fc253b79b23c6daa5a4301be79aa9a",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "963b93c6a15a303fb6a9c6bf63b08291b23f938b1a0fc46f28ccd7bbe5edf9f3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "18085728af58cb18343aa10d7c31aaf805d8f675eab7fbaf4ac430b0343ea4e7",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "4c884397e33b1295a9b949c352cf80735ecb69d5e861f43d1f6db0e4643b1bbc",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a7cb92b043f626b45006c418276a6333dec369a3f1acf513a227c5042c0bf0e6",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "7c630034c3ce815b3619cfadbd75ad10945a60e316e454c178bbbc13978354ae",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "9e0176acdf2802e066d646a9b59b050dcea12e87993449134255939c6218f3ec",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "d7c94e29bbe6a7edb3278cde39b14339d84efba171bfd876a55ec14bf557cc95",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "d2b4141f0cccb4c0010209ad0ee39bea134379dd65af19cde912ecec3c9caa5e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "73e80e3e01310f55abb02ca7275529937cbc0ee384fafa05e27faf6938523906",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a8702f4f51fc548376a4ba1c55c607e8837a43faadba0f23c39f5aa93ce89f66",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "982b1f994fa10b2e43453be187d8c8ccbf884ce490dafd57d4eca09195b33795",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-06-Mondlicht/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a605be8a7d70c0771a70c7c31376d8a8d4db0b6b6c564a1babcae48c9c7c4812",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "4c9bfaa263d56dd4a241903d7b1f5143d9ee342ed45813f87c643a3434f4531b",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "352fbd51a477e7f0cb6193e1224631d1b468b5ba2a47e57d7236ba990f45e5bd",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-03.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "7966ef7e16fdc10eae33a577792786aa82a6d9693488e25adc2490ba23f42f42",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-04.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "b4edec880e0e385ed0a1ada517e91bd5206b03585fd9d8213b9d7f783566b140",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-05.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "87cbead067c7737728a175fac9de211dedf37294e0b6923780e6ee0b99380d32",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-06.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "958a5e419914a4a1d619d5b9cb3568ded2a48e49e23c63bf1822e722e027624d",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-07.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "780608e7dda5d9e4b6661c53d0c1cd994f0b3a69c4ec4238209942738ae5a30a",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-08.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "1850e6f7e0057f77adee9c63a69d8fe2ae185434585e1f3c70a0ae2b0943b429",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-09.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "f57eab29ed7ea34686165149278b421c5bed70c81bcb751c161b83759f5627c3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-10.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "bab41b843eef6b648c457349cc881e9522ef9afca57ddd8357c378ee9a54344e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-11.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "174d387f251834c4c6f28460a7b79257015dab70bd1ade9701eb31d55c48391a",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-12.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "c097e28bc02de170f32cafefe68abbef00f3cfe0b6cd8126715a014c1a2448e9",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-13.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "59ec63a1360541539cf653990780d31333550e658739c729afc31111e8851605",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-14.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "70424b23dcb869a3c6fb4caf4f2eb62beb1c648a8d6b502c6fe444165fa452b9",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-15.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "1a11f5c6c29000dd7a6411dfb3a6b07be8da68b76c7bfaec01e7fa7ca6cac8e3",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-16.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a7ecbb2e5f4c03c94cb7ce035cfd1c8fb94ae86294244e160308bb18bb93d74e",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/BG-07-Regen/ST-01-17.png",
+      "size": [
+        128,
+        96
+      ],
+      "sha256": "a6a4df9c4f76b7b342d8bce4b53cc12a643bfe5317dc8533746951ffba41e8be",
+      "anchor": [
+        64,
+        84
+      ],
+      "kind": "decoration",
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/ST-01-FX01.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "bdc28ca4e414ca30a663414b63685db8c9dd6db1c865c378e6792b2b51089c4c",
+      "kind": "rune",
+      "cell": [
+        128,
+        128
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        }
+      ],
+      "loop": true,
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/ST-01-FX02.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "db5cc7f24cec40671df4d746973cf071be8f4632f1a1593c37b0eae98945b489",
+      "kind": "rune",
+      "cell": [
+        128,
+        128
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        }
+      ],
+      "loop": false,
+      "filter": "nearest"
+    },
+    {
+      "path": "assets/hybrid/reiselichtung/ST-01-FX03.png",
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "d035a18bc52c9e74ceeed5e1852cd9e28af388a40576732eb58ba5cd053adc93",
+      "kind": "rune",
+      "cell": [
+        128,
+        128
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        },
+        {
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "durationMs": 100,
+          "anchor": [
+            64,
+            64
+          ]
+        }
+      ],
+      "loop": false,
+      "filter": "nearest"
+    }
+  ]
+}

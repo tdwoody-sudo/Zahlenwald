@@ -69,3 +69,5 @@ function migrateTaskProgress(profile) {
     currentLesson: savedTaskId(profile.currentLesson)
   };
 }
+
+export { migrateTaskProgress };

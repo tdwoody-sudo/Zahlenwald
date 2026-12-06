@@ -1,0 +1,1 @@
+Neue quadratische Auswahlporträts. Code-Werkstatt: nur Luna und Amelia in der Charakterauswahl auf die neuen Einzelbilder umstellen; alte Figurenatlanten und übrige Figuren erhalten. Bestehende Kartenrahmen und UI unverändert lassen. Alte Blinzelanimation für diese beiden Karten deaktivieren, bis passende Frames existieren. Begleiternamen Lottel und Yoto. Browserprüfung offen.

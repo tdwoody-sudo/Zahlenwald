@@ -340,3 +340,5 @@ const introRecordings = {
   "C-L04.02.LUNA.v1": {"file": "c_l04_02_luna_v1.mp3", "volume": 0.582, "speechStart": 0.091, "speechEnd": 1.062},
   "C-L04.03.LOTTEL.v1": {"file": "c_l04_03_lottel_v1.mp3", "volume": 1, "speechStart": 0, "speechEnd": 5.791}
 };
+
+export { introStories, introRecordings, lessonDialogues };

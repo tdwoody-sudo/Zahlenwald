@@ -1,0 +1,1 @@
+Prüfkandidat, nicht automatisch integrieren. Alte Felder erhalten. Lottel/Yumi Anker 128/238 vorläufig, Zeiten und Loop offen. Symbiose besitzt bereits individuelle durationMs; unverändert. Suri ausgeschlossen. Index ist Prüfansicht, kein neuer Laufzeitloader. PNGs unverändert. Visuelle Prüfung und Code-Abgleich offen.

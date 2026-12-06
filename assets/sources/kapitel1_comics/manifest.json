@@ -1,0 +1,32 @@
+{
+  "C-R01": {
+    "path": "assets/comics/C-R01.webp",
+    "width": 1600,
+    "height": 900,
+    "status": "visual_review_pending",
+    "paths": [
+      "Luna",
+      "Amelia"
+    ]
+  },
+  "C-R02": {
+    "path": "assets/comics/C-R02.webp",
+    "width": 1600,
+    "height": 900,
+    "status": "visual_review_pending",
+    "paths": [
+      "Luna",
+      "Amelia"
+    ]
+  },
+  "C-F01": {
+    "path": "assets/comics/C-F01.webp",
+    "width": 1600,
+    "height": 900,
+    "status": "visual_review_pending",
+    "paths": [
+      "Luna",
+      "Amelia"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "FG-L": {
+    "atlas": "FG-L.png",
+    "gif": "FG-L.gif",
+    "frameWidth": 426,
+    "frameHeight": 362,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      213,
+      354
+    ],
+    "loop": true
+  },
+  "FG-R": {
+    "atlas": "FG-R.png",
+    "gif": "FG-R.gif",
+    "frameWidth": 427,
+    "frameHeight": 346,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      213,
+      338
+    ],
+    "loop": true
+  },
+  "FG-G01": {
+    "atlas": "FG-G01.png",
+    "gif": "FG-G01.gif",
+    "frameWidth": 491,
+    "frameHeight": 79,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      245,
+      71
+    ],
+    "loop": true
+  },
+  "FG-G02": {
+    "atlas": "FG-G02.png",
+    "gif": "FG-G02.gif",
+    "frameWidth": 477,
+    "frameHeight": 329,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      238,
+      321
+    ],
+    "loop": true
+  },
+  "FG-B01": {
+    "atlas": "FG-B01.png",
+    "gif": "FG-B01.gif",
+    "frameWidth": 356,
+    "frameHeight": 283,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      178,
+      275
+    ],
+    "loop": true
+  },
+  "FG-B02": {
+    "atlas": "FG-B02.png",
+    "gif": "FG-B02.gif",
+    "frameWidth": 350,
+    "frameHeight": 322,
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "frameDurationMs": 500,
+    "anchor": [
+      175,
+      314
+    ],
+    "loop": true
+  }
+}

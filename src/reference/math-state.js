@@ -74,3 +74,5 @@ const mathState = (() => {
 
   return { create, value, complete, add, bundle, move, split, startDeparture, finishDeparture };
 })();
+
+export { mathState };

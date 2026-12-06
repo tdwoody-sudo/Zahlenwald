@@ -1,0 +1,349 @@
+{
+  "cell": [
+    256,
+    256
+  ],
+  "grid": [
+    6,
+    4
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        128
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 1,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        134
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 2,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        134
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 3,
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        134
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 4,
+      "rect": [
+        1024,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        128
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 5,
+      "rect": [
+        1280,
+        0,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        128
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 6,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        100
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 7,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        105
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 8,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        124,
+        100
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 9,
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        126
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 10,
+      "rect": [
+        1024,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        105
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 11,
+      "rect": [
+        1280,
+        256,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        101
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 12,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        98
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 13,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        126,
+        101
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 14,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        125,
+        105
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 15,
+      "rect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        125,
+        104
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 16,
+      "rect": [
+        1024,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        125,
+        104
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 17,
+      "rect": [
+        1280,
+        512,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        109
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 18,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 19,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 20,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 21,
+      "rect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 22,
+      "rect": [
+        1024,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    },
+    {
+      "index": 23,
+      "rect": [
+        1280,
+        768,
+        256,
+        256
+      ],
+      "face_anchor": [
+        127,
+        99
+      ],
+      "mouth_present": true
+    }
+  ],
+  "anchor_note": "Source face anchor per frame; body target anchors require separate calibration."
+}

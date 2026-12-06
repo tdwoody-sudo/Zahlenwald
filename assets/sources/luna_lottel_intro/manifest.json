@@ -1,0 +1,30 @@
+[
+  {
+    "id": "C-L01",
+    "path": "assets/comics/C-L01.webp",
+    "width": 831,
+    "height": 457,
+    "replace": true
+  },
+  {
+    "id": "C-L02",
+    "path": "assets/comics/C-L02.webp",
+    "width": 830,
+    "height": 457,
+    "replace": true
+  },
+  {
+    "id": "C-L03",
+    "path": "assets/comics/C-L03.webp",
+    "width": 831,
+    "height": 476,
+    "replace": true
+  },
+  {
+    "id": "C-L04",
+    "path": "assets/comics/C-L04.webp",
+    "width": 830,
+    "height": 476,
+    "replace": true
+  }
+]

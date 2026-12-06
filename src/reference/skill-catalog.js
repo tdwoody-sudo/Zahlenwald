@@ -69,3 +69,5 @@ const skillCatalog = [
   ["K-F10","Rest interpretieren","F04","bis 1 Mio."],
   ["K-F11","Überschlag/Kontrolle","A10,F03,F08","bis 1 Mio."]
 ];
+
+export { skillCatalog };

@@ -1,0 +1,14 @@
+[
+  {
+    "character": "amelia",
+    "path": "assets/characters/amelia-auswahl.webp",
+    "width": 600,
+    "height": 600
+  },
+  {
+    "character": "luna",
+    "path": "assets/characters/luna-auswahl.webp",
+    "width": 600,
+    "height": 600
+  }
+]

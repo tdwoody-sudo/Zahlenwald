@@ -1,0 +1,218 @@
+[
+  {
+    "id": "C-L01",
+    "source": "luna_lottel_intro.zip/C-L01.png",
+    "source_sha256": "a953206d29eaca551e78c5468a247d90deee0641924916a7c89c5f9765591ba9",
+    "source_size": [
+      831,
+      457
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      880
+    ],
+    "edge_extension": [
+      0,
+      10,
+      0,
+      10
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-L01.png",
+    "runtime": "assets/comics/C-L01.webp"
+  },
+  {
+    "id": "C-L02",
+    "source": "luna_lottel_intro.zip/C-L02.png",
+    "source_sha256": "011bb92da804bc9eec3cdf6b560b18b310c1eae363bf1d2311b245709019dbb7",
+    "source_size": [
+      830,
+      457
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      881
+    ],
+    "edge_extension": [
+      0,
+      9,
+      0,
+      10
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-L02.png",
+    "runtime": "assets/comics/C-L02.webp"
+  },
+  {
+    "id": "C-L03",
+    "source": "luna_lottel_intro.zip/C-L03.png",
+    "source_sha256": "b4715039c24613b27d46ed5187096e6c30749ed992023ba29b71e2cdbd4a6ff0",
+    "source_size": [
+      831,
+      476
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1571,
+      900
+    ],
+    "edge_extension": [
+      14,
+      0,
+      15,
+      0
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-L03.png",
+    "runtime": "assets/comics/C-L03.webp"
+  },
+  {
+    "id": "C-L04",
+    "source": "luna_lottel_intro.zip/C-L04.png",
+    "source_sha256": "32e9889ef7c33a43172aedcf3760bc3c30372834ee11d47481d7a6b3e0b5dcde",
+    "source_size": [
+      830,
+      476
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1569,
+      900
+    ],
+    "edge_extension": [
+      15,
+      0,
+      16,
+      0
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-L04.png",
+    "runtime": "assets/comics/C-L04.webp"
+  },
+  {
+    "id": "C-A01",
+    "source": "amelia_yoto_intro.zip/C-A01.png",
+    "source_sha256": "79d0255c48b6940983135ed9b0986da53a55f57f829129beb3eb5ea615c88d6b",
+    "source_size": [
+      828,
+      462
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      893
+    ],
+    "edge_extension": [
+      0,
+      3,
+      0,
+      4
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-A01.png",
+    "runtime": "assets/comics/C-A01.webp"
+  },
+  {
+    "id": "C-A02",
+    "source": "amelia_yoto_intro.zip/C-A02.png",
+    "source_sha256": "15a11fdb939481d05a191b96ddbbbc128374335843c96e1e0efb7994202eab81",
+    "source_size": [
+      827,
+      462
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      894
+    ],
+    "edge_extension": [
+      0,
+      3,
+      0,
+      3
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-A02.png",
+    "runtime": "assets/comics/C-A02.webp"
+  },
+  {
+    "id": "C-A03",
+    "source": "amelia_yoto_intro.zip/C-A03.png",
+    "source_sha256": "6d0f04c034336afcea3b623c196c79d8300902e3b0e3728aad211a06e3ca5650",
+    "source_size": [
+      828,
+      465
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      899
+    ],
+    "edge_extension": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-A03.png",
+    "runtime": "assets/comics/C-A03.webp"
+  },
+  {
+    "id": "C-A04",
+    "source": "amelia_yoto_intro.zip/C-A04.png",
+    "source_sha256": "d00c52946129d4e160f285aa48e26fd75beb8e4aec7705641139779c68f4c869",
+    "source_size": [
+      827,
+      465
+    ],
+    "size": [
+      1600,
+      900
+    ],
+    "scaled_size": [
+      1600,
+      900
+    ],
+    "edge_extension": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "method": "uniform scale and reflected edge continuation",
+    "status": "technical candidate; visual approval pending",
+    "master": "masters/C-A04.png",
+    "runtime": "assets/comics/C-A04.webp"
+  }
+]

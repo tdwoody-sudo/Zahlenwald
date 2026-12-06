@@ -1,0 +1,64 @@
+{
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "columns": 3,
+  "rows": 2,
+  "anchor": [
+    256,
+    470
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "index": 1,
+      "x": 512,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "index": 2,
+      "x": 1024,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "index": 3,
+      "x": 0,
+      "y": 512,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "index": 4,
+      "x": 512,
+      "y": 512,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "index": 5,
+      "x": 1024,
+      "y": 512,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "frameDurationMs": 100,
+  "loop": false,
+  "closingOrder": [
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ]
+}

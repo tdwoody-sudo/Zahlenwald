@@ -1,0 +1,106 @@
+{
+  "title": "Das Geheimnis zwischen den Zeilen",
+  "skippable": true,
+  "scenes": [
+    {
+      "id": "C-A01",
+      "image": "C-A01.png",
+      "dialogue": [
+        {
+          "speaker": "Suri",
+          "text": "Ein interessantes Buch. Aber auf Seite 42 fehlt etwas Entscheidendes."
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Was denn? Moment mal … ein sprechender Fuchs?!"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Sehr gute Beobachtung."
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Das ist eigentlich unmöglich!"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Unmöglich ist häufig nur ein anderes Wort für unerforscht."
+        }
+      ]
+    },
+    {
+      "id": "C-A02",
+      "image": "C-A02.png",
+      "dialogue": [
+        {
+          "speaker": "Suri",
+          "text": "Seit langer Zeit verlieren die Menschen ihre Verbindung zur Natur. Nun brauchen die Bewohner der Wälder unsere Hilfe."
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Was kann ich denn dagegen tun?"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Mehr, als du glaubst. Der Wald hat dich ausgewählt. Möchtest du sein Geheimnis entdecken und ihm helfen?"
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Ja. Aber du musst mir alles ganz genau erklären."
+        },
+        {
+          "speaker": "Suri",
+          "text": "Das hatte ich befürchtet."
+        }
+      ]
+    },
+    {
+      "id": "C-A03",
+      "image": "C-A03.png",
+      "dialogue": [
+        {
+          "speaker": "Suri",
+          "text": "Die Natur besitzt eine verborgene Sprache. Wer sie versteht, kann erstaunliche Dinge bewirken."
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Und welche Sprache ist das?"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Die Mathematik."
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Mathematik ist Magie?"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Eine ausgezeichnete Frage. Finden wir es heraus."
+        }
+      ]
+    },
+    {
+      "id": "C-A04",
+      "image": "C-A04.png",
+      "dialogue": [
+        {
+          "speaker": "Amelia",
+          "text": "Weißt du eigentlich alles über diesen Wald?"
+        },
+        {
+          "speaker": "Suri",
+          "text": "Selbstverständlich nicht. Wo bliebe denn da der Spaß?"
+        },
+        {
+          "speaker": "Amelia",
+          "text": "Dann finden wir es gemeinsam heraus."
+        },
+        {
+          "speaker": "Suri",
+          "text": "Ganz genau."
+        }
+      ]
+    }
+  ]
+}

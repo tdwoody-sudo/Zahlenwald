@@ -1,0 +1,6895 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "frameIndexBase": 0
+  },
+  "assets": [
+    {
+      "assetId": "BG-01-Standard/PT-01",
+      "image": "assets/hybrid/seasons/BG-01-Standard/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "36a265dd1c1ac833e598d707067988939de388c89067718615b4a40ff833ffaa"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-L",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "228a53584d6bae0d1b7601d3dd7fa49c7b6e409a600a38fa78c6307286ef5cdb"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-R",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "0ef2c021abba43ea5a37e048451e9ad2337e44408001062e406f9e2b4dd3e070"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-G01",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "8f82cb506f76941dd61100ad8407775ed769efa303bab015c0ef55d00ffcac6b"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-G02",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "34f7553e7338792de9ab6c20a4c578a3f79bf269dda285686b8ceaf331d3ad0d"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-B01",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "0b4ff56bfec0687ee645629bffa9bda2582dfd999d15c2122e54676679a29150"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-B02",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "a8b4bbc8643b6d405dd5bf822d213770c3538e5208af587c2d25f0505409a6af"
+    },
+    {
+      "assetId": "BG-01-Standard/FG-G03",
+      "image": "assets/hybrid/seasons/BG-01-Standard/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "33645fb47f3f746597a700cc3f4370a7acc2288a841557158a201e00f7d4aa91"
+    },
+    {
+      "assetId": "BG-01-Standard/ST-01",
+      "image": "assets/hybrid/seasons/BG-01-Standard/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "495c10d991d7c6dcd2cdee334f3b03ce7f217d220835f7b5b36936573da9a002"
+    },
+    {
+      "assetId": "BG-01-Standard/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-01-Standard/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "5136f5938365bd8c545473ad334399e05fae017239e1a376b54004fa499717f6"
+    },
+    {
+      "assetId": "BG-01-Standard/BG-01",
+      "image": "assets/hybrid/seasons/BG-01-Standard/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "9c54a43cf8417816ff04e1ce70241bb17a639096998f7f2bf25a86914485b564"
+    },
+    {
+      "assetId": "BG-02-Morgen/PT-01",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5ac14df7a22b7c69d8fd1edebe5cd22d8775b712b899009a77a23c2c77c92e10"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-L",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5389c440dc0d04415f41b1086db949316d07b5c12df295813cb4a57d501df61d"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-R",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "0dd6744efafcb6e428262a0f59ce5aace2b99a76dbf46ec44936177f8d89e16f"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-G01",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "18571ca9356cc1fb94d519ce3bf57bbaaf9b44b3f3adb466f9e14dffe2cb4614"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-G02",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "1b9502359daaa3386a4542f30f715a4e4246d42bad83052f69788affc72587db"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-B01",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "3cea2ad8bda073bbc3eb6382f8de157df00a8590f9b457ab470f36f46f33e7ac"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-B02",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "46968e52eab185792745d31521cf0e85e694f8cc1f4df4c5f4741ad2357d131f"
+    },
+    {
+      "assetId": "BG-02-Morgen/FG-G03",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "566e46e3d03a735c0aca7e484be32785e92a04e3914d3a367e0015465a0fd56c"
+    },
+    {
+      "assetId": "BG-02-Morgen/ST-01",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "70cd2ec5b229a7d68f2f34aa8da7d7e1cf3f99b983fc5293d9ab8bb28870836e"
+    },
+    {
+      "assetId": "BG-02-Morgen/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "5e6e57a33a846253add0c6aae3db152a2b5d123f0bc9005eb7425a05686be2e5"
+    },
+    {
+      "assetId": "BG-02-Morgen/BG-01",
+      "image": "assets/hybrid/seasons/BG-02-Morgen/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "f6489a1625708e676a7650a92814373db366d07e86cb6736e5d08b40f8a0de08"
+    },
+    {
+      "assetId": "BG-03-Fruehling/PT-01",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "b0403a30007ce0730f5e2cd68334cb9a37dc78ddd270af94b427491520f17856"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-L",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "970f8dc3a23c6abe1f2aa8b275edb136d2ce627596d6aad5c349371518eb0262"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-R",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "bade398505dca1d38ea821085169b6e4427108fd7d0382750e1a0388ac19d0e5"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-G01",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5c9da9ec9ed63d1a9595011ded69378c0050460599c7d27ff199d938302399a0"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-G02",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "4eac8cdeadb2c19ab335a16b7c13244a585c0fcaac28c8f49ef49fcd6274b106"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-B01",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "fa79bb8a6e0c2f12241d797c7e677b277ae75d5f3fdd2e36860c336065d06445"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-B02",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "6cb60772e3445201ac1b330bf7b958f4735e5f99a5f5dcdfa52c2501ee43788a"
+    },
+    {
+      "assetId": "BG-03-Fruehling/FG-G03",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5dc87962af6d14a644d91c578aea03dbd54e1df701c4d376761fa67f519a302a"
+    },
+    {
+      "assetId": "BG-03-Fruehling/ST-01",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "fd7c5181bcf46681f6618aa4abf45af4db769bd3b517afd9b080234def81ccb3"
+    },
+    {
+      "assetId": "BG-03-Fruehling/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "c103a7194217565c55e1bd6936b656d1f1f1a3c4c023a0d56882b8a787dfe745"
+    },
+    {
+      "assetId": "BG-03-Fruehling/BG-01",
+      "image": "assets/hybrid/seasons/BG-03-Fruehling/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "754ba58fbfda5068191d63136c6f640702436fdb652a761cda89e8a9a9304152"
+    },
+    {
+      "assetId": "BG-04-Herbst/PT-01",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "2201791095807667f982dfcb6b04b8590cf2d52426e9705ee6de36d0c16e88c9"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-L",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "7fd2214dcde26a821f3677d2b026b7b936f310a8f799a7962796c7dfa440ceb7"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-R",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5b857367a7b71e0750721ff443488ad877a4e53b889bc01cb0f9201d1e74f63f"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-G01",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "d91f65f69d06161276f9075b0e3d897cd564ea7ecd980fbf1f858d724d8af745"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-G02",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "53c15f6062373bfbc23742ab8628688d583d0256533bde35ef419cfe2883fe25"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-B01",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "ab77e25105649a7dc197f0a26089c517da2da1df27c1d72d0d0dca01a3803a78"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-B02",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "f7249028de4834be9003e88d22f0ce7073729a6095d1b93b478c9c9ab1e66466"
+    },
+    {
+      "assetId": "BG-04-Herbst/FG-G03",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "f3ae7b567acc2bc81a1a48c3345efe9402690f410e95f9840985b4515327a184"
+    },
+    {
+      "assetId": "BG-04-Herbst/ST-01",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "af35ed77ee62f8f6957af1111781124ad1385e6f82b7dca8c88ba41941e3d7a0"
+    },
+    {
+      "assetId": "BG-04-Herbst/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "e02624df95f8f9311f66a20b0252e88694302fb6cddbb093ddbd38ac004cade8"
+    },
+    {
+      "assetId": "BG-04-Herbst/BG-01",
+      "image": "assets/hybrid/seasons/BG-04-Herbst/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "b8ffe6285c08b513af7bfd0b4149d0a53cbcb355b1833156de0d5823aec05928"
+    },
+    {
+      "assetId": "BG-05-Winter/PT-01",
+      "image": "assets/hybrid/seasons/BG-05-Winter/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "768a6c12d2550728cff06eb0aaed1fc1a14dc765fa9fd14212024cd7f13ed101"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-L",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "612af4971356776048670c221187f504d395201ecd269d863b74529c73f5b63e"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-R",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "9c848feb4a6af91ba465def8740f81b31b33fbe9780000356adf92fb40f13406"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-G01",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "a8661bd8d6651f988a546ec13865aedc9ef9a3ef1801121580615d45a540b438"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-G02",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "026ee55d8e1fd107bb61906487d4a4cc3e5839346df72dc1fdbcf34d44048223"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-B01",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "8c3198b469e34581e5491386feae7da194daf4fdbe163c89e9ed03d04c4793d6"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-B02",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "3d915c806c75589a4204f7afb74293ea94e73d4b97b23d3361cd63f833779d53"
+    },
+    {
+      "assetId": "BG-05-Winter/FG-G03",
+      "image": "assets/hybrid/seasons/BG-05-Winter/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "0eb80f71d9087b5e32b93b119473cdb8602995bdc8def209e1b0fc145c1f306b"
+    },
+    {
+      "assetId": "BG-05-Winter/ST-01",
+      "image": "assets/hybrid/seasons/BG-05-Winter/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "c48360f66116a7b2cc48568089960a2e7d1f41fb8e5f6a0d803662a1ba26a6e7"
+    },
+    {
+      "assetId": "BG-05-Winter/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-05-Winter/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "e5b2ed50fe9dae23a53a7b9c900144510028bd833ebbb2e0695028a8e5fdbe46"
+    },
+    {
+      "assetId": "BG-05-Winter/BG-01",
+      "image": "assets/hybrid/seasons/BG-05-Winter/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "57540cc5d6a745409376f4b8460398cbd025a366453d98600c67746525357639"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/PT-01",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "051aabd82ea54c31294c48b00f8ac5bc3d69cafa79f44e910f88c24a71a57ea6"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-L",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "060a58bc72bc67782e33e85b373c2e5be02535b69035103d59d0c0187186bb01"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-R",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "016f8d58ee8a300c3baf1616cf2430899ccf18f1c26d8a62e80491e216cbf000"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-G01",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "a05efb6077db9e366046bda6f36845aaf42fccfab9657f0e7f2b33fa4fd3e881"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-G02",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "fe7ca250ea292e82f6d0fce14a119f4f5dd0d460193487ba8f073739cac41224"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-B01",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "b7fc67f7ba7bde5d42f535893a01e9384520a9c96800e91820e3a3eecae5a2a5"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-B02",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "8aed01fc40e79c8096c0df87a91c4729d189260b62b52ef40a53c39109c16b86"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/FG-G03",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "103d8c2f16342ed65aaf89e4e45639ed3395b3bacedae00e0958eefe2685d3f7"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/ST-01",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "338fe5a246bf1d0a0440e01d38397745f9e302f549ba14189e39c5cb31add813"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "17a287e12bb0e34e2a8e0475e7c8cabf090b6b3d20e0f982a34f562b19cb072a"
+    },
+    {
+      "assetId": "BG-06-Mondlicht/BG-01",
+      "image": "assets/hybrid/seasons/BG-06-Mondlicht/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "5e1e7de9492b308ca4f54b321db042b438ceb17ce0a134bb21220a80468721c1"
+    },
+    {
+      "assetId": "BG-07-Regen/PT-01",
+      "image": "assets/hybrid/seasons/BG-07-Regen/PT-01.png",
+      "atlasSize": [
+        443,
+        443
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        414
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "4b828913da234a133e62471baa050411b4132aa4e142c407b09b8066f3cd713c"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-L",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-L.png",
+      "atlasSize": [
+        1704,
+        724
+      ],
+      "cellSize": [
+        426,
+        362
+      ],
+      "groundAnchor": [
+        213,
+        354
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            426,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            852,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1278,
+            0,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            426,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            852,
+            362,
+            426,
+            362
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1278,
+            362,
+            426,
+            362
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "fb0a72909d213b0615eae25fec4777c5064f393f398a5fd7bf4a694c60cffab5"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-R",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-R.png",
+      "atlasSize": [
+        1708,
+        692
+      ],
+      "cellSize": [
+        427,
+        346
+      ],
+      "groundAnchor": [
+        213,
+        338
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            427,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            854,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1281,
+            0,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            427,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            854,
+            346,
+            427,
+            346
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1281,
+            346,
+            427,
+            346
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "9f3e1513d633d9a65b26bc943a3b1d8bb783c5edfa14e308a1266171299863d8"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-G01",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-G01.png",
+      "atlasSize": [
+        1964,
+        158
+      ],
+      "cellSize": [
+        491,
+        79
+      ],
+      "groundAnchor": [
+        245,
+        71
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            491,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            982,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1473,
+            0,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            491,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            982,
+            79,
+            491,
+            79
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1473,
+            79,
+            491,
+            79
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "ac56e19e40538545c7f08df2b9d170cc1f1bbc958fd5227e0b5180e1c24b72ee"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-G02",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-G02.png",
+      "atlasSize": [
+        1876,
+        628
+      ],
+      "cellSize": [
+        469,
+        314
+      ],
+      "groundAnchor": [
+        234,
+        306
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            469,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            938,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1407,
+            0,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            469,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            938,
+            314,
+            469,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1407,
+            314,
+            469,
+            314
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "5552442e2477d3aa403fa3ce65e216e7dfad65e1d82178ee90d596a06c57c55b"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-B01",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-B01.png",
+      "atlasSize": [
+        1424,
+        566
+      ],
+      "cellSize": [
+        356,
+        283
+      ],
+      "groundAnchor": [
+        178,
+        275
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            356,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            712,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1068,
+            0,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            356,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            712,
+            283,
+            356,
+            283
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1068,
+            283,
+            356,
+            283
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "dc90c536531c79d68d4f5b407dab23239c6e661f9ad0973e90b0798220b6df5e"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-B02",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-B02.png",
+      "atlasSize": [
+        1400,
+        644
+      ],
+      "cellSize": [
+        350,
+        322
+      ],
+      "groundAnchor": [
+        175,
+        314
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            350,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            700,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1050,
+            0,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            350,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            700,
+            322,
+            350,
+            322
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1050,
+            322,
+            350,
+            322
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "27ad05669ba92d7427cdcb55161fe41b1aa43c897b5a5ae792dfa468c7c4fef5"
+    },
+    {
+      "assetId": "BG-07-Regen/FG-G03",
+      "image": "assets/hybrid/seasons/BG-07-Regen/FG-G03.png",
+      "atlasSize": [
+        5200,
+        526
+      ],
+      "cellSize": [
+        1300,
+        263
+      ],
+      "groundAnchor": [
+        650,
+        250
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            1300,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            2600,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            3900,
+            0,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            1300,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            2600,
+            263,
+            1300,
+            263
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            3900,
+            263,
+            1300,
+            263
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "technical_candidate",
+      "sha256": "78b84292ddb7c1f2977c60fa63c1112ff651d41cd8c1a7b01f2b2a6bc6be40ad"
+    },
+    {
+      "assetId": "BG-07-Regen/ST-01",
+      "image": "assets/hybrid/seasons/BG-07-Regen/ST-01.png",
+      "atlasSize": [
+        1756,
+        880
+      ],
+      "cellSize": [
+        439,
+        440
+      ],
+      "groundAnchor": [
+        219,
+        439
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            439,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            878,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1317,
+            0,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            439,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            878,
+            440,
+            439,
+            440
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1317,
+            440,
+            439,
+            440
+          ]
+        }
+      ],
+      "frameDurationMs": 250,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_geometry_not_fixed",
+      "sha256": "c8275be4e4949eeeda7636439b98b8a607be3ed729f5f81269a1a55aadf91747"
+    },
+    {
+      "assetId": "BG-07-Regen/PT-08-09",
+      "image": "assets/hybrid/seasons/BG-07-Regen/PT-08-09.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 500,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_only_combined",
+      "sha256": "17a287e12bb0e34e2a8e0475e7c8cabf090b6b3d20e0f982a34f562b19cb072a"
+    },
+    {
+      "assetId": "BG-07-Regen/BG-01",
+      "image": "assets/hybrid/seasons/BG-07-Regen/BG-01.png",
+      "atlasSize": [
+        1672,
+        941
+      ],
+      "cellSize": [
+        1672,
+        941
+      ],
+      "groundAnchor": [
+        836,
+        940
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            1672,
+            941
+          ]
+        }
+      ],
+      "frameDurationMs": null,
+      "loop": false,
+      "filter": "linear",
+      "status": "technical_candidate",
+      "sha256": "6c55cbad406a05fc0f6bf4a05b26a295e898d40a34a9e0428d2c137ba7b66d2a"
+    },
+    {
+      "assetId": "PT-04",
+      "image": "assets/hybrid/PT-04.png",
+      "atlasSize": [
+        1248,
+        1232
+      ],
+      "cellSize": [
+        312,
+        308
+      ],
+      "groundAnchor": [
+        156,
+        307
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            312,
+            0,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            624,
+            0,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            936,
+            0,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            308,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            312,
+            308,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            624,
+            308,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            936,
+            308,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 8,
+          "rect": [
+            0,
+            616,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 9,
+          "rect": [
+            312,
+            616,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 10,
+          "rect": [
+            624,
+            616,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 11,
+          "rect": [
+            936,
+            616,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 12,
+          "rect": [
+            0,
+            924,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 13,
+          "rect": [
+            312,
+            924,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 14,
+          "rect": [
+            624,
+            924,
+            312,
+            308
+          ]
+        },
+        {
+          "index": 15,
+          "rect": [
+            936,
+            924,
+            312,
+            308
+          ]
+        }
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "filter": "nearest",
+      "status": "preview_check",
+      "sha256": "d8f22f25280962a25859f2e344cfefb25732faffa9f55d2554d354b5ed7b8b55"
+    },
+    {
+      "assetId": "FX-01",
+      "image": "assets/hybrid/FX-01.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 120,
+      "loop": false,
+      "filter": "nearest",
+      "status": "preview_check",
+      "sha256": "2c45ae03df9856ab05b9ef727363148ac915b6c8ac927473d91abc8cdbb16e4e"
+    },
+    {
+      "assetId": "FX-snow",
+      "image": "assets/hybrid/FX-snow.png",
+      "atlasSize": [
+        1772,
+        886
+      ],
+      "cellSize": [
+        443,
+        443
+      ],
+      "groundAnchor": [
+        221,
+        442
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            443,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            886,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            1329,
+            0,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            443,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            886,
+            443,
+            443,
+            443
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            1329,
+            443,
+            443,
+            443
+          ]
+        }
+      ],
+      "frameDurationMs": 350,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_check_aspect_ratio_source_not_16_9",
+      "sha256": "3690e165e00bc2fef616940962637bd6f51debbe7a87e9a8d0bc70fee6bcf50f"
+    },
+    {
+      "assetId": "FX-rain",
+      "image": "assets/hybrid/FX-rain.png",
+      "atlasSize": [
+        3548,
+        442
+      ],
+      "cellSize": [
+        887,
+        221
+      ],
+      "groundAnchor": [
+        443,
+        220
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            887,
+            0,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            1774,
+            0,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            2661,
+            0,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            0,
+            221,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            887,
+            221,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            1774,
+            221,
+            887,
+            221
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            2661,
+            221,
+            887,
+            221
+          ]
+        }
+      ],
+      "frameDurationMs": 180,
+      "loop": true,
+      "filter": "nearest",
+      "status": "preview_check_aspect_ratio_source_not_16_9",
+      "sha256": "ff1f2efc52e4058d34565c6137672558133a33f051164ba104f84af0dc5abb98"
+    }
+  ]
+}

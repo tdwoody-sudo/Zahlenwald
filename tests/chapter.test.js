@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { chapterMissions, expected } from "../src/families.js";
+import { action, canConfirm, confirmAction, count, initial, prompt } from "../src/board-state.js";
+import { AttemptEvaluator, LearnerProfile, MissionSelector, SkillRegistry, TaskFamilyRegistry } from "../src/reference/learning-engine.js";
+
+const { all, candidates, create } = TaskFamilyRegistry;
+const loadJSON = path => JSON.parse(readFileSync(path));
+const makeTask = (id, params) => {
+  const task = create(all[id], params, 10, 1);
+  task.draft = initial(task);
+  return task;
+};
+
+test("30 reachable families and 68 competencies, each with a prompt and valid number space", () => {
+  assert.equal(Object.keys(SkillRegistry).length, 68);
+  assert.deepEqual(chapterMissions.map(m => m.id), Array.from({ length: 9 }, (_, i) => "I0" + (i + 1)));
+  assert.equal(new Set(chapterMissions.flatMap(m => m.families)).size, 30);
+  for (const family of Object.values(all)) {
+    assert.ok(SkillRegistry[family.skill], family.id);
+    for (const maximum of [5, 10]) {
+      const pairs = candidates(family, maximum);
+      assert.ok(pairs.length > 1, family.id);
+      for (const params of pairs) {
+        const task = create(family, params, maximum, 1);
+        task.draft = initial(task);
+        assert.ok(prompt(task), family.id);
+        assert.ok(Math.max(...params, expected(task)) <= maximum, family.id);
+      }
+    }
+  }
+});
+
+test("wagon and split moves are reversible and require explicit confirmation", () => {
+  const build = makeTask("build-quantity", [1, 0]);
+  assert.equal(canConfirm(build), false);
+  assert.equal(action(build, "wagon0", "left"), true);
+  assert.equal(canConfirm(build), true);
+  assert.equal(build.result, null);
+  assert.equal(action(build, "wagon0", "wagon"), true);
+  assert.equal(canConfirm(build), false);
+  const split = makeTask("split-fixed", [8, 3]);
+  for (let i = 0; i < 3; i++) assert.equal(action(split, "left" + i, "right"), true);
+  assert.equal(count(split.draft, "left") + count(split.draft, "right"), 8);
+  assert.equal(confirmAction(split), "correct");
+});
+
+test("pairs are disjoint, cross-community and preserve quantities in zero and equality cases", () => {
+  for (const [a, b] of [[8, 6], [6, 8], [6, 6], [0, 0], [0, 6]]) {
+    const task = makeTask("difference-pairs", [a, b]);
+    assert.equal(action(task, "left0", "left1"), false);
+    for (let i = 0; i < Math.min(a, b); i++) {
+      assert.equal(action(task, "left" + i, "right" + i), true);
+      assert.equal(action(task, "left" + i, "right" + i), false);
+    }
+    assert.equal(confirmAction(task), "continue");
+    assert.equal(task.draft.phase, "answer");
+    assert.equal(task.draft.tokens.length, a + b);
+    assert.equal(expected(task), Math.abs(a - b));
+  }
+});
+
+test("null travel and the full group do not reverse the subtraction", () => {
+  const zero = makeTask("travel-remaining", [7, 0]);
+  assert.equal(confirmAction(zero), "continue");
+  assert.equal(count(zero.draft, "left"), 7);
+  const all = makeTask("travel-portal", [8, 8]);
+  for (const token of all.draft.tokens) action(all, token.id, "travel");
+  assert.equal(canConfirm(all), true);
+  action(all, "left7", "left");
+  assert.equal(canConfirm(all), false);
+});
+
+test("H1 remains neutral, H4 requests a new analogy, and results book once", () => {
+  const learner = LearnerProfile.create("luna", "Luna");
+  let task = MissionSelector.next(learner);
+  task.help = 1;
+  assert.equal(AttemptEvaluator.submit(learner, task.sequence, expected(task)), "correct");
+  assert.equal(AttemptEvaluator.submit(learner, task.sequence, expected(task)), null);
+  assert.ok(learner.evidence[task.skill][task.scope].independent[task.family]);
+  assert.equal(MissionSelector.advance(learner), true);
+  assert.equal(MissionSelector.advance(learner), false);
+  task = MissionSelector.next(learner);
+  assert.equal(AttemptEvaluator.demonstrate(learner, task.sequence), true);
+  assert.equal(learner.evidence[task.skill][task.scope].independent[task.family], undefined);
+  learner.world.active = null;
+  const analogy = MissionSelector.next(learner, Date.now(), task);
+  assert.equal(analogy.family, task.family);
+  assert.notEqual(analogy.id, task.id);
+});
+
+test("all confirmed audio and ST-01 v2 files match their manifests", () => {
+  const audio = Object.values(loadJSON("assets/audio/p1-manifest.json"));
+  assert.equal(audio.length, 94);
+  assert.equal(new Set(audio.map(record => record.file)).size, 94);
+  for (const { file, bytes } of audio) assert.equal(readFileSync("assets/audio/p1/" + file).length, bytes, file);
+  const { assets } = loadJSON("assets/hybrid/reiselichtung/manifest.json");
+  assert.equal(assets.length, 122);
+  for (const { path, sha256 } of assets) assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), sha256, path);
+});

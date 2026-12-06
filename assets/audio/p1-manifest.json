@@ -1,0 +1,472 @@
+{
+  "I01.LOTTEL.STORY02.v1": {
+    "file": "i01_lottel_story02_v1.mp3",
+    "bytes": 135869,
+    "source": "https://drive.google.com/file/d/12ydjLcLpf5iYROLo4UNJX1bvs7GSyTm-/view"
+  },
+  "I01.LOTTEL.STORY04.v1": {
+    "file": "i01_lottel_story04_v1.mp3",
+    "bytes": 124584,
+    "source": "https://drive.google.com/file/d/1tAAhywzNgdUw7RU5Asu0ahSSM68MeOo9/view"
+  },
+  "I01.LUNA.STORY05.v1": {
+    "file": "i01_luna_story05_v1.mp3",
+    "bytes": 61890,
+    "source": "https://drive.google.com/file/d/1TIo1ZrdFOGVE_iuOZXPnPVo5oaFXS-_p/view"
+  },
+  "I01.YOTO.STORY02.v1": {
+    "file": "i01_yoto_story02_v1.mp3",
+    "bytes": 97417,
+    "source": "https://drive.google.com/file/d/1SA8YXw5FtDCP3phpdiP0Ua3DxpBUHaB_/view"
+  },
+  "I01.YOTO.STORY04.v1": {
+    "file": "i01_yoto_story04_v1.mp3",
+    "bytes": 115389,
+    "source": "https://drive.google.com/file/d/1p1GJa_DjV16QT3TT5KQNLFSuc6I6Tobo/view"
+  },
+  "I01.AMELIA.STORY05.v1": {
+    "file": "i01_amelia_story05_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/1MD2hb2qMnHvG5Inv3L267eRK_qnpiPER/view"
+  },
+  "I02.LUNA.STORY01.v1": {
+    "file": "i02_luna_story01_v1.mp3",
+    "bytes": 75683,
+    "source": "https://drive.google.com/file/d/1cynKOgg-hKG5ZxeEgEpu3hj7_UIYjYMs/view"
+  },
+  "I02.LOTTEL.STORY02.v1": {
+    "file": "i02_lottel_story02_v1.mp3",
+    "bytes": 79444,
+    "source": "https://drive.google.com/file/d/14-mhicDBV0eZSCrt2Wbp6JXVv34YuXci/view"
+  },
+  "I02.LUNA.STORY03.v1": {
+    "file": "i02_luna_story03_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/10cPJN-f7chQZxQQtXVbEsy7FBsiote2z/view"
+  },
+  "I02.LOTTEL.STORY04.v1": {
+    "file": "i02_lottel_story04_v1.mp3",
+    "bytes": 135869,
+    "source": "https://drive.google.com/file/d/1gBnLvjUIbX9x-aiTHNzlLtjQTs6KEwLf/view"
+  },
+  "I02.AMELIA.STORY01.v1": {
+    "file": "i02_amelia_story01_v1.mp3",
+    "bytes": 71921,
+    "source": "https://drive.google.com/file/d/1ktSChgNBNBT48ii2EcPhTMITh-lfZuPm/view"
+  },
+  "I02.YOTO.STORY02.v1": {
+    "file": "i02_yoto_story02_v1.mp3",
+    "bytes": 111627,
+    "source": "https://drive.google.com/file/d/1XA2IhZ-RXwhdDDgWXptKxN1zVpbK4LF-/view"
+  },
+  "I02.AMELIA.STORY03.v1": {
+    "file": "i02_amelia_story03_v1.mp3",
+    "bytes": 63144,
+    "source": "https://drive.google.com/file/d/1ZeAzgxT7YbDe4HoplatKmIz9CBXZ04cH/view"
+  },
+  "I02.YOTO.STORY04.v1": {
+    "file": "i02_yoto_story04_v1.mp3",
+    "bytes": 104104,
+    "source": "https://drive.google.com/file/d/17CcAYArduT77QWJuD_kYE0fBicje1uMr/view"
+  },
+  "I03.LUNA.STORY01.v1": {
+    "file": "i03_luna_story01_v1.mp3",
+    "bytes": 64398,
+    "source": "https://drive.google.com/file/d/1k_Uh2zZhtSnIQo94hWe6-P8sgyKCtBoQ/view"
+  },
+  "I03.LOTTEL.STORY02.v1": {
+    "file": "i03_lottel_story02_v1.mp3",
+    "bytes": 117897,
+    "source": "https://drive.google.com/file/d/1cu3fInJKyIfUmja45gTLB2Yuzn5p7CV8/view"
+  },
+  "I03.LUNA.STORY03.v1": {
+    "file": "i03_luna_story03_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/1Q_GzWjQRd4ogid8d94rzG2Kix_1ogxLj/view"
+  },
+  "I03.LOTTEL.STORY04.v1": {
+    "file": "i03_lottel_story04_v1.mp3",
+    "bytes": 74429,
+    "source": "https://drive.google.com/file/d/1NY7nYQVvBdOyL52ckoO747aXOYJf7sI6/view"
+  },
+  "I03.AMELIA.STORY01.v1": {
+    "file": "i03_amelia_story01_v1.mp3",
+    "bytes": 63144,
+    "source": "https://drive.google.com/file/d/1I3e0x8ZCLBJDCSc6LUOHzui6Xyh-kTC2/view"
+  },
+  "I03.YOTO.STORY02.v1": {
+    "file": "i03_yoto_story02_v1.mp3",
+    "bytes": 92401,
+    "source": "https://drive.google.com/file/d/11TU_Znz0CIOIAHlMGfImzRWr3SlYos1I/view"
+  },
+  "I03.AMELIA.STORY03.v1": {
+    "file": "i03_amelia_story03_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/12-wMaSBUPXNjTDq1dcbY18ViUUXBjZmn/view"
+  },
+  "I03.YOTO.STORY04.v1": {
+    "file": "i03_yoto_story04_v1.mp3",
+    "bytes": 66906,
+    "source": "https://drive.google.com/file/d/1o_dFnG-_49Np6hCBQ2rhVP7A2gkZMbPb/view"
+  },
+  "I04.LUNA.STORY01.v1": {
+    "file": "i04_luna_story01_v1.mp3",
+    "bytes": 73175,
+    "source": "https://drive.google.com/file/d/1QMxH3HhAqWlE7feNHpZ-175AvRD0O1hE/view"
+  },
+  "I04.LOTTEL.STORY02.v1": {
+    "file": "i04_lottel_story02_v1.mp3",
+    "bytes": 102850,
+    "source": "https://drive.google.com/file/d/1I93L9_v9YwScJnIs_fCGmAVgKNFGh97D/view"
+  },
+  "I04.LUNA.STORY03.v1": {
+    "file": "i04_luna_story03_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/16b3afWzwAfJXkBgOCB3txfzhGrwqz1ID/view"
+  },
+  "I04.LOTTEL.STORY04.v1": {
+    "file": "i04_lottel_story04_v1.mp3",
+    "bytes": 117897,
+    "source": "https://drive.google.com/file/d/1EH2IHqBIwc0oL-mfdy70pKHqDuoVS94e/view"
+  },
+  "I04.LUNA.STORY05.v1": {
+    "file": "i04_luna_story05_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/1psSQanjvukBPO06i3DsbiyUKP2v6n7rI/view"
+  },
+  "I04.AMELIA.STORY01.v1": {
+    "file": "i04_amelia_story01_v1.mp3",
+    "bytes": 92401,
+    "source": "https://drive.google.com/file/d/1CCCJ5mWeOXk5C4Lk7s3hT4RHJk-wHZ13/view"
+  },
+  "I04.YOTO.STORY02.v1": {
+    "file": "i04_yoto_story02_v1.mp3",
+    "bytes": 116643,
+    "source": "https://drive.google.com/file/d/1sVuHHeR6pMctZQwYeWNnqe9hs0CES82E/view"
+  },
+  "I04.AMELIA.STORY03.v1": {
+    "file": "i04_amelia_story03_v1.mp3",
+    "bytes": 50187,
+    "source": "https://drive.google.com/file/d/10hcNQzKSfICBOQmXfFIpX1ttPrJMgW_o/view"
+  },
+  "I04.YOTO.STORY04.v1": {
+    "file": "i04_yoto_story04_v1.mp3",
+    "bytes": 116643,
+    "source": "https://drive.google.com/file/d/14Sy3CpEOQXIfcLKf8PAll2xtMZUEhBie/view"
+  },
+  "I04.AMELIA.STORY05.v1": {
+    "file": "i04_amelia_story05_v1.mp3",
+    "bytes": 51441,
+    "source": "https://drive.google.com/file/d/1YHnzJ9OdH8pjXRijgza0sQJJnSViF37P/view"
+  },
+  "I05.LUNA.STORY01.v1": {
+    "file": "i05_luna_story01_v1.mp3",
+    "bytes": 64398,
+    "source": "https://drive.google.com/file/d/1F6P6grl1kLOyWs74ZSTPY6VxbBvcuRL-/view"
+  },
+  "I05.LOTTEL.STORY02.v1": {
+    "file": "i05_lottel_story02_v1.mp3",
+    "bytes": 117897,
+    "source": "https://drive.google.com/file/d/17Lx4Yu-kxqL-V2AvPbRWjKTrbl-OeoCm/view"
+  },
+  "I05.LUNA.STORY03.v1": {
+    "file": "i05_luna_story03_v1.mp3",
+    "bytes": 70667,
+    "source": "https://drive.google.com/file/d/1p8BSkNLVvlxXEzHdlosKNBq1DndVetB-/view"
+  },
+  "I05.LOTTEL.STORY04.v1": {
+    "file": "i05_lottel_story04_v1.mp3",
+    "bytes": 42664,
+    "source": "https://drive.google.com/file/d/13EMISQUBgcxNNznvhuMbLKft1IED_Vi3/view"
+  },
+  "I05.AMELIA.STORY01.v1": {
+    "file": "i05_amelia_story01_v1.mp3",
+    "bytes": 86132,
+    "source": "https://drive.google.com/file/d/1SixMa7Zhee2vXfW9XWwZp3z1YJ4yt4IT/view"
+  },
+  "I05.YOTO.STORY02.v1": {
+    "file": "i05_yoto_story02_v1.mp3",
+    "bytes": 129600,
+    "source": "https://drive.google.com/file/d/1ljPzIvlf6-O3cNDCuuI5-GSnN-6wgjCi/view"
+  },
+  "I05.AMELIA.STORY03.v1": {
+    "file": "i05_amelia_story03_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/15-ON2Rq1ssRhS3VVuxrEWveMw3L2OCJA/view"
+  },
+  "I05.YOTO.STORY04.v1": {
+    "file": "i05_yoto_story04_v1.mp3",
+    "bytes": 50187,
+    "source": "https://drive.google.com/file/d/1MYclsjA8alkWRfHrEE16AIUiqYXchITo/view"
+  },
+  "I07.LUNA.STORY01.v1": {
+    "file": "i07_luna_story01_v1.mp3",
+    "bytes": 52695,
+    "source": "https://drive.google.com/file/d/1XpKrfJ7ZhzTWyQrhwgXR4scdEBzOXJTO/view"
+  },
+  "I07.LOTTEL.STORY02.v1": {
+    "file": "i07_lottel_story02_v1.mp3",
+    "bytes": 70667,
+    "source": "https://drive.google.com/file/d/1NoZJT3mL5vSkb6WG351JT00b7K8Zi1H0/view"
+  },
+  "I07.LUNA.STORY03.v1": {
+    "file": "i07_luna_story03_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/1bJVb_dceITY9FKfyO77QJfwzVRcxhWmG/view"
+  },
+  "I07.LOTTEL.STORY04.v1": {
+    "file": "i07_lottel_story04_v1.mp3",
+    "bytes": 140884,
+    "source": "https://drive.google.com/file/d/1wAQB_Otb7oFPREd3hJvD5D_n04cNBeKn/view"
+  },
+  "I07.AMELIA.STORY01.v1": {
+    "file": "i07_amelia_story01_v1.mp3",
+    "bytes": 61890,
+    "source": "https://drive.google.com/file/d/1AfyGK8ckpQLdqztKwkV3-O9xGSa-F7Oq/view"
+  },
+  "I07.YOTO.STORY02.v1": {
+    "file": "i07_yoto_story02_v1.mp3",
+    "bytes": 78191,
+    "source": "https://drive.google.com/file/d/165Nk5xDxwA5uVH46yvlA-KiFWsdISkmN/view"
+  },
+  "I07.AMELIA.STORY03.v1": {
+    "file": "i07_amelia_story03_v1.mp3",
+    "bytes": 61890,
+    "source": "https://drive.google.com/file/d/1FMlcSdKzEf2HNjx1xM53cY0Wjp7CJ687/view"
+  },
+  "I07.YOTO.STORY04.v1": {
+    "file": "i07_yoto_story04_v1.mp3",
+    "bytes": 94909,
+    "source": "https://drive.google.com/file/d/1NRnFzzuukywC2t0Zksn0sV5YbCJFT1dF/view"
+  },
+  "I08.LUNA.STORY01.v1": {
+    "file": "i08_luna_story01_v1.mp3",
+    "bytes": 58964,
+    "source": "https://drive.google.com/file/d/1MV-fkhEMmrfo0yeLkOHAuXyjUZM4zIoJ/view"
+  },
+  "I08.LOTTEL.STORY02.v1": {
+    "file": "i08_lottel_story02_v1.mp3",
+    "bytes": 93655,
+    "source": "https://drive.google.com/file/d/1ZmmEo-on5SJWa1yXaPeJCod6adaIFHd2/view"
+  },
+  "I08.LUNA.STORY03.v1": {
+    "file": "i08_luna_story03_v1.mp3",
+    "bytes": 83624,
+    "source": "https://drive.google.com/file/d/1EWUbvPI56xRDCpwtB_26krx17Gv1fElm/view"
+  },
+  "I08.LOTTEL.STORY04.v1": {
+    "file": "i08_lottel_story04_v1.mp3",
+    "bytes": 78191,
+    "source": "https://drive.google.com/file/d/1EYqReFLJ7WwJONZ88uKY0FGmOt-j6mTJ/view"
+  },
+  "I08.AMELIA.STORY01.v1": {
+    "file": "i08_amelia_story01_v1.mp3",
+    "bytes": 78191,
+    "source": "https://drive.google.com/file/d/1yJgVZwwfSMtzl8GRM1xzco3FMPACzhGD/view"
+  },
+  "I08.YOTO.STORY02.v1": {
+    "file": "i08_yoto_story02_v1.mp3",
+    "bytes": 87386,
+    "source": "https://drive.google.com/file/d/16QmREu5YOtFpvnqxdYjexiRISWQ3X-Si/view"
+  },
+  "I08.AMELIA.STORY03.v1": {
+    "file": "i08_amelia_story03_v1.mp3",
+    "bytes": 64398,
+    "source": "https://drive.google.com/file/d/1eIQRGz4Zkg0SJmR_yfwxe2Px2dvYIExl/view"
+  },
+  "I08.YOTO.STORY04.v1": {
+    "file": "i08_yoto_story04_v1.mp3",
+    "bytes": 91147,
+    "source": "https://drive.google.com/file/d/1SBXejbDPVC15jeThp1yPwlSkD0NjMDTA/view"
+  },
+  "I09.LUNA.STORY01.v1": {
+    "file": "i09_luna_story01_v1.mp3",
+    "bytes": 75683,
+    "source": "https://drive.google.com/file/d/1Q_QRybmcvDWLm-2NxJEYhvOhMACG4DMG/view"
+  },
+  "I09.LOTTEL.STORY02.v1": {
+    "file": "i09_lottel_story02_v1.mp3",
+    "bytes": 98671,
+    "source": "https://drive.google.com/file/d/13zcDCgM8tVeDr57E6AZ5WCHPsjJW04tb/view"
+  },
+  "I09.LUNA.STORY03.v1": {
+    "file": "i09_luna_story03_v1.mp3",
+    "bytes": 68160,
+    "source": "https://drive.google.com/file/d/1034D_Y4-aQpLGM2BfRUITdjTSYD375gX/view"
+  },
+  "I09.LOTTEL.STORY04.v1": {
+    "file": "i09_lottel_story04_v1.mp3",
+    "bytes": 127092,
+    "source": "https://drive.google.com/file/d/1ulmEXf_IqJBd0s3kAgwFLRCAq8RknD0X/view"
+  },
+  "I09.LUNA.STORY05.v1": {
+    "file": "i09_luna_story05_v1.mp3",
+    "bytes": 57711,
+    "source": "https://drive.google.com/file/d/1Tc0Zlvatn9GEldkfUe7ge60whFzTKCLV/view"
+  },
+  "I09.LOTTEL.STORY06.v1": {
+    "file": "i09_lottel_story06_v1.mp3",
+    "bytes": 117897,
+    "source": "https://drive.google.com/file/d/1J3DoE8emqUGIINqc0JTw_d4cbrO0Qy5L/view"
+  },
+  "I09.AMELIA.STORY01.v1": {
+    "file": "i09_amelia_story01_v1.mp3",
+    "bytes": 53949,
+    "source": "https://drive.google.com/file/d/12h9xTg_WkyXBjCPp9qJf8-7KFTBUClen/view"
+  },
+  "I09.YOTO.STORY02.v1": {
+    "file": "i09_yoto_story02_v1.mp3",
+    "bytes": 76937,
+    "source": "https://drive.google.com/file/d/1FsHzEla85YevxlM3cXaEiUJzWLfAED9Y/view"
+  },
+  "I09.AMELIA.STORY03.v1": {
+    "file": "i09_amelia_story03_v1.mp3",
+    "bytes": 106612,
+    "source": "https://drive.google.com/file/d/1Y-QIA9WCH46wTDNYVx4OW6MB7ufdLiAo/view"
+  },
+  "I09.YOTO.STORY04.v1": {
+    "file": "i09_yoto_story04_v1.mp3",
+    "bytes": 82370,
+    "source": "https://drive.google.com/file/d/1AoiYd1HbxVkqSGhwyZ4LVQciUQ3xHRGQ/view"
+  },
+  "I09.AMELIA.STORY05.v1": {
+    "file": "i09_amelia_story05_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/1MqVE7Wi5oIpyAfDjLKMF4omfzx81_Fae/view"
+  },
+  "I09.YOTO.STORY06.v1": {
+    "file": "i09_yoto_story06_v1.mp3",
+    "bytes": 109120,
+    "source": "https://drive.google.com/file/d/1MEp4geIJORPSy0otSmSNL3DEFidv7P62/view"
+  },
+  "BOOK.LOTTEL.01.v1": {
+    "file": "book_lottel_01_v1.mp3",
+    "bytes": 117897,
+    "source": "https://drive.google.com/file/d/1DbFrXUHQGykSAdsvtJnqDkUvlA29myMn/view"
+  },
+  "BOOK.YOTO.01.v1": {
+    "file": "book_yoto_01_v1.mp3",
+    "bytes": 106612,
+    "source": "https://drive.google.com/file/d/1mqeSvZY_Su8FTy--0pvYSmJigSB2ny-G/view"
+  },
+  "BOOK.LOTTEL.02.v1": {
+    "file": "book_lottel_02_v1.mp3",
+    "bytes": 135869,
+    "source": "https://drive.google.com/file/d/1x5EoVz8Lm8u7GBmEJiafbhQD2o9mQ06B/view"
+  },
+  "BOOK.YOTO.02.v1": {
+    "file": "book_yoto_02_v1.mp3",
+    "bytes": 123330,
+    "source": "https://drive.google.com/file/d/1QKmei06s-mQ6GbH_46oJc_M5Oc-dT77y/view"
+  },
+  "BOOK.LOTTEL.03.v1": {
+    "file": "book_lottel_03_v1.mp3",
+    "bytes": 69413,
+    "source": "https://drive.google.com/file/d/11pKm9Cg25MMFsHINm-Ax8tFUQDCw8rtF/view"
+  },
+  "BOOK.YOTO.03.v1": {
+    "file": "book_yoto_03_v1.mp3",
+    "bytes": 75683,
+    "source": "https://drive.google.com/file/d/1iK7P0tdu3qi4w1Zir9IACyE-99ZwE4qw/view"
+  },
+  "I06.LOTTEL.STORY02.v1": {
+    "file": "i06_lottel_story02_v1.mp3",
+    "bytes": 84878,
+    "source": "https://drive.google.com/file/d/1gNi4wgRLTpIp6iQuVYLtF5YBr59abaEP/view"
+  },
+  "I06.LOTTEL.STORY04.v1": {
+    "file": "i06_lottel_story04_v1.mp3",
+    "bytes": 128346,
+    "source": "https://drive.google.com/file/d/18qn1UzlRKMlHc94QTjVD-JvofngWn7Wp/view"
+  },
+  "I06.LOTTEL.STORY06.v1": {
+    "file": "i06_lottel_story06_v1.mp3",
+    "bytes": 153841,
+    "source": "https://drive.google.com/file/d/1HJ-Q07mvtI3Fq-XEfl3ZIuU5CfRdVCmw/view"
+  },
+  "I06.YOTO.STORY02.v1": {
+    "file": "i06_yoto_story02_v1.mp3",
+    "bytes": 99924,
+    "source": "https://drive.google.com/file/d/1xOlJPH0TIkS8cb2oGxcCCJSrj111-Lgj/view"
+  },
+  "I06.YOTO.STORY04.v1": {
+    "file": "i06_yoto_story04_v1.mp3",
+    "bytes": 106612,
+    "source": "https://drive.google.com/file/d/1hK6CLVzsbGmvX9j2uvxzvXOrM-ZWpZMg/view"
+  },
+  "I06.YOTO.STORY06.v1": {
+    "file": "i06_yoto_story06_v1.mp3",
+    "bytes": 94909,
+    "source": "https://drive.google.com/file/d/1AoBajoXJXogwIX2nRPM85BqPZdLdwKzI/view"
+  },
+  "ADAPT.LOTTEL.F01.v1": {
+    "file": "adapt_lottel_f01_v1.mp3",
+    "bytes": 89893,
+    "source": "https://drive.google.com/file/d/1guzqLPUXfmnAZifHPdASiHrq7XCnmPWu/view"
+  },
+  "ADAPT.YOTO.F01.v1": {
+    "file": "adapt_yoto_f01_v1.mp3",
+    "bytes": 63144,
+    "source": "https://drive.google.com/file/d/1pA5Ivo_nmo_O2n40WA2EM2qV2ofdoEkq/view"
+  },
+  "ADAPT.LOTTEL.F03.v1": {
+    "file": "adapt_lottel_f03_v1.mp3",
+    "bytes": 69413,
+    "source": "https://drive.google.com/file/d/1LBe6WUKhGaDSoyIg4kgNwziTP-UwafoJ/view"
+  },
+  "ADAPT.YOTO.F03.v1": {
+    "file": "adapt_yoto_f03_v1.mp3",
+    "bytes": 61890,
+    "source": "https://drive.google.com/file/d/1BL48nq-X_HrgzCacPYSoz2qUSYrtb7DP/view"
+  },
+  "I01.LUNA.STORY01.v1": {
+    "file": "i01_luna_story01_v1.mp3",
+    "bytes": 50187,
+    "source": "https://drive.google.com/file/d/16tV1tujwAM3Hhumb3wb2ffG42gDWRdtK/view"
+  },
+  "I01.LUNA.STORY03.v1": {
+    "file": "i01_luna_story03_v1.mp3",
+    "bytes": 43918,
+    "source": "https://drive.google.com/file/d/1cQA7dONsllDoQoxq-ozNrtFft3MGyfuc/view"
+  },
+  "I06.LUNA.STORY01.v1": {
+    "file": "i06_luna_story01_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/1qbdDlaDQH1XamfKvivKGTAqKWDsJk8CF/view"
+  },
+  "I06.LUNA.STORY03.v1": {
+    "file": "i06_luna_story03_v1.mp3",
+    "bytes": 64398,
+    "source": "https://drive.google.com/file/d/1rtWh4JLi-syDBIg3zZmRlmNKttd7bU58/view"
+  },
+  "I06.LUNA.STORY05.v1": {
+    "file": "i06_luna_story05_v1.mp3",
+    "bytes": 55203,
+    "source": "https://drive.google.com/file/d/1ToZwf2pPJh212pno2xO64UTYZPgt5Fm4/view"
+  },
+  "I01.AMELIA.STORY01.v1": {
+    "file": "i01_amelia_story01_v1.mp3",
+    "bytes": 70667,
+    "source": "https://drive.google.com/file/d/1QGsx7cOYr2YJ0zrMduEwkTidHUQVVAIv/view"
+  },
+  "I01.AMELIA.STORY03.v1": {
+    "file": "i01_amelia_story03_v1.mp3",
+    "bytes": 37231,
+    "source": "https://drive.google.com/file/d/1SbuknUm35_odQbc21bW4Far8o6ajYO6q/view"
+  },
+  "I06.AMELIA.STORY01.v1": {
+    "file": "i06_amelia_story01_v1.mp3",
+    "bytes": 47680,
+    "source": "https://drive.google.com/file/d/1-KSBIUvTR1c8pMsSwnmoURgjtg0_wz81/view"
+  },
+  "I06.AMELIA.STORY03.v1": {
+    "file": "i06_amelia_story03_v1.mp3",
+    "bytes": 88640,
+    "source": "https://drive.google.com/file/d/17-E4Kdf0Y6pzusem5eZ2iJ8az6oy31HX/view"
+  },
+  "I06.AMELIA.STORY05.v1": {
+    "file": "i06_amelia_story05_v1.mp3",
+    "bytes": 79444,
+    "source": "https://drive.google.com/file/d/18YoDpesFXnM2rzEP_LlrkLMAWn40tnbP/view"
+  }
+}

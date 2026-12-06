@@ -1,0 +1,860 @@
+{
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "columns": 6,
+  "rows": 4,
+  "groundAnchor": [
+    128,
+    224
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "row": 0,
+      "frames": 6,
+      "frameDurationMs": 160,
+      "loop": true
+    },
+    {
+      "name": "walk",
+      "row": 1,
+      "frames": 6,
+      "frameDurationMs": 110,
+      "loop": true
+    },
+    {
+      "name": "fly",
+      "row": 2,
+      "frames": 6,
+      "frameDurationMs": 90,
+      "loop": true
+    },
+    {
+      "name": "hop",
+      "row": 3,
+      "frames": 6,
+      "frameDurationMs": 100,
+      "loop": false
+    }
+  ],
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.5,
+            131.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            136.0,
+            154.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          106,
+          90,
+          59
+        ]
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.0,
+            130.8
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            154.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          105,
+          89,
+          60
+        ]
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.0,
+            132.8
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            156.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          107,
+          89,
+          60
+        ]
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.0,
+            130.23
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            153.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          104,
+          89,
+          61
+        ]
+      }
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.5,
+            131.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            154.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          106,
+          90,
+          59
+        ]
+      }
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.5,
+            131.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            136.0,
+            154.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          106,
+          90,
+          59
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            136.0,
+            131.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            136.0,
+            154.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          92,
+          106,
+          89,
+          59
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            136.5,
+            128.66
+          ],
+          "width": 67,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            136.0,
+            151.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          93,
+          102,
+          88,
+          62
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            141.0,
+            124.23
+          ],
+          "width": 66,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            141.0,
+            146.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          98,
+          98,
+          87,
+          61
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            140.5,
+            128.66
+          ],
+          "width": 67,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            140.0,
+            151.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          97,
+          102,
+          88,
+          62
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            141.5,
+            128.66
+          ],
+          "width": 67,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            142.0,
+            151.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          98,
+          102,
+          88,
+          62
+        ]
+      }
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            137.5,
+            134.51
+          ],
+          "width": 65,
+          "height": 34,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            137.5,
+            155.5
+          ],
+          "width": 15,
+          "height": 5,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          95,
+          110,
+          86,
+          57
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "x": 0,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            133.5,
+            132.8
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            156.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          89,
+          107,
+          90,
+          60
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "x": 256,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            133.5,
+            133.37
+          ],
+          "width": 67,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            156.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          108,
+          88,
+          59
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "x": 512,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            133.0,
+            132.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            133.0,
+            155.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          89,
+          107,
+          89,
+          59
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "x": 768,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            130.0,
+            132.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            130.0,
+            155.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          86,
+          107,
+          89,
+          59
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "x": 1024,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.0,
+            131.8
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            155.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          106,
+          89,
+          60
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "x": 1280,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            133.5,
+            130.37
+          ],
+          "width": 67,
+          "height": 35,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            153.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          105,
+          88,
+          59
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "x": 0,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.0,
+            135.65
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            135.0,
+            158.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          112,
+          89,
+          55
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "x": 256,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.0,
+            120.23
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            135.0,
+            143.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          94,
+          89,
+          61
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "x": 512,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.0,
+            107.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            135.0,
+            130.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          82,
+          89,
+          59
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "x": 768,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            134.0,
+            120.37
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            134.0,
+            143.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          90,
+          95,
+          89,
+          59
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "x": 1024,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            136.0,
+            136.79
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            136.0,
+            160.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          92,
+          114,
+          89,
+          53
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "x": 1280,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "faceAnchors": {
+        "eyes": {
+          "center": [
+            135.0,
+            136.22
+          ],
+          "width": 68,
+          "height": 36,
+          "rotation": 0
+        },
+        "mouth": {
+          "center": [
+            135.0,
+            159.0
+          ],
+          "width": 16,
+          "height": 6,
+          "rotation": 0
+        },
+        "detectedFaceBounds": [
+          91,
+          113,
+          89,
+          54
+        ]
+      }
+    }
+  ],
+  "faceAtlas": "numari",
+  "faceAnchorConvention": "cell-local pixels; center of cropped nontransparent layer; width/height for neutral frame; provisional automatic calibration"
+}

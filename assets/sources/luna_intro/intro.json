@@ -1,0 +1,87 @@
+{
+  "title": "Das Flüstern des Wassers",
+  "skippable": true,
+  "scenes": [
+    {
+      "id": "C-L01",
+      "image": "C-L01.png",
+      "dialogue": [
+        {
+          "speaker": "Luna",
+          "text": "Was bist du denn für ein süßes kleines Wesen?"
+        },
+        {
+          "speaker": "Yumi",
+          "text": "Klein? Das ist eine Frage der Perspektive. Für eine Kaulquappe bin ich geradezu gewaltig."
+        },
+        {
+          "speaker": "Luna",
+          "text": "Du kannst sprechen?!"
+        },
+        {
+          "speaker": "Yumi",
+          "text": "Schon ziemlich lange. Nur zuhören konnten mir die Menschen lange nicht mehr."
+        }
+      ]
+    },
+    {
+      "id": "C-L02",
+      "image": "C-L02.png",
+      "dialogue": [
+        {
+          "speaker": "Yumi",
+          "text": "Die Wälder verlieren ihr Gleichgewicht. Viele meiner Freunde haben ihr Zuhause verloren."
+        },
+        {
+          "speaker": "Luna",
+          "text": "Die Armen! Können wir ihnen nicht helfen?"
+        },
+        {
+          "speaker": "Yumi",
+          "text": "Deshalb bin ich hier. Der Wald hat dich ausgewählt. Aber ob du ihm helfen möchtest, entscheidest du selbst."
+        },
+        {
+          "speaker": "Luna",
+          "text": "Natürlich möchte ich helfen!"
+        }
+      ]
+    },
+    {
+      "id": "C-L03",
+      "image": "C-L03.png",
+      "dialogue": [
+        {
+          "speaker": "Yumi",
+          "text": "Von nun an können wir gemeinsam die Magie des Waldes wirken."
+        },
+        {
+          "speaker": "Luna",
+          "text": "Aber ich weiß doch gar nicht, wie man zaubert!"
+        },
+        {
+          "speaker": "Yumi",
+          "text": "Das macht nichts. Auch der größte Baum musste erst lernen, Wurzeln zu schlagen."
+        }
+      ]
+    },
+    {
+      "id": "C-L04",
+      "image": "C-L04.png",
+      "dialogue": [
+        {
+          "speaker": "Yumi",
+          "text": "Komm, Luna. Ich zeige dir einen Ort, den nur wenige Menschen jemals gesehen haben."
+        },
+        {
+          "speaker": "Luna",
+          "text": "Bleibst du bei mir?"
+        },
+        {
+          "speaker": "Yumi",
+          "text": "Natürlich. Jemand muss schließlich aufpassen, dass du nicht in jeden Teich springst. Das ist meine Aufgabe."
+        }
+      ]
+    }
+  ],
+  "next": "first_lumis_rescue"
+}
