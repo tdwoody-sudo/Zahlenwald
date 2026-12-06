@@ -1,0 +1,1 @@
+import {defineConfig,devices} from "@playwright/test";export default defineConfig({testDir:"./browser",webServer:{command:"npm start",url:"http://localhost:8000",reuseExistingServer:!process.env.CI},use:{baseURL:"http://localhost:8000"},projects:[{name:"desktop",use:{...devices["Desktop Chrome"]}},{name:"touch",use:{...devices["Pixel 7"]}}]});
