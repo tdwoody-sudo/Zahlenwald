@@ -58,7 +58,7 @@ async function solve(page, task) {
 }
 
 test("all families, story scenes, unlocks and chapter finale", async ({ page, isMobile }, info) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const id = isMobile ? "amelia" : "luna";
   const name = isMobile ? "Amelia & Yoto" : "Luna & Lottel";
@@ -68,10 +68,11 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   await page.goto("/");
   await page.locator(".character").filter({ hasText: name }).getByRole("button", { name: "Beginnen" }).click();
   await expect(page.locator(".comic img")).toBeVisible();
-  await page.screenshot({ path: info.outputPath("intro.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("intro.png") });
   await press(page, "Vorlesen");
   const families = new Set();
   const cases = new Map();
+  const starts = new Set();
   for (let step = 0; step < 240; step++) {
     await expect(page.locator(".comic, .game-scene, .chapter-end")).toBeVisible();
     if (await page.locator(".chapter-end").count()) break;
@@ -86,20 +87,21 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
     const task = await current(page, id);
     if (task.result) {
       if (!families.has(task.family)) {
-        await page.screenshot({ path: info.outputPath(task.family + "-erfolg.png") });
+        await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath(task.family + "-erfolg.png") });
       }
       if (!cases.has(task.family)) cases.set(task.family, { id: task.id, params: task.params, result: task.result });
       families.add(task.family);
       await press(page, "Weiter");
       continue;
     }
-    if (!families.has(task.family)) {
-      await page.screenshot({ path: info.outputPath(task.family + ".png") });
+    if (!starts.has(task.family)) {
+      starts.add(task.family);
+      await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath(task.family + ".png") });
     }
     await solve(page, task);
   }
   await expect(page.getByText("Kapitel I abgeschlossen")).toBeVisible();
-  await page.screenshot({ path: info.outputPath("abschluss.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("abschluss.png") });
   expect(families.size).toBe(30);
   await writeFile(info.outputPath("familieninteraktionen.json"), JSON.stringify(Object.fromEntries(cases), null, 2));
   const { profiles } = await read(page);

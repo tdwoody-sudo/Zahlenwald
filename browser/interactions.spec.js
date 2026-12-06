@@ -71,7 +71,7 @@ test("drag, keyboard rollback and independent drafts survive reload", async ({ p
   await start(page, "Amelia");
   await drag(page, page.locator('[data-token="left0"]'), page.locator('[data-token="right0"]'), isMobile);
   await expect(page.locator(".pair-line")).toHaveCount(1);
-  await page.screenshot({ path: info.outputPath("paar.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("paar.png") });
   await page.reload();
   await start(page, "Amelia");
   await expect(page.locator(".pair-line")).toHaveCount(1);
@@ -92,7 +92,7 @@ test("continuous portal on seven seasons and no departure for zero", async ({ pa
     const person = page.locator('[data-token="left0"]');
     await drag(page, person, page.locator('[data-zone="travel"]'), isMobile);
     await expect(gate).toHaveAttribute("data-state", "ready");
-    await page.screenshot({ path: info.outputPath("wald-" + season + "-bereit.png") });
+    await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("wald-" + season + "-bereit.png") });
     if (season === 1) {
       await gate.evaluate(portal => {
         window.portalStates = [];
@@ -101,7 +101,7 @@ test("continuous portal on seven seasons and no departure for zero", async ({ pa
       });
       await gate.click();
       await expect(gate).toHaveAttribute("data-state", "active", { timeout: 8000 });
-      await page.screenshot({ path: info.outputPath("wald-1-aktiv.png") });
+      await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("wald-1-aktiv.png") });
       await expect(gate).toHaveAttribute("data-state", "idle", { timeout: 8000 });
       expect(await page.evaluate(() => window.portalStates)).toEqual(["ready", "opening", "active", "closing"]);
       await expect(page.locator('[data-zone="left"] [data-token]')).toHaveCount(2);
@@ -204,7 +204,7 @@ test("number book animation preserves the full wagon arrangement on the board", 
   const snapshots = await read(page);
   const dockRect = await cover.boundingBox();
   expect(dockRect.y + dockRect.height * (470 / 512)).toBeGreaterThan(await page.evaluate(() => innerHeight));
-  await page.screenshot({ path: info.outputPath("buch-geschlossen-wagen.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("buch-geschlossen-wagen.png") });
 
   await page.locator("#book-dialog").evaluate(dialog => {
     window.bookStates = [];
@@ -217,7 +217,7 @@ test("number book animation preserves the full wagon arrangement on the board", 
   await expect(page.getByRole("button", { name: "Schließen" })).toBeVisible();
   await expect(modal.locator(".book-turn")).toHaveCSS("background-position", "100% 100%");
   expect(await positions()).toEqual(arrangement);
-  await page.screenshot({ path: info.outputPath("buch-offen.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("buch-offen.png") });
 
   await page.keyboard.press("Escape");
   await expect(modal).toBeHidden();
