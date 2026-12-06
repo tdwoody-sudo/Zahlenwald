@@ -1,0 +1,72 @@
+import { animate, atlasFrame, playAtlas } from "./animation.js";
+import { button } from "./numari.js";
+
+export function numberBook(dialog, dock, close) {
+  const turn = dialog.querySelector(".book-turn");
+  const cover = dock.querySelector(".book-cover");
+  const atlas = { frames: 6, columns: 3, rows: 2, duration: 100 };
+  let turning = false;
+
+  async function toggle(open, introduction) {
+    if (turning || dialog.open === open) return;
+    turning = true;
+    const dockRect = cover.getBoundingClientRect();
+    dialog.dataset.turning = open ? "open" : "close";
+    atlasFrame(turn, 3, 2, open ? 0 : 5);
+    if (open) dialog.showModal();
+    const rect = turn.getBoundingClientRect();
+    const transform = `translate(${dockRect.left - rect.left}px, ${dockRect.top - rect.top}px) scale(${dockRect.width / rect.width})`;
+    close.disabled = true;
+    try {
+      if (open) await animate(turn, [{ transform }, { transform: "none" }], {
+        duration: 360, easing: "cubic-bezier(.2,.7,.3,1)"
+      });
+      await playAtlas(turn, { ...atlas, reverse: !open });
+      if (!open) await animate(turn, [{ transform: "none" }, { transform }], {
+        duration: 320, easing: "ease-in", fill: "forwards"
+      });
+    } finally {
+      turn.getAnimations().forEach(animation => animation.cancel());
+      turning = false;
+      close.disabled = false;
+      delete dialog.dataset.turning;
+      if (!open || introduction) {
+        dialog.close();
+        dock.focus();
+      } else close.focus();
+    }
+    introduction?.();
+  }
+
+  close.onclick = () => void toggle(false);
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    void toggle(false);
+  });
+  return introduction => void toggle(true, introduction);
+}
+
+export function storyBook({ image, caption, restart, next }) {
+  const book = document.createElement("section");
+  book.className = "comic";
+  const spread = document.createElement("div");
+  spread.className = "story-spread";
+  const pages = document.createElement("div");
+  pages.className = "story-pages";
+  if (image) {
+    const art = new Image();
+    art.src = `assets/comics/${image}.webp`;
+    art.alt = "";
+    pages.append(art);
+  }
+  pages.append(caption);
+  spread.append(pages);
+  book.append(spread);
+  if (restart && next) {
+    const controls = document.createElement("div");
+    controls.className = "comic-controls";
+    controls.append(button("Neustart", restart), button("Weiter", next));
+    book.append(controls);
+  }
+  return book;
+}

@@ -187,3 +187,37 @@ test("book uses its six recordings and falls back when a clip is unavailable", a
   await press(page, "Weiter");
   await expect.poll(() => page.evaluate(() => window.mediaStarted.some(url => url.endsWith("book_lottel_02_v1.mp3")))).toBe(true);
 });
+
+test("number book animation preserves the full wagon arrangement on the board", async ({ page }, info) => {
+  await seed(page, { luna: ["build-quantity", [3, 0]], amelia: ["count-field", [3, 0]] }, "/?wald=5");
+  await start(page, "Luna");
+  const board = page.locator("#board");
+  const dock = page.getByRole("button", { name: "Zauberbuch" });
+  const cover = dock.locator(".book-cover");
+  const tokens = board.locator("[data-token]");
+  const positions = () => tokens.evaluateAll(nodes => nodes.map(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return [node.dataset.token, x, y, width, height];
+  }));
+  const arrangement = await positions();
+  const snapshots = await read(page);
+  const dockRect = await cover.boundingBox();
+  expect(dockRect.y + dockRect.height * (470 / 512)).toBeGreaterThan(await page.evaluate(() => innerHeight));
+  await page.screenshot({ path: info.outputPath("buch-geschlossen-wagen.png") });
+
+  await dock.click();
+  const modal = page.getByRole("dialog", { name: "Zauberzahlenbuch" });
+  await expect(modal).toBeVisible();
+  await expect(modal).toHaveAttribute("data-turning", "open");
+  await expect(page.getByRole("button", { name: "Schließen" })).toBeVisible();
+  await expect(modal.locator(".book-turn")).toHaveCSS("background-position", "100% 100%");
+  expect(await positions()).toEqual(arrangement);
+  await page.screenshot({ path: info.outputPath("buch-offen.png") });
+
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+  await expect(dock).toBeFocused();
+  expect(await cover.boundingBox()).toEqual(dockRect);
+  expect(await positions()).toEqual(arrangement);
+  expect(await read(page)).toEqual(snapshots);
+});

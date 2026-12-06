@@ -107,7 +107,6 @@ export function renderBoard(board, task, season, controls, selected) {
       (task.help >= 2 && group === "left" && task.kind === "five-add");
     if (five) {
       const tiles = make("span", { class: "five-grid", "aria-hidden": "true" });
-      for (let i = 0; i < 10; i++) tiles.append(make("i"));
       zone.append(tiles);
     }
     const target = actionable && ["move", "travel"].includes(d.phase) || choosing && group !== "reference";
@@ -132,7 +131,11 @@ export function renderBoard(board, task, season, controls, selected) {
       animal.onclick = () => actionable ? onToken(token.id) : choosing && group !== "reference" && onZone(group);
       herd.append(animal);
     }
-    zone.append(herd);
+    if (group === "wagon") {
+      const cart = make("div", { class: "wagon-art" });
+      cart.append(herd);
+      zone.append(cart);
+    } else zone.append(herd);
     field.append(zone);
     if (group === "left" && choosing && task.kind === "compare" && task.mechanic === "compare") {
       const equal = button("=", () => onAnswer(0), "Gleich viele");
@@ -193,9 +196,9 @@ export function installDrag(board, move) {
     if (!drag.proxy && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 7) {
       const rect = drag.token.getBoundingClientRect();
       drag.proxy = drag.token.cloneNode(true);
-      drag.proxy.classList.add("drag-proxy");
+      drag.proxy.classList.add("drag-proxy", "walking");
       drag.proxy.setAttribute("aria-hidden", "true");
-      Object.assign(drag.proxy.style, { width: rect.width + "px", height: rect.height + "px" });
+      Object.assign(drag.proxy.style, { width: rect.width + "px", height: rect.width + "px" });
       document.body.append(drag.proxy);
       drag.token.classList.add("drag-source");
     }

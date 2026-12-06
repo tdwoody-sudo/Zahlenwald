@@ -1,3 +1,4 @@
+import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector } from "./reference/learning-engine.js";
@@ -12,7 +13,9 @@ const $ = id => document.getElementById(id);
 const seasons = ["BG-01-Standard", "BG-02-Morgen", "BG-03-Fruehling", "BG-04-Herbst", "BG-05-Winter", "BG-06-Mondlicht", "BG-07-Regen"];
 const season = seasons[Number(new URLSearchParams(location.search).get("wald") || 1) - 1] ?? seasons[0];
 document.documentElement.style.setProperty("--forest-image", `url(assets/hybrid/seasons/${season}/BG-01.webp)`);
+$("forest").dataset.season = season;
 const board = $("board");
+const openNumberBook = numberBook($("book-dialog"), $("book"), $("close-book"));
 let data, active, selected, story, stopNarration, busy, feedback;
 const profile = () => data.profiles[active];
 const character = () => characters.find(c => c.id === active);
@@ -114,21 +117,13 @@ function renderStory() {
   const { library, type, index, scene } = story;
   $("task").textContent = type === "intro" ? "Das Abenteuer beginnt" : type === "book" ? "Das Zauberzahlenbuch" :
     chapterMissions.find(m => m.id === type)?.title ?? "Ein neuer Zauber";
-  const comic = document.createElement("section");
-  comic.className = "comic";
-  if (scene.image) {
-    const art = new Image();
-    art.src = `assets/comics/${scene.image}.webp`;
-    art.alt = "";
-    comic.append(art);
-  }
   const caption = document.createElement("p");
   caption.className = "caption";
-  const controls = document.createElement("div");
-  controls.className = "comic-controls";
-  controls.append(button("Neustart", () => showStory(library, type, 0)), button("Weiter", () => showStory(library, type, index + 1)));
-  comic.append(caption, controls);
-  board.replaceChildren(comic);
+  board.replaceChildren(storyBook({
+    image: scene.image, caption,
+    restart: () => showStory(library, type, 0),
+    next: () => showStory(library, type, index + 1)
+  }));
   if (profile().voice) stopNarration = narrateComic(scene, caption);
   else caption.textContent = scene.dialogue.map(([name, text]) => name + ": " + text).join(" ");
 }
@@ -145,14 +140,11 @@ async function continueChapter(library = null) {
   if (!mission) {
     if (!seen.includes("I09")) return startStory(library, "I09");
     $("task").textContent = "Die ersten Freunde des Waldes";
-    const done = document.createElement("section");
-    done.className = "chapter-end";
-    const image = new Image();
-    image.src = "assets/comics/C-F01.webp";
-    image.alt = "Die Lumis feiern ihr Waldfest";
     const text = document.createElement("p");
+    text.className = "caption";
     text.textContent = "Kapitel I abgeschlossen";
-    done.append(image, text);
+    const done = storyBook({ image: "C-F01", caption: text });
+    done.classList.add("chapter-end");
     board.replaceChildren(done);
     return;
   }
@@ -192,8 +184,9 @@ function render(animateMovement = false) {
       const end = node.getBoundingClientRect();
       const dx = start.x - end.x, dy = start.y - end.y;
       if (Math.hypot(dx, dy) < 2) continue;
+      node.classList.add("walking");
       void animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
-        { duration: 220, easing: "ease-out" });
+        { duration: 220, easing: "ease-out" }).finally(() => node.classList.remove("walking"));
     }
   }
   if (focus) board.querySelector(`[data-token="${focus}"]`)?.focus({ preventScroll: true });
@@ -332,7 +325,7 @@ function showBook() {
     entry.textContent = solution(task());
     content.append(entry);
   }
-  $("book-dialog").showModal();
+  openNumberBook();
 }
 
 installDrag(board, (id, target, zone) => {
@@ -351,9 +344,11 @@ $("restart").onclick = () => {
 $("book").onclick = async () => {
   if (busy) return;
   if (story || profile().story.seen.includes("book")) showBook();
-  else startStory(await stories, "book");
+  else {
+    const library = await stories;
+    openNumberBook(() => startStory(library, "book"));
+  }
 };
-$("close-book").onclick = () => $("book-dialog").close();
 
 function updateVoiceButton() {
   $("voice").setAttribute("aria-pressed", String(profile().voice));
