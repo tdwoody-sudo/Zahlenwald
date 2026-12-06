@@ -100,3 +100,51 @@ test("all confirmed audio and ST-01 v2 files match their manifests", () => {
   assert.equal(assets.length, 122);
   for (const { path, sha256 } of assets) assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), sha256, path);
 });
+
+test("return after 60 days schedules at most one review per visit and keeps unlocks", () => {
+  const profile = LearnerProfile.create("luna", "Luna");
+  profile.world.mission = 1;
+  profile.world.completed = ["I01"];
+  profile.spells = ["F01"];
+  profile.evidence["K-A01"] = { 5: {
+    forms: {}, independent: {}, status: "begonnen", stage: 0, due: 1, difficulties: 0, lastReviewDay: null
+  } };
+  const time = 60 * 86400000;
+  const review = MissionSelector.next(profile, time);
+  assert.equal(review.review, true);
+  assert.equal(review.skill, "K-A01");
+  assert.equal(AttemptEvaluator.submit(profile, review.sequence, expected(review), time), "correct");
+  MissionSelector.advance(profile);
+  assert.equal(MissionSelector.next(profile, time).review, false);
+  assert.deepEqual(profile.world.completed, ["I01"]);
+  assert.deepEqual(profile.spells, ["F01"]);
+});
+
+test("mastery requires different families and later transfer is time-dependent", () => {
+  const profile = LearnerProfile.create("amelia", "Amelia");
+  function record(id, params, sequence, time) {
+    const task = makeTask(id, params);
+    task.sequence = sequence;
+    profile.world.active = task;
+    AttemptEvaluator.submit(profile, sequence, expected(task), time);
+    return profile.evidence["K-A01"][5];
+  }
+  assert.equal(record("count-field", [3,0], 1, 0).status, "begonnen");
+  assert.equal(record("count-field", [4,0], 2, 0).status, "begonnen");
+  assert.equal(record("select-quantity", [3,2], 3, 0).status, "selbstständig");
+  assert.equal(record("build-quantity", [2,0], 4, 86400000).status, "gefestigt");
+});
+
+test("unavailable higher-level targets stay outside the chapter scheduler", () => {
+  for (const [grade, skill] of [[1, "K-B02"], [3, "K-E08"], [4, "K-F04"]]) {
+    const profile = LearnerProfile.create("luna", "Luna");
+    profile.settings.grade = grade;
+    profile.settings.focus = [skill];
+    profile.settings.maxNumber = grade === 1 ? 5 : 20;
+    profile.evidence[skill] = { 10: { difficulties: 4, due: 1 } };
+    const next = MissionSelector.next(profile, 60 * 86400000);
+    assert.ok(chapterMissions[0].families.includes(next.family));
+    assert.ok(next.scope <= 5);
+    assert.notEqual(next.skill, skill);
+  }
+});

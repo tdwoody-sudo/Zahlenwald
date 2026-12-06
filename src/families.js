@@ -83,6 +83,7 @@ export const familyDefinitions = missions.flatMap(([, rows], i) => rows.map(([id
         if (sum && (a + b > max || (layout === "five" && a >= 5))) continue;
         if (part && b > a) continue;
         if (kind === "correct-travel" && a === 0) continue;
+        if (id === "rescue-join" && b === 0) continue;
         if (kind === "five-add" && (a + b < 5 || b === 0)) continue;
         if (kind === "inverse" && a === b) continue;
         if (kind === "discover" && (a < 2 || b !== 0)) continue;

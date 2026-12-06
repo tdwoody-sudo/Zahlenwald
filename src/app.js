@@ -3,7 +3,7 @@ import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector } from "./reference/learning-engine.js";
 import { action, canConfirm, confirmAction, count, initial, prompt } from "./board-state.js";
 import { button, installDrag, moveToken, renderBoard } from "./numari.js";
-import { playDeparture } from "./animation.js";
+import { animate, playDeparture } from "./animation.js";
 import { playGameSound, storyLibrary } from "./story-scenes.js";
 import { narrateComic } from "./reference/comic-audio.js";
 import "./reference/sound.js";
@@ -176,12 +176,26 @@ async function continueChapter(library = null) {
   else speak();
 }
 
-function render() {
+function render(animateMovement = false) {
   const current = task();
+  const before = new Map(animateMovement ? [...board.querySelectorAll("[data-token]")].map(node =>
+    [node.dataset.token, node.getBoundingClientRect()]
+  ) : []);
   const focus = document.activeElement?.dataset.token;
   $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
     current.result === "correct" ? solution(current) : feedback || prompt(current);
   renderBoard(board, current, season, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
+  if (before.size) {
+    for (const node of board.querySelectorAll("[data-token]")) {
+      const start = before.get(node.dataset.token);
+      if (!start) continue;
+      const end = node.getBoundingClientRect();
+      const dx = start.x - end.x, dy = start.y - end.y;
+      if (Math.hypot(dx, dy) < 2) continue;
+      void animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
+        { duration: 220, easing: "ease-out" });
+    }
+  }
   if (focus) board.querySelector(`[data-token="${focus}"]`)?.focus({ preventScroll: true });
 }
 
@@ -232,7 +246,7 @@ function onToken(id) {
 function changed() {
   selected = feedback = null;
   persist();
-  render();
+  render(true);
 }
 
 function onZone(zone) {
@@ -378,7 +392,7 @@ $("help").onclick = () => {
     AttemptEvaluator.demonstrate(learner(), current.sequence);
   }
   persist();
-  render();
+  render(current.help === 4);
   speak();
 };
 

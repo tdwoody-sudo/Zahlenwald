@@ -89,8 +89,9 @@ export function prompt(task) {
   const { a, b, kind, mechanic, draft: d } = task;
   if (d.phase === "travel") return kind === "correct-travel"
     ? `Korrigiere die Reisegruppe. Genau ${b} Lumis möchten abreisen.`
-    : `Versammle ${b} Lumis auf der Reiselichtung. Tippe dann auf das Lichttor.`;
-  if (d.phase === "pair") return "Verbinde je einen Lumi aus beiden Gemeinschaften. Wie viele Paare findest du?";
+    : b === 0 ? "Niemand reist ab. Bestätige die leere Reiselichtung." :
+      `Versammle ${b === 1 ? "einen Lumi" : b + " Lumis"} auf der Reiselichtung. Tippe dann auf das Lichttor.`;
+  if (d.phase === "pair") return "Verbinde je einen Lumi aus beiden Gemeinschaften. Schau, welche Lumis übrig bleiben.";
   if (d.phase === "move") return ({
     build: `Hole ${a} Lumis aus dem Vorratswagen und bestätige deine Menge.`,
     split: `Teile die Lichtung so, dass auf einer Seite ${b} Lumis stehen.`,
