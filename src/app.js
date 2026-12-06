@@ -1,0 +1,9 @@
+import {characters,load,save,reset} from "./store.js";
+const $=id=>document.getElementById(id);let data,active=null;
+function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;return b;}
+function home(){active=null;$("forest").hidden=true;$("home").hidden=false;$("characters").replaceChildren();for(const c of characters){const p=data.profiles[c.id],card=document.createElement("article");card.className="character";const h=document.createElement("h2");h.textContent=c.name+" & "+c.guide;card.append(h,button(p.started?"Weiterspielen":"Beginnen",()=>open(c.id)));if(p.started)card.append(button("Spielstand löschen",()=>{if(confirm(c.name+"s Spielstand wirklich löschen?")){data=reset(data,c.id);save(localStorage,data);home();}}));$("characters").append(card);}}
+function open(id){active=id;data.profiles[id].started=true;save(localStorage,data);$("home").hidden=true;$("forest").hidden=false;}
+$("menu").onclick=()=>$("menu-dialog").showModal();$("close-menu").onclick=()=>$("menu-dialog").close();$("exit").onclick=()=>{$("menu-dialog").close();home();};
+$("book").onclick=()=>{$("spells").textContent=data.profiles[active].spells.join(", ")||"Noch keine Zauber entdeckt.";$("book-dialog").showModal();};$("close-book").onclick=()=>$("book-dialog").close();
+$("help").onclick=()=>{$("task").textContent="Diese Lichtung ist noch nicht freigegeben.";};$("voice").onclick=()=>{const b=$("voice"),on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));if("speechSynthesis" in window){speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance($("task").textContent);u.lang="de-DE";speechSynthesis.speak(u);}}};
+try{data=load(localStorage);home();}catch(e){$("error").textContent="Spielstand konnte nicht gelesen werden. Er wurde nicht überschrieben.";}
