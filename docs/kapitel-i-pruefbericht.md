@@ -412,3 +412,40 @@ Das Zauberzahlenbuch verwendet den Originalatlas mit sechs Frames und dem umgeke
 - **Story und Freischaltung** – Festcomic nach Abschluss der Mission. Anschließend Kapitelabschluss.
 - **Prüfstatus** – Fachlich in Revision 3 beschrieben und in der Runtime vorhanden. Automatisierter Parameter- und Browsernachweis über die genannten Suites. Bildbelege `story-action.png` und `story-action-erfolg.png` je Projekt; konkrete Szenario-ID und Interaktionsergebnis in `familieninteraktionen.json`. Eine eigenständige visuelle Freigabe für sämtliche Varianten und pädagogische Erprobung sind offen.
 - **Abweichung oder Klärungsbedarf** – Schilderung bezieht sich auf Vorbereitung zum Fest. Festsequenz läuft nach I09.
+
+## Konkrete Browserfälle beider Figuren
+
+Alle unten genannten Instanzen endeten mit dem gespeicherten Ergebnis `correct`. Start und Erfolg wurden in beiden Browserprojekten aufgenommen. Nach dem zusätzlichen lokalen Durchlauf wurden alle 60 Bildpaare auf den Testansichten überprüft.
+
+| Familie | Luna · Desktop | Amelia · emuliertes Touch |
+| --- | --- | --- |
+| I01-01 | `I:count-field:4-0` | `I:count-field:4-0` |
+| I01-02 | `I:build-quantity:2-0` | `I:build-quantity:5-0` |
+| I01-03 | `I:select-quantity:0-4` | `I:select-quantity:3-1` |
+| I02-01 | `I:five-frame:2-0` | `I:five-frame:2-0` |
+| I02-02 | `I:build-five:3-0` | `I:build-five:1-0` |
+| I02-03 | `I:match-five:9-4` | `I:match-five:7-10` |
+| I03-01 | `I:split-fixed:3-2` | `I:split-fixed:10-4` |
+| I03-02 | `I:split-missing:3-3` | `I:split-missing:4-4` |
+| I03-03 | `I:split-open:8-0` | `I:split-open:9-0` |
+| I03-04 | `I:split-reorder:6-1` | `I:split-reorder:6-2` |
+| I04-01 | `I:rescue-join:1-1` | `I:rescue-join:3-1` |
+| I04-02 | `I:rescue-add:4-0` | `I:rescue-add:1-3` |
+| I04-03 | `I:rescue-equation:1-2` | `I:rescue-equation:1-2` |
+| I05-01 | `I:add-meadow:6-4` | `I:add-meadow:0-6` |
+| I05-02 | `I:swap-groups:5-3` | `I:swap-groups:8-2` |
+| I05-03 | `I:add-five:4-1` | `I:add-five:3-3` |
+| I05-04 | `I:swap-equation:6-4` | `I:swap-equation:7-0` |
+| I06-01 | `I:travel-portal:9-6` | `I:travel-portal:1-1` |
+| I06-02 | `I:travel-remaining:10-5` | `I:travel-remaining:10-2` |
+| I06-03 | `I:travel-equation:6-0` | `I:travel-equation:9-7` |
+| I06-04 | `I:travel-correct:10-6` | `I:travel-correct:6-4` |
+| I07-01 | `I:missing-friends:1-1` | `I:missing-friends:10-4` |
+| I07-02 | `I:missing-parts:10-5` | `I:missing-parts:5-0` |
+| I07-03 | `I:missing-inverse:4-1` | `I:missing-inverse:7-4` |
+| I08-01 | `I:compare-groups:6-4` | `I:compare-groups:5-0` |
+| I08-02 | `I:difference-pairs:0-5` | `I:difference-pairs:8-1` |
+| I08-03 | `I:compare-reorder:10-5` | `I:compare-reorder:0-5` |
+| I09-01 | `I:inverse-groups:7-6` | `I:inverse-groups:10-8` |
+| I09-02 | `I:inverse:6-2` | `I:inverse:5-4` |
+| I09-03 | `I:story-action:1-4` | `I:story-action:7-3` |
