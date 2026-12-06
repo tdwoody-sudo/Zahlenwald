@@ -65,7 +65,7 @@ Das Zauberzahlenbuch verwendet den Originalatlas mit sechs Frames und dem umgeke
 - **H0–H4 und Erfolg** – Gemeinsamer Hilfe- und Erfolgspfad. H3 gibt einen Teilmengenhinweis.
 - **Story und Freischaltung** – Begegnung im Geschichtenbuch vor I01.
 - **Prüfstatus** – Fachlich in Revision 3 beschrieben und in der Runtime vorhanden. Automatisierter Parameter- und Browsernachweis über die genannten Suites. Bildbelege `select-quantity.png` und `select-quantity-erfolg.png` je Projekt; konkrete Szenario-ID und Interaktionsergebnis in `familieninteraktionen.json`. Eine eigenständige visuelle Freigabe für sämtliche Varianten und pädagogische Erprobung sind offen.
-- **Abweichung oder Klärungsbedarf** – 07 benennt die Zuordnung in umgekehrter Richtung.
+- **Abweichung oder Klärungsbedarf** – 07 benennt die Zuordnung in umgekehrter Richtung. Die Zielgruppe `a` steht im aktuellen Renderer links. Die didaktische Freigabe der Positionierung ist offen.
 
 ### I02-01 · `five-frame`
 
@@ -102,6 +102,8 @@ Das Zauberzahlenbuch verwendet den Originalatlas mit sechs Frames und dem umgeke
 - **H0–H4 und Erfolg** – Gemeinsamer Hilfe- und Erfolgspfad. H3 gibt einen Teilmengenhinweis.
 - **Story und Freischaltung** – Begleiterdialog vor I02.
 - **Prüfstatus** – Fachlich in Revision 3 beschrieben und in der Runtime vorhanden. Automatisierter Parameter- und Browsernachweis über die genannten Suites. Bildbelege `match-five.png` und `match-five-erfolg.png` je Projekt; konkrete Szenario-ID und Interaktionsergebnis in `familieninteraktionen.json`. Eine eigenständige visuelle Freigabe für sämtliche Varianten und pädagogische Erprobung sind offen.
+
+- **Abweichung oder Klärungsbedarf** – Die zur Referenz passende freie Gruppe steht im aktuellen Renderer links.
 
 ### I03-01 · `split-fixed`
 
