@@ -6,7 +6,7 @@ body { background-color: #203326; }
 button:focus-visible, input:focus-visible { outline: 3px solid #fff4ad; outline-offset: 3px; }
 #forest { padding: clamp(8px, 2vw, 22px); gap: 5px; background: linear-gradient(#12281938, transparent 34%, #18261452); }
 #task { width: fit-content; max-width: min(94vw, 740px); min-height: 46px; padding: 8px 18px; border: 2px solid #a87b41; background: #f0d8a1; box-shadow: 0 3px 12px #23190945; font-size: clamp(16px, 2.4vw, 20px); z-index: 4; }
-#board { isolation: isolate; display: grid; }
+#board { isolation: isolate; display: grid; container-type: size; }
 #forest > nav { position: relative; z-index: 4; background: none; }
 #forest > nav button:not(#book) { border-radius: 50%; color: #5b3e20; background: #e8c98d; border-color: #9c753d; padding: 4px; font-size: 22px; }
 #forest > nav #voice[aria-pressed=false] { background: #cea976; }
@@ -173,6 +173,7 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   aspect-ratio: 512 / 355;
   overflow: visible;
   isolation: isolate;
+  container-type: inline-size;
 }
 .book-turn {
   position: absolute;
@@ -195,7 +196,7 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   font: clamp(13px, 2.4vw, 20px)/1.35 Georgia, serif;
   scrollbar-width: thin;
 }
-#book-title { margin: 0; font-size: clamp(14px, 3.2vw, 30px); overflow-wrap: anywhere; }
+#book-title { margin: 0; font-size: clamp(12px, 3.55cqw, 26px); overflow-wrap: anywhere; }
 #spells p:first-child { margin-top: 0; }
 #close-book { position: absolute; left: 50%; bottom: -3%; transform: translateX(-50%); }
 #book-dialog[data-turning] :is(.number-pages, #close-book) { visibility: hidden; }
@@ -211,7 +212,7 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 }
 .story-spread {
   position: relative;
-  width: min(98%, 880px, calc(max(150px, 100dvh - 200px) * 1.5));
+  width: min(98%, 880px, calc(max(90px, 100cqh - 53px) * 1.5));
   aspect-ratio: 3 / 2;
   background: url(assets/zahlenbuch.webp) center / 100% 100% no-repeat;
 }
@@ -279,13 +280,21 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   pointer-events: none;
   container-type: inline-size;
 }
+.wagon-art::before {
+  content: "";
+  position: absolute;
+  inset: 90% 5% -8%;
+  border-radius: 50%;
+  background: #22251552;
+  filter: blur(4px);
+}
 .wagon-art::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: inherit;
-  clip-path: polygon(0 56%, 7% 42%, 93% 42%, 100% 56%, 100% 100%, 0 100%);
+  clip-path: polygon(0 56%, 7% 36%, 93% 36%, 100% 56%, 100% 100%, 0 100%);
 }
 .wagon .herd {
   --unit: min(14cqw, 58px);
@@ -317,7 +326,6 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 }
 @media (max-height: 460px) {
   #book { --cover-cell: 148px; }
-  .story-spread { width: min(98%, calc(max(145px, 100dvh - 150px) * 1.5)); }
 }
 @media (prefers-reduced-motion: reduce) { .walking .sprite { animation: none; } }
 .number-answer input {
@@ -330,6 +338,7 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 @media (max-width: 590px) and (orientation: portrait) {
   .groups:has(.wagon) {
     flex-direction: column;
+    padding-top: min(17dvh, 120px);
     gap: 12px;
   }
   .groups:has(.wagon) .zone {
