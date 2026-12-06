@@ -1,8 +1,8 @@
 import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
-import { AttemptEvaluator, LearnerProfile, MissionSelector } from "./reference/learning-engine.js";
-import { action, canConfirm, confirmAction, count, initial, prompt } from "./board-state.js";
+import { AttemptEvaluator, LearnerProfile, MissionSelector, TaskFamilyRegistry } from "./reference/learning-engine.js";
+import { action, canConfirm, confirmAction, count, initial, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
 import { button, installDrag, moveToken, renderBoard } from "./numari.js";
 import { animate, playDeparture } from "./animation.js";
 import { playGameSound, storyLibrary } from "./story-scenes.js";
@@ -33,7 +33,7 @@ function stopVoice() {
 function speak() {
   if (!profile().voice || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance($("task").textContent);
+  const utterance = new SpeechSynthesisUtterance(spokenTask($("task").textContent));
   utterance.lang = "de-DE";
   window.speechSynthesis.speak(utterance);
 }
@@ -77,6 +77,14 @@ async function open(id) {
   p.started = true;
   p.voice ??= true;
   p.story.seen ??= [];
+  if (p.learning.world?.active && !p.learning.world.active.result && p.learning.world.active.contractRevision !== 5) {
+    const world = p.learning.world;
+    const previous = world.active;
+    const family = TaskFamilyRegistry.all[previous.family];
+    const options = family ? TaskFamilyRegistry.candidates(family, p.learning.settings.maxNumber) : [];
+    const params = options.find(values => String(values) === String(previous.params));
+    world.active = params ? TaskFamilyRegistry.create(family, params, p.learning.settings.maxNumber, previous.sequence, previous.review) : null;
+  }
   if (!p.learning.world) {
     p.learning = LearnerProfile.create(id, character().name);
     p.learning.spells = p.spells.slice();
@@ -201,11 +209,16 @@ function solution(current) {
   if (current.kind === "discover" || current.kind === "split") {
     return `${count(current.draft, "left")} + ${count(current.draft, "right")} = ${current.a}`;
   }
-  if (current.kind === "swap") return `${current.a} + ${current.b} = ${current.b} + ${current.a} = ${current.a + current.b}`;
+  if (current.kind === "swap") return `${current.a} + ${current.b} = ${current.a + current.b} und ${current.b} + ${current.a} = ${current.a + current.b}`;
   if (current.mechanic.includes("travel")) return `${current.a} − ${current.b} = ${current.a - current.b}`;
   if (current.kind === "story") return answer ? "Die Lumis kommen zu ihren Freunden auf die Lichtung." :
     `${current.b} Lumis reisen weiter. ${current.a} Lumis bleiben auf der Lichtung.`;
-  if (current.family === "missing-inverse") return `${current.b} + ${answer} = ${current.a} und ${current.a} − ${current.b} = ${answer}`;
+  if (current.kind === "round-trip") {
+    const stay = keptAfterTravel(current);
+    const away = travelCount(current);
+    return `${stay} + ${away} = ${stay + away} und ${stay + away} − ${away} = ${stay}`;
+  }
+  if (current.kind === "redistribute") return `${count(current.draft, "left")} + ${count(current.draft, "right")} = ${answer}`;
   return `${answer} Lumis`;
 }
 
@@ -254,6 +267,12 @@ function onZone(zone) {
 function onAnswer(answer) {
   if (busy) return;
   const current = task();
+  if (current.family === "compare-reorder" && !current.draft.rearranged && answer === expected(current)) {
+    current.draft.rearranged = true;
+    changed();
+    speak();
+    return;
+  }
   const result = AttemptEvaluator.submit(learner(), current.sequence, answer);
   selected = null;
   feedback = result === "retry" ? "Schau noch einmal genau hin. " + prompt(current) : null;
@@ -275,7 +294,7 @@ async function depart() {
   busy = false;
   current.draft.tokens = current.draft.tokens.filter(token => token.group !== "travel");
   delete current.draft.departing;
-  if (current.mechanic === "travel") onAnswer(expected(current));
+  if (current.mechanic === "travel" || current.kind === "round-trip") onAnswer(expected(current));
   else {
     current.draft.phase = "answer";
     changed();
@@ -287,7 +306,7 @@ function onConfirm() {
   if (busy) return;
   const current = task();
   if (!canConfirm(current)) return onAnswer(null);
-  if (current.draft.phase === "travel" && current.b > 0) {
+  if (current.draft.phase === "travel" && travelCount(current) > 0) {
     current.draft.departing = true;
     persist();
     return depart();
@@ -377,9 +396,9 @@ $("help").onclick = () => {
   if (current.help === 3) {
     feedback = thirdHint(current);
     const d = current.draft;
-    const source = d.phase === "travel" && count(d, "travel") > current.b ? "travel" :
-      d.phase === "move" && ["add", "five-add", "missing", "build"].includes(current.kind) ? "wagon" :
-      current.kind === "join" ? "right" : "left";
+    const source = d.phase === "travel" && count(d, "travel") > travelCount(current) ? "travel" :
+      d.phase === "move" && ["add", "five-add", "missing", "build", "build-missing", "round-trip"].includes(current.kind) ? "wagon" :
+      current.kind === "join" || current.kind === "organize" ? "right" : "left";
     d.hintToken = d.tokens.find(token => token.group === source && !d.pairs.some(pair => pair.includes(token.id)))?.id;
   }
   if (current.help === 4) {
@@ -393,13 +412,15 @@ $("help").onclick = () => {
 
 function thirdHint(current) {
   const d = current.draft;
-  if (d.phase === "travel" && count(d, "travel") === current.b) return prompt(current);
+  if (d.phase === "travel" && count(d, "travel") === travelCount(current)) return prompt(current);
   if (d.phase === "travel") return "Vergleiche die Reisenden mit dem Auftrag. Schiebe einen Lumi in die passende Richtung.";
   if (d.phase === "pair" && canConfirm(current)) return "Schau, welche Lumis ohne Partner geblieben sind.";
   if (d.phase === "pair") return "Wähle einen freien Lumi und suche ihm einen freien Partner mit der anderen Rune.";
   if (d.phase === "move" && canConfirm(current)) return prompt(current);
   if (d.phase === "move") return "Wähle einen Lumi und verschiebe ihn auf die andere Fläche. Prüfe danach, was sich verändert hat.";
+  if (current.kind === "swap") return "Vergleiche die Teilgruppen mit derselben Rune.";
   if (current.kind === "compare") return "Ordne in Gedanken jedem Lumi einen Partner zu. Schau, ob einer ohne Partner bleibt.";
+  if (current.family === "five-frame") return "In der ersten Reihe stehen fünf Lumis. Zähle von dort weiter.";
   if (current.kind === "count") return "Beginne links und zähle jeden Lumi genau einmal.";
   return "Schau zuerst auf eine sichtbare Teilmenge. Überlege, wie die andere Teilmenge dazu passt.";
 }
@@ -410,13 +431,18 @@ function demonstrate(current) {
     const left = d.tokens.filter(token => token.community === "left");
     const right = d.tokens.filter(token => token.community === "right");
     d.pairs = left.slice(0, right.length).map((token, i) => [token.id, right[i].id]);
-  } else if (d.phase === "travel") {
-    d.tokens = d.tokens.slice(current.b);
+  } else if (d.phase === "travel" || current.kind === "round-trip") {
+    const stay = keptAfterTravel(current);
+    if (current.kind === "round-trip") d.tokens = d.tokens.filter(token => token.community === "left");
+    else d.tokens = d.tokens.slice(0, stay);
+    d.tokens.forEach(token => { token.group = "left"; });
   } else if (d.phase === "move") {
-    const split = ["split", "discover", "join"].includes(current.kind);
-    const target = ({ split: current.b, discover: 1, join: current.a + current.b, build: current.a,
-      missing: current.a, inverse: current.a })[current.kind] ?? current.a + current.b;
-    d.tokens.forEach((token, i) => { token.group = i < target ? "left" : split ? "right" : "wagon"; });
+    const [zone, n] = current.kind === "discover" || current.kind === "redistribute"
+      ? ["left", current.a === 1 ? 0 : 1] : moveGoal(current);
+    const other = movementZones(current).find(group => group !== zone);
+    d.tokens.filter(token => movementZones(current).includes(token.group)).forEach((token, i) => {
+      token.group = i < n ? zone : other;
+    });
   }
   d.phase = "answer";
 }

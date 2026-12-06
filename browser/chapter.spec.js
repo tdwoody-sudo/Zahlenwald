@@ -1,7 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
-import { expected } from "../src/families.js";
-import { equationChoices } from "../src/board-state.js";
+import { walkthrough } from "./walkthrough.js";
 
 const read = page => page.evaluate(() => JSON.parse(localStorage.getItem("zahlenwald-v2")));
 const current = async (page, id) => (await read(page)).profiles[id].learning.world.active;
@@ -10,51 +9,17 @@ const zone = (page, group) => page.locator(`[data-zone="${group}"]`);
 const token = (page, id) => page.locator(`#board [data-token="${id}"]`);
 const target = (page, group) => zone(page, group).locator(".zone-target");
 
-async function move(page, id, group) {
-  await token(page, id).click();
-  await target(page, group).click({ position: { x: 2, y: 2 } });
-}
-
 async function solve(page, task) {
-  const { draft, kind, a, b, mechanic } = task;
-  const left = draft.tokens.filter(t => t.group === "left");
-  const right = draft.tokens.filter(t => t.group === "right");
-  const travel = draft.tokens.filter(t => t.group === "travel");
-  if (draft.phase === "travel") {
-    for (const item of left.slice(0, Math.max(0, b - travel.length))) await move(page, item.id, "travel");
-    for (const item of travel.slice(0, Math.max(0, travel.length - b))) await move(page, item.id, "left");
-    await press(page, b ? "Lichttor" : "Bestätigen");
-    return;
-  }
-  if (draft.phase === "pair") {
-    for (let i = 0; i < Math.min(a, b); i++) {
-      await token(page, left[i].id).click();
-      await token(page, right[i].id).click();
+  for (const [action, value] of walkthrough(task)) {
+    if (action === "token") await token(page, value).click();
+    if (action === "zone") await target(page, value).click({ position: { x: 2, y: 2 } });
+    if (action === "button") await press(page, value);
+    if (action === "number") {
+      const input = page.getByRole("textbox", { name: "Zahl" });
+      await input.fill(String(value));
+      await input.press("Enter");
     }
-    await press(page, "Bestätigen");
-    return;
   }
-  if (draft.phase === "move") {
-    const goal = ({ split: b, discover: draft.splits.length ? a - 1 : a, join: a + b,
-      build: a, missing: a, inverse: draft.inverseReturning ? b : a })[kind] ?? a + b;
-    const twoParts = ["split", "discover", "join"].includes(kind);
-    const from = twoParts ? right : draft.tokens.filter(t => t.group === "wagon");
-    for (const item of from.slice(0, Math.max(0, goal - left.length))) await move(page, item.id, "left");
-    for (const item of left.slice(0, Math.max(0, left.length - goal))) await move(page, item.id, twoParts ? "right" : "wagon");
-    await press(page, "Bestätigen");
-    return;
-  }
-  if (mechanic.endsWith("equation")) return press(page, equationChoices(task)[0].label);
-  if (kind === "swap") return press(page, "Gleich viele");
-  if (kind === "story") return press(page, expected(task) ? "Dazuholen" : "Verreisen");
-  if (mechanic === "compare") {
-    if (a === b) return press(page, "Gleich viele");
-    return target(page, a > b ? "left" : "right").click({ position: { x: 2, y: 2 } });
-  }
-  if (mechanic === "choose") return target(page, "left").click({ position: { x: 2, y: 2 } });
-  const input = page.getByRole("textbox", { name: "Zahl" });
-  await input.fill(String(expected(task)));
-  await input.press("Enter");
 }
 
 test("all families, story scenes, unlocks and chapter finale", async ({ page, isMobile }, info) => {

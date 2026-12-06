@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { initial, action, confirmAction, canConfirm, count, equationChoices, prompt } from "../src/board-state.js";
+import { initial, action, confirmAction, canConfirm, count, equationChoices, prompt, keptAfterTravel, travelCount } from "../src/board-state.js";
 import { expected } from "../src/families.js";
 import { TaskFamilyRegistry as registry, AttemptEvaluator, LearnerProfile } from "../src/reference/learning-engine.js";
 
@@ -8,20 +8,20 @@ const domains = {
   "count-field": (a,b) => b === 0,
   "build-quantity": (a,b) => b === 0,
   "select-quantity": (a,b) => a !== b,
-  "five-frame": (a,b) => b === 0,
+  "five-frame": (a,b) => a >= 5 && b === 0,
   "build-five": (a,b) => b === 0,
   "match-five": (a,b) => a !== b,
   "split-fixed": (a,b) => b <= a,
   "split-missing": (a,b) => b <= a,
   "split-open": (a,b) => b === 0 && a >= 2,
-  "split-reorder": (a,b,m) => a !== b && a+b <= m,
+  "split-reorder": (a,b,m) => a > 0 && b > 0 && a+b >= 3 && a+b <= m,
   "rescue-join": (a,b,m) => b > 0 && a+b <= m,
   "rescue-add": (a,b,m) => a+b <= m,
   "rescue-equation": (a,b,m) => a+b <= m,
   "add-meadow": (a,b,m) => a+b <= m,
   "swap-groups": (a,b,m) => a !== b && a+b <= m,
   "add-five": (a,b,m) => a < 5 && b > 0 && a+b >= 5 && a+b <= m,
-  "swap-equation": (a,b,m) => a !== b && a+b <= m,
+  "swap-equation": (a,b,m) => a+b <= m,
   "travel-portal": (a,b) => b <= a,
   "travel-remaining": (a,b) => b <= a,
   "travel-equation": (a,b) => b <= a,
@@ -33,14 +33,15 @@ const domains = {
   "difference-pairs": () => true,
   "compare-reorder": () => true,
   "inverse-groups": (a,b) => b <= a,
-  inverse: (a,b) => b < a,
-  "story-action": (a,b,m) => a > 0 && b > 0 && a+b <= m
+  inverse: (a,b,m) => a+b <= m,
+  "story-action": () => true
 };
 
-function resultFor({kind, mechanic, a, b}) {
+function resultFor({kind, mechanic, a, b, family}) {
+  if (kind === "round-trip") return family === "missing-inverse" ? b : a;
   if (kind === "compare") return mechanic === "pair-number" ? Math.max(a,b)-Math.min(a,b) : a === b ? 0 : a > b ? 1 : -1;
-  if (["part","missing","travel","correct-travel","inverse"].includes(kind)) return a-b;
-  if (["join","add","five-add"].includes(kind)) return a+b;
+  if (["part","missing","travel","correct-travel","build-missing"].includes(kind)) return a-b;
+  if (["join","add","five-add","redistribute"].includes(kind)) return a+b;
   if (kind === "swap") return mechanic === "choose" ? 0 : a+b;
   if (kind === "story") return Number(a >= b);
   return a;
@@ -61,23 +62,34 @@ function reach(task) {
   const {kind, a, b, draft: d} = task;
   const before = d.tokens.length;
   if (d.phase === "move") {
-    const second = ["split","discover","join"].includes(kind) ? "right" : "wagon";
-    const target = ({split:b, discover:a, build:a, missing:a, inverse:a})[kind] ?? a+b;
-    arrange(task,"left",second,target);
-    if (kind === "split") {
-      assert.ok(canConfirm(task));
-      arrange(task,"left",second,a-b);
-      assert.ok(canConfirm(task), "both symmetric placements are accepted");
+    if (kind === "join") {
+      for (const token of d.tokens) assert.ok(action(task, token.id, "goal"));
+    } else if (kind === "split" || kind === "organize" || kind === "build-missing") {
+      const target = kind === "organize" ? "left" : "right";
+      const from = kind === "build-missing" ? "wagon" : kind === "organize" ? "right" : "left";
+      arrange(task, target, from, kind === "build-missing" ? a-b : kind === "organize" ? a : b);
+    } else {
+      const n = ({ discover:a, redistribute:a-1, build:a, missing:a })[kind] ??
+        (task.family === "missing-inverse" ? a : a+b);
+      arrange(task,"left",["discover","redistribute"].includes(kind) ? "right" : "wagon",n);
     }
-    if (kind === "discover" || kind === "inverse") {
+    if (kind === "discover") {
       assert.equal(confirmAction(task),"continue");
-      assert.ok(prompt(task));
-      if (kind === "discover") assert.equal(canConfirm(task),false);
-      arrange(task,"left",second,kind === "discover" ? a-1 : b);
+      assert.equal(canConfirm(task),false);
+      arrange(task,"left","right",a-1);
     }
     assert.equal(d.tokens.length,before);
     assert.ok(canConfirm(task));
     confirmAction(task);
+    if (kind === "round-trip") {
+      const eligible = d.tokens.filter(token => token.group === "left" && token.community === "wagon");
+      assert.equal(eligible.length, travelCount(task));
+      const original = d.tokens.find(token => token.group === "left" && token.community === "left");
+      if (original) assert.equal(action(task,original.id,"travel"),false);
+      for (const token of eligible) assert.ok(action(task,token.id,"travel"));
+      assert.ok(canConfirm(task));
+      assert.equal(count(d,"left"),keptAfterTravel(task));
+    }
   } else if (d.phase === "pair") {
     const left = d.tokens.filter(token=>token.group==="left");
     const right = d.tokens.filter(token=>token.group==="right");
@@ -115,7 +127,14 @@ for (const [id,family] of Object.entries(registry.all)) {
     for (let max=1;max<=10;max++) {
       const m = Math.min(max,family.scope);
       const domain = [];
-      for(let a=0;a<=m;a++) for(let b=0;b<=m;b++) if(domains[id](a,b,m)) domain.push([a,b]);
+      for(let a=0;a<=m;a++) for(let b=0;b<=m;b++) if(domains[id](a,b,m)) {
+        if(id === "inverse-groups") domain.push([a,b,0],[a,b,1],[a,b,2]);
+        else if(id === "story-action") {
+          if(a+b<=m) domain.push([a,b,0],[a,b,1]);
+          if(b<=a) domain.push([a,b,2],[a,b,3]);
+          domain.push([a,b,4]);
+        } else domain.push([a,b]);
+      }
       assert.deepEqual(registry.candidates(family,max),domain);
       for(const params of domain) {
         const task=registry.create(family,params,max,1);

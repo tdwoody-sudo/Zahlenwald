@@ -22,12 +22,12 @@ test("30 reachable families and 68 competencies, each with a prompt and valid nu
     assert.ok(SkillRegistry[family.skill], family.id);
     for (const maximum of [5, 10]) {
       const pairs = candidates(family, maximum);
-      assert.ok(pairs.length > 1, family.id);
+      assert.ok(pairs.length > 1 || family.id === "five-frame" && maximum === 5, family.id);
       for (const params of pairs) {
         const task = create(family, params, maximum, 1);
         task.draft = initial(task);
         assert.ok(prompt(task), family.id);
-        assert.ok(Math.max(...params, expected(task)) <= maximum, family.id);
+        assert.ok(Math.max(...params.slice(0,2), expected(task)) <= maximum, family.id);
       }
     }
   }
@@ -147,4 +147,12 @@ test("unavailable higher-level targets stay outside the chapter scheduler", () =
     assert.ok(next.scope <= 5);
     assert.notEqual(next.skill, skill);
   }
+});
+
+test("H4 picks a different available family when the number space has one candidate", () => {
+  const learner = LearnerProfile.create("luna", "Luna");
+  learner.settings.maxNumber = 5;
+  learner.world.mission = 1;
+  const previous = create(all["five-frame"], [5,0], 5, 1);
+  assert.notEqual(MissionSelector.next(learner, 0, previous).family, previous.family);
 });

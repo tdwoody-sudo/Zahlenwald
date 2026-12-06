@@ -1,0 +1,151 @@
+07-ID	07-Familie	07-Variante	07-Auftrag	07-Soll	07-K-ID	Revision-5-Runtime	Revision-5-K-ID	Übernahmestatus
+I01-01-1	I01-01	Menge zählen	Zeige eine Menge von 0 Lumis.	0	K-A01	count-field	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-01-2	I01-01	Menge zählen	Zeige eine Menge von 1 Lumis.	1	K-A01	count-field	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-01-3	I01-01	Menge zählen	Zeige eine Menge von 3 Lumis.	3	K-A01	count-field	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-01-4	I01-01	Menge zählen	Zeige eine Menge von 4 Lumis.	4	K-A01	count-field	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-01-5	I01-01	Menge zählen	Zeige eine Menge von 5 Lumis.	5	K-A01	count-field	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-02-1	I01-02	Zahl zu Menge	Zeige eine Menge von 1 Lumis.	1	K-A01	build-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-02-2	I01-02	Zahl zu Menge	Zeige eine Menge von 3 Lumis.	3	K-A01	build-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-02-3	I01-02	Zahl zu Menge	Zeige eine Menge von 4 Lumis.	4	K-A01	build-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-02-4	I01-02	Zahl zu Menge	Zeige eine Menge von 5 Lumis.	5	K-A01	build-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-02-5	I01-02	Zahl zu Menge	Zeige eine Menge von 0 Lumis.	0	K-A01	build-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-03-1	I01-03	Menge zu Zahl	Zeige eine Menge von 3 Lumis.	3	K-A01	select-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-03-2	I01-03	Menge zu Zahl	Zeige eine Menge von 4 Lumis.	4	K-A01	select-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-03-3	I01-03	Menge zu Zahl	Zeige eine Menge von 5 Lumis.	5	K-A01	select-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-03-4	I01-03	Menge zu Zahl	Zeige eine Menge von 0 Lumis.	0	K-A01	select-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I01-03-5	I01-03	Menge zu Zahl	Zeige eine Menge von 1 Lumis.	1	K-A01	select-quantity	K-A01	Entwurfsreferenz. Generator folgt Revision 5.
+I02-01-1	I02-01	Fünferfeld	Stelle 5 Lumis in Reihen zu fünf dar.	1 volle Reihen, 0 Rest	K-A02	five-frame	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-01-2	I02-01	Fünferfeld	Stelle 6 Lumis in Reihen zu fünf dar.	1 volle Reihen, 1 Rest	K-A02	five-frame	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-01-3	I02-01	Fünferfeld	Stelle 7 Lumis in Reihen zu fünf dar.	1 volle Reihen, 2 Rest	K-A02	five-frame	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-01-4	I02-01	Fünferfeld	Stelle 9 Lumis in Reihen zu fünf dar.	1 volle Reihen, 4 Rest	K-A02	five-frame	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-01-5	I02-01	Fünferfeld	Stelle 10 Lumis in Reihen zu fünf dar.	2 volle Reihen, 0 Rest	K-A02	five-frame	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-02-1	I02-02	Zehnerfeld	Stelle 6 Lumis in Reihen zu fünf dar.	1 volle Reihen, 1 Rest	K-A02	build-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-02-2	I02-02	Zehnerfeld	Stelle 7 Lumis in Reihen zu fünf dar.	1 volle Reihen, 2 Rest	K-A02	build-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-02-3	I02-02	Zehnerfeld	Stelle 9 Lumis in Reihen zu fünf dar.	1 volle Reihen, 4 Rest	K-A02	build-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-02-4	I02-02	Zehnerfeld	Stelle 10 Lumis in Reihen zu fünf dar.	2 volle Reihen, 0 Rest	K-A02	build-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-02-5	I02-02	Zehnerfeld	Stelle 5 Lumis in Reihen zu fünf dar.	1 volle Reihen, 0 Rest	K-A02	build-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-03-1	I02-03	Teilgruppen	Stelle 7 Lumis in Reihen zu fünf dar.	1 volle Reihen, 2 Rest	K-A02	match-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-03-2	I02-03	Teilgruppen	Stelle 9 Lumis in Reihen zu fünf dar.	1 volle Reihen, 4 Rest	K-A02	match-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-03-3	I02-03	Teilgruppen	Stelle 10 Lumis in Reihen zu fünf dar.	2 volle Reihen, 0 Rest	K-A02	match-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-03-4	I02-03	Teilgruppen	Stelle 5 Lumis in Reihen zu fünf dar.	1 volle Reihen, 0 Rest	K-A02	match-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I02-03-5	I02-03	Teilgruppen	Stelle 6 Lumis in Reihen zu fünf dar.	1 volle Reihen, 1 Rest	K-A02	match-five	K-A02	Entwurfsreferenz. Generator folgt Revision 5.
+I03-01-1	I03-01	Teil vorgegeben	7 Lumis insgesamt, 0 links. Wie viele rechts?	7	K-A05	split-fixed	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-01-2	I03-01	Teil vorgegeben	7 Lumis insgesamt, 2 links. Wie viele rechts?	5	K-A05	split-fixed	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-01-3	I03-01	Teil vorgegeben	8 Lumis insgesamt, 3 links. Wie viele rechts?	5	K-A05	split-fixed	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-01-4	I03-01	Teil vorgegeben	10 Lumis insgesamt, 5 links. Wie viele rechts?	5	K-A05	split-fixed	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-01-5	I03-01	Teil vorgegeben	9 Lumis insgesamt, 9 links. Wie viele rechts?	0	K-A05	split-fixed	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-02-1	I03-02	Anderer Teil	7 Lumis insgesamt, 2 links. Wie viele rechts?	5	K-A05	split-missing	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-02-2	I03-02	Anderer Teil	8 Lumis insgesamt, 3 links. Wie viele rechts?	5	K-A05	split-missing	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-02-3	I03-02	Anderer Teil	10 Lumis insgesamt, 5 links. Wie viele rechts?	5	K-A05	split-missing	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-02-4	I03-02	Anderer Teil	9 Lumis insgesamt, 9 links. Wie viele rechts?	0	K-A05	split-missing	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-02-5	I03-02	Anderer Teil	7 Lumis insgesamt, 0 links. Wie viele rechts?	7	K-A05	split-missing	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-03-1	I03-03	Nullfall	8 Lumis insgesamt, 3 links. Wie viele rechts?	5	K-A05	split-open	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-03-2	I03-03	Nullfall	10 Lumis insgesamt, 5 links. Wie viele rechts?	5	K-A05	split-open	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-03-3	I03-03	Nullfall	9 Lumis insgesamt, 9 links. Wie viele rechts?	0	K-A05	split-open	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-03-4	I03-03	Nullfall	7 Lumis insgesamt, 0 links. Wie viele rechts?	7	K-A05	split-open	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-03-5	I03-03	Nullfall	7 Lumis insgesamt, 2 links. Wie viele rechts?	5	K-A05	split-open	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-04-1	I03-04	Zerlegung prüfen	10 Lumis insgesamt, 5 links. Wie viele rechts?	5	K-A05	split-reorder	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-04-2	I03-04	Zerlegung prüfen	9 Lumis insgesamt, 9 links. Wie viele rechts?	0	K-A05	split-reorder	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-04-3	I03-04	Zerlegung prüfen	7 Lumis insgesamt, 0 links. Wie viele rechts?	7	K-A05	split-reorder	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-04-4	I03-04	Zerlegung prüfen	7 Lumis insgesamt, 2 links. Wie viele rechts?	5	K-A05	split-reorder	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I03-04-5	I03-04	Zerlegung prüfen	8 Lumis insgesamt, 3 links. Wie viele rechts?	5	K-A05	split-reorder	K-A05	Entwurfsreferenz. Generator folgt Revision 5.
+I04-01-1	I04-01	Zusammenführen	1 + 2 = ?	3	K-C01	rescue-join	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-01-2	I04-01	Zusammenführen	2 + 3 = ?	5	K-C01	rescue-join	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-01-3	I04-01	Zusammenführen	3 + 2 = ?	5	K-C01	rescue-join	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-01-4	I04-01	Zusammenführen	0 + 4 = ?	4	K-C01	rescue-join	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-01-5	I04-01	Zusammenführen	4 + 1 = ?	5	K-C01	rescue-join	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-02-1	I04-02	Hinzufügen	2 + 3 = ?	5	K-C01	rescue-add	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I04-02-2	I04-02	Hinzufügen	3 + 2 = ?	5	K-C01	rescue-add	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I04-02-3	I04-02	Hinzufügen	0 + 4 = ?	4	K-C01	rescue-add	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I04-02-4	I04-02	Hinzufügen	4 + 1 = ?	5	K-C01	rescue-add	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I04-02-5	I04-02	Hinzufügen	1 + 2 = ?	3	K-C01	rescue-add	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I04-03-1	I04-03	Symbolisch	3 + 2 = ?	5	K-C01	rescue-equation	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-03-2	I04-03	Symbolisch	0 + 4 = ?	4	K-C01	rescue-equation	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-03-3	I04-03	Symbolisch	4 + 1 = ?	5	K-C01	rescue-equation	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-03-4	I04-03	Symbolisch	1 + 2 = ?	3	K-C01	rescue-equation	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I04-03-5	I04-03	Symbolisch	2 + 3 = ?	5	K-C01	rescue-equation	K-C01	Entwurfsreferenz. Generator folgt Revision 5.
+I05-01-1	I05-01	Tauschaufgabe	2 + 6 = ?	8	K-C04	add-meadow	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-01-2	I05-01	Tauschaufgabe	3 + 4 = ?	7	K-C04	add-meadow	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-01-3	I05-01	Tauschaufgabe	5 + 5 = ?	10	K-C04	add-meadow	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-01-4	I05-01	Tauschaufgabe	0 + 9 = ?	9	K-C04	add-meadow	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-01-5	I05-01	Tauschaufgabe	1 + 8 = ?	9	K-C04	add-meadow	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-02-1	I05-02	Summe	3 + 4 = ?	7	K-C04	swap-groups	K-C04	Entwurfsreferenz. Generator folgt Revision 5.
+I05-02-2	I05-02	Summe	5 + 5 = ?	10	K-C04	swap-groups	K-C04	Entwurfsreferenz. Generator folgt Revision 5.
+I05-02-3	I05-02	Summe	0 + 9 = ?	9	K-C04	swap-groups	K-C04	Entwurfsreferenz. Generator folgt Revision 5.
+I05-02-4	I05-02	Summe	1 + 8 = ?	9	K-C04	swap-groups	K-C04	Entwurfsreferenz. Generator folgt Revision 5.
+I05-02-5	I05-02	Summe	2 + 6 = ?	8	K-C04	swap-groups	K-C04	Entwurfsreferenz. Generator folgt Revision 5.
+I05-03-1	I05-03	Verdoppeln	5 + 5 = ?	10	K-C04	add-five	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-03-2	I05-03	Verdoppeln	0 + 9 = ?	9	K-C04	add-five	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-03-3	I05-03	Verdoppeln	1 + 8 = ?	9	K-C04	add-five	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-03-4	I05-03	Verdoppeln	2 + 6 = ?	8	K-C04	add-five	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-03-5	I05-03	Verdoppeln	3 + 4 = ?	7	K-C04	add-five	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-04-1	I05-04	Null	0 + 9 = ?	9	K-C04	swap-equation	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-04-2	I05-04	Null	1 + 8 = ?	9	K-C04	swap-equation	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-04-3	I05-04	Null	2 + 6 = ?	8	K-C04	swap-equation	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-04-4	I05-04	Null	3 + 4 = ?	7	K-C04	swap-equation	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I05-04-5	I05-04	Null	5 + 5 = ?	10	K-C04	swap-equation	K-C02	Entwurfsreferenz. Generator folgt Revision 5.
+I06-01-1	I06-01	Reisegruppe	8 − 3 = ?	5	K-D01	travel-portal	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-01-2	I06-01	Reisegruppe	5 − 5 = ?	0	K-D01	travel-portal	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-01-3	I06-01	Reisegruppe	9 − 0 = ?	9	K-D01	travel-portal	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-01-4	I06-01	Reisegruppe	10 − 4 = ?	6	K-D01	travel-portal	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-01-5	I06-01	Reisegruppe	7 − 2 = ?	5	K-D01	travel-portal	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-02-1	I06-02	Rest	5 − 5 = ?	0	K-D01	travel-remaining	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-02-2	I06-02	Rest	9 − 0 = ?	9	K-D01	travel-remaining	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-02-3	I06-02	Rest	10 − 4 = ?	6	K-D01	travel-remaining	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-02-4	I06-02	Rest	7 − 2 = ?	5	K-D01	travel-remaining	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-02-5	I06-02	Rest	8 − 3 = ?	5	K-D01	travel-remaining	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-03-1	I06-03	Alles reist	9 − 0 = ?	9	K-D01	travel-equation	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-03-2	I06-03	Alles reist	10 − 4 = ?	6	K-D01	travel-equation	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-03-3	I06-03	Alles reist	7 − 2 = ?	5	K-D01	travel-equation	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-03-4	I06-03	Alles reist	8 − 3 = ?	5	K-D01	travel-equation	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-03-5	I06-03	Alles reist	5 − 5 = ?	0	K-D01	travel-equation	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-04-1	I06-04	Niemand reist	10 − 4 = ?	6	K-D01	travel-correct	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-04-2	I06-04	Niemand reist	7 − 2 = ?	5	K-D01	travel-correct	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-04-3	I06-04	Niemand reist	8 − 3 = ?	5	K-D01	travel-correct	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-04-4	I06-04	Niemand reist	5 − 5 = ?	0	K-D01	travel-correct	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I06-04-5	I06-04	Niemand reist	9 − 0 = ?	9	K-D01	travel-correct	K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I07-01-1	I07-01	Ergänzen	4 + ? = 7	3	K-D02	missing-friends	K-D02	Entwurfsreferenz. Generator folgt Revision 5.
+I07-01-2	I07-01	Ergänzen	0 + ? = 5	5	K-D02	missing-friends	K-D02	Entwurfsreferenz. Generator folgt Revision 5.
+I07-01-3	I07-01	Ergänzen	8 + ? = 8	0	K-D02	missing-friends	K-D02	Entwurfsreferenz. Generator folgt Revision 5.
+I07-01-4	I07-01	Ergänzen	6 + ? = 10	4	K-D02	missing-friends	K-D02	Entwurfsreferenz. Generator folgt Revision 5.
+I07-01-5	I07-01	Ergänzen	2 + ? = 9	7	K-D02	missing-friends	K-D02	Entwurfsreferenz. Generator folgt Revision 5.
+I07-02-1	I07-02	Fehlender Summand	0 + ? = 5	5	K-D02	missing-parts	K-C03	Entwurfsreferenz. Generator folgt Revision 5.
+I07-02-2	I07-02	Fehlender Summand	8 + ? = 8	0	K-D02	missing-parts	K-C03	Entwurfsreferenz. Generator folgt Revision 5.
+I07-02-3	I07-02	Fehlender Summand	6 + ? = 10	4	K-D02	missing-parts	K-C03	Entwurfsreferenz. Generator folgt Revision 5.
+I07-02-4	I07-02	Fehlender Summand	2 + ? = 9	7	K-D02	missing-parts	K-C03	Entwurfsreferenz. Generator folgt Revision 5.
+I07-02-5	I07-02	Fehlender Summand	4 + ? = 7	3	K-D02	missing-parts	K-C03	Entwurfsreferenz. Generator folgt Revision 5.
+I07-03-1	I07-03	Umkehrung	8 + ? = 8	0	K-D02	missing-inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I07-03-2	I07-03	Umkehrung	6 + ? = 10	4	K-D02	missing-inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I07-03-3	I07-03	Umkehrung	2 + ? = 9	7	K-D02	missing-inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I07-03-4	I07-03	Umkehrung	4 + ? = 7	3	K-D02	missing-inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I07-03-5	I07-03	Umkehrung	0 + ? = 5	5	K-D02	missing-inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-01-1	I08-01	Differenz	Wie groß ist der Unterschied zwischen 8 und 5?	3	K-D03	compare-groups	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-01-2	I08-01	Differenz	Wie groß ist der Unterschied zwischen 3 und 7?	4	K-D03	compare-groups	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-01-3	I08-01	Differenz	Wie groß ist der Unterschied zwischen 0 und 4?	4	K-D03	compare-groups	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-01-4	I08-01	Differenz	Wie groß ist der Unterschied zwischen 6 und 6?	0	K-D03	compare-groups	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-01-5	I08-01	Differenz	Wie groß ist der Unterschied zwischen 10 und 1?	9	K-D03	compare-groups	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-02-1	I08-02	Vergleich	Wie groß ist der Unterschied zwischen 3 und 7?	4	K-D03	difference-pairs	K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I08-02-2	I08-02	Vergleich	Wie groß ist der Unterschied zwischen 0 und 4?	4	K-D03	difference-pairs	K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I08-02-3	I08-02	Vergleich	Wie groß ist der Unterschied zwischen 6 und 6?	0	K-D03	difference-pairs	K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I08-02-4	I08-02	Vergleich	Wie groß ist der Unterschied zwischen 10 und 1?	9	K-D03	difference-pairs	K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I08-02-5	I08-02	Vergleich	Wie groß ist der Unterschied zwischen 8 und 5?	3	K-D03	difference-pairs	K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I08-03-1	I08-03	Gleichheit	Wie groß ist der Unterschied zwischen 0 und 4?	4	K-D03	compare-reorder	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-03-2	I08-03	Gleichheit	Wie groß ist der Unterschied zwischen 6 und 6?	0	K-D03	compare-reorder	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-03-3	I08-03	Gleichheit	Wie groß ist der Unterschied zwischen 10 und 1?	9	K-D03	compare-reorder	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-03-4	I08-03	Gleichheit	Wie groß ist der Unterschied zwischen 8 und 5?	3	K-D03	compare-reorder	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I08-03-5	I08-03	Gleichheit	Wie groß ist der Unterschied zwischen 3 und 7?	4	K-D03	compare-reorder	K-A04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-01-1	I09-01	Umkehrung	8 − ? = 3	5	K-D04	inverse-groups	K-A05 / K-C03 / K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I09-01-2	I09-01	Umkehrung	9 − ? = 4	5	K-D04	inverse-groups	K-A05 / K-C03 / K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I09-01-3	I09-01	Umkehrung	6 − ? = 0	6	K-D04	inverse-groups	K-A05 / K-C03 / K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I09-01-4	I09-01	Umkehrung	7 − ? = 7	0	K-D04	inverse-groups	K-A05 / K-C03 / K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I09-01-5	I09-01	Umkehrung	10 − ? = 2	8	K-D04	inverse-groups	K-A05 / K-C03 / K-D01	Entwurfsreferenz. Generator folgt Revision 5.
+I09-02-1	I09-02	Fehlender Teil	9 − ? = 4	5	K-D04	inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-02-2	I09-02	Fehlender Teil	6 − ? = 0	6	K-D04	inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-02-3	I09-02	Fehlender Teil	7 − ? = 7	0	K-D04	inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-02-4	I09-02	Fehlender Teil	10 − ? = 2	8	K-D04	inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-02-5	I09-02	Fehlender Teil	8 − ? = 3	5	K-D04	inverse	K-D04	Entwurfsreferenz. Generator folgt Revision 5.
+I09-03-1	I09-03	Gemischt	6 − ? = 0	6	K-D04	story-action	K-C01 / K-C02 / K-D01 / K-D02 / K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I09-03-2	I09-03	Gemischt	7 − ? = 7	0	K-D04	story-action	K-C01 / K-C02 / K-D01 / K-D02 / K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I09-03-3	I09-03	Gemischt	10 − ? = 2	8	K-D04	story-action	K-C01 / K-C02 / K-D01 / K-D02 / K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I09-03-4	I09-03	Gemischt	8 − ? = 3	5	K-D04	story-action	K-C01 / K-C02 / K-D01 / K-D02 / K-D03	Entwurfsreferenz. Generator folgt Revision 5.
+I09-03-5	I09-03	Gemischt	9 − ? = 4	5	K-D04	story-action	K-C01 / K-C02 / K-D01 / K-D02 / K-D03	Entwurfsreferenz. Generator folgt Revision 5.

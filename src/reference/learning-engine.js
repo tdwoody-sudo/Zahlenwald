@@ -1,5 +1,5 @@
 import { skillCatalog } from "./skill-catalog.js";
-import { chapterMissions, familyDefinitions, expected } from "../families.js";
+import { chapterMissions, familyDefinitions, expected, resolveVariant } from "../families.js";
 
 const learningConfig = Object.freeze({
   independentFamilies: 2,
@@ -52,7 +52,7 @@ const TaskFamilyRegistry = (() => {
       const [a, b = 0] = params;
       return {
         family: family.id, mechanic: family.mechanic, layout: family.layout, skill: family.skill, form: family.form, kind: family.kind, params,
-        scope: limit(family, maximum), a, b, review,
+        scope: limit(family, maximum), a, b, review, contractRevision: 5, ...resolveVariant(family, params),
         id: "I:" + family.id + ":" + params.join("-"), sequence,
         help: 0, errors: 0, draft: {}, result: null
       };
@@ -192,7 +192,14 @@ const MissionSelector = (() => {
       });
       if (due.length) return world.active = pick(due[0], profile, "review", null, now);
     }
-    if (avoid) return world.active = pick(familyById[avoid.family], profile, avoid.review ? avoid.purpose ?? "review" : "analogy", avoid.id, now);
+    if (avoid) {
+      const current = familyById[avoid.family];
+      const hasAlternative = TaskFamilyRegistry.candidates(current, settings.maxNumber).some(params =>
+        "I:" + current.id + ":" + params.join("-") !== avoid.id);
+      const alternative = hasAlternative ? current :
+        (mission?.families ?? []).map(id => familyById[id]).find(family => family !== current && withinRange(family));
+      if (alternative) return world.active = pick(alternative, profile, avoid.review ? avoid.purpose ?? "review" : "analogy", avoid.id, now);
+    }
     if (!mission) return null;
     const candidates = mission.families.map(id => familyById[id]).filter(withinRange);
     const target = family => mastered(family) || learningConfig.checkpointFamilies.includes(family.id) ?

@@ -1,6 +1,7 @@
+import { walkthrough } from "./walkthrough.js";
 import { test, expect } from "@playwright/test";
-import { initial, equationChoices } from "../src/board-state.js";
-import { expected, chapterMissions } from "../src/families.js";
+import { initial } from "../src/board-state.js";
+import { chapterMissions } from "../src/families.js";
 import { LearnerProfile, TaskFamilyRegistry as registry } from "../src/reference/learning-engine.js";
 import { writeFile } from "node:fs/promises";
 
@@ -32,64 +33,45 @@ for (let shard=0; shard<8; shard++) {
       };
       await page.evaluate(profiles=>localStorage.setItem("zahlenwald-v2",JSON.stringify({version:1,profiles})),profiles);
       await page.reload({waitUntil:"domcontentloaded"});
-      await page.evaluate(async ({answer,equation})=>{
-        const current=()=>JSON.parse(localStorage.getItem("zahlenwald-v2")).profiles.luna.learning.world.active;
-        const click=label=>{
-          const button=Array.from(document.querySelectorAll("button")).find(n=>(n.getAttribute("aria-label")||n.textContent)===label && !n.disabled);
-          if(!button) throw Error("Bedienelement fehlt: "+label);
-          button.click();
-        };
-        const target=(group)=>document.querySelector(`[data-zone="${group}"] .zone-target`).click();
-        const token=id=>document.querySelector(`#board [data-token="${id}"]`).click();
-        const group=(task,zone)=>task.draft.tokens.filter(token=>token.group===zone);
-        const pause=()=>new Promise(resolve=>setTimeout(resolve,10));
-        const start=performance.now();
-        click("Weiterspielen");
-        while(!document.querySelector(".game-scene")) {
-          if(performance.now()-start>3000) throw Error("Spielbrett fehlt");
-          await pause();
-        }
-        const move=(items,to,n)=>items.slice(0,n).forEach(item=>{token(item.id);target(to);});
-        for(let stage=0;stage<5;stage++){
-          const task=current();
-          if(task.result==="correct") return;
-          const {a,b,kind,mechanic,draft:d}=task;
-          const left=group(task,"left"),right=group(task,"right");
-          if(d.phase==="travel"){
-            const travel=group(task,"travel");
-            move(left,"travel",Math.max(0,b-travel.length));
-            move(travel,"left",Math.max(0,travel.length-b));
-            click(b?"Lichttor":"Bestätigen");
-            if(b) while(current().draft.departing) {
-              if(performance.now()-start>4000) throw Error("Portalabschluss fehlt");
-              await pause();
-            }
-          } else if(d.phase==="move"){
-            const goal=({split:b,discover:d.splits.length?a-1:a,join:a+b,build:a,missing:a,inverse:d.inverseReturning?b:a})[kind]??a+b;
-            const source=["split","discover","join"].includes(kind)?"right":"wagon";
-            move(group(task,source),"left",Math.max(0,goal-left.length));
-            move(left,source,Math.max(0,left.length-goal));
-            click("Bestätigen");
-          } else if(d.phase==="pair"){
-            for(let i=0;i<Math.min(a,b);i++){token(left[i].id);token(right[i].id);}
-            click("Bestätigen");
-          } else if(equation) click(equation);
-          else if(kind==="swap") click("Gleich viele");
-          else if(kind==="story") click(answer?"Dazuholen":"Verreisen");
-          else if(mechanic==="compare"){
-            if(a===b) click("Gleich viele");
-            else target(a>b?"left":"right");
-          } else if(mechanic==="choose") target("left");
-          else {
-            const input=document.querySelector(".number-answer input");
-            input.value=String(answer);
-            input.form.requestSubmit();
+      try {
+        await page.evaluate(async () => {
+          document.querySelector(".character button").click();
+          const started = performance.now();
+          while (!document.querySelector(".game-scene")) {
+            if (performance.now() - started > 3000) throw Error("Spielbrett fehlt");
+            await new Promise(resolve => setTimeout(resolve, 10));
           }
+        });
+        let active = task;
+        for (let stage = 0; stage < 5 && !active.result; stage++) {
+          active = await page.evaluate(async actions => {
+            const current = () => JSON.parse(localStorage.getItem("zahlenwald-v2")).profiles.luna.learning.world.active;
+            for (const [action, value] of actions) {
+              if (action === "number") {
+                const input = document.querySelector(".number-answer input");
+                input.value = String(value);
+                input.form.requestSubmit();
+                continue;
+              }
+              const selector = action === "token" ? `#board [data-token="${value}"]` :
+                action === "zone" ? `[data-zone="${value}"] .zone-target` : null;
+              const node = selector ? document.querySelector(selector) :
+                [...document.querySelectorAll("button")].find(button => (button.getAttribute("aria-label") || button.textContent) === value);
+              if (!node || node.disabled) throw Error("Bedienelement fehlt: " + value);
+              node.click();
+            }
+            const started = performance.now();
+            while (current().draft.departing) {
+              if (performance.now() - started > 4000) throw Error("Portalabschluss fehlt");
+              await new Promise(resolve => setTimeout(resolve, 10));
+            }
+            return current();
+          }, walkthrough(active));
         }
-        if(current().result!=="correct") throw Error("Gültiger Endzustand fehlt");
-      },{answer:expected(task),equation:task.mechanic.endsWith("equation")?equationChoices(task)[0].label:null}).catch(error=>{
-        throw Error(task.id+" "+error.message);
-      });
+        expect(active.result).toBe("correct");
+      } catch (error) {
+        throw Error(task.id + " " + error.message);
+      }
       outcomes.push(task.id);
     }
     await writeFile(info.outputPath("parameter-ergebnisse.json"),JSON.stringify(outcomes));

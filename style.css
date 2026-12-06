@@ -360,3 +360,20 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   border-width: 13px 17px;
   border-image: url(assets/ast.webp) 112 fill stretch;
 }
+
+.hidden-part {
+  display: grid;
+  place-items: center;
+  width: min(100%, 220px);
+  height: clamp(62px, 12vh, 105px);
+  background: #294122 url(assets/laub-dicht.webp) center / cover no-repeat;
+  color: #fff3bb;
+  font: bold 28px Mooswald, Georgia, serif;
+  border-radius: 35% 45% 28% 42%;
+  text-shadow: 0 1px 5px #171a0f;
+}
+.hint-zone::before { outline: 1px dashed #f8df8580; }
+.marked[data-community="wagon"] { --community: #d7a9ff; --sigil: "◇"; }
+.hint-five .herd .numari:nth-child(-n+5) .sprite { filter: drop-shadow(0 0 5px #fff3a7); }
+.herd.reordered .numari:nth-child(odd) { translate: 0 9px; }
+.herd.reordered .numari:nth-child(even) { translate: 0 -7px; }

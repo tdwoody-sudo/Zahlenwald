@@ -1,4 +1,4 @@
-import { action, canConfirm, equationChoices } from "./board-state.js";
+import { action, canConfirm, equationChoices, movementZones, travelCount } from "./board-state.js";
 import { expected } from "./families.js";
 
 function make(tag, attributes = {}) {
@@ -19,7 +19,7 @@ function piece(token, task, paired, selected, actionable) {
   node.className = "numari";
   node.dataset.token = token.id;
   node.dataset.community = token.community;
-  node.classList.toggle("marked", ["pair", "swap"].includes(task.layout) || task.kind === "compare");
+  node.classList.toggle("marked", ["pair", "swap"].includes(task.layout) || ["compare", "join", "add", "round-trip"].includes(task.kind));
   node.classList.toggle("paired", paired);
   node.classList.toggle("celebrate", task.result === "correct");
   node.setAttribute("aria-pressed", String(selected || paired));
@@ -31,6 +31,7 @@ function piece(token, task, paired, selected, actionable) {
 const zones = {
   left: "Erste Gemeinschaft",
   right: "Zweite Gemeinschaft",
+  goal: "Mittlere Lichtung",
   wagon: "Vorratswagen",
   travel: "Reiselichtung",
   reference: "Gemeinschaft im Fünferfeld",
@@ -40,10 +41,12 @@ const zones = {
 
 function groups(task) {
   const { kind, layout, draft: d } = task;
-  if (layout === "travel") return ["left", "travel"];
+  if (kind === "join") return ["left", "goal", "right"];
+  if (kind === "build-missing") return ["left", "right", "wagon"];
+  if (layout === "travel" && d.phase !== "move") return ["left", "travel"];
   if (layout === "mixed") return ["reference", "left", "right"];
   if (layout === "swap") return ["forward", "reverse"];
-  if (["split", "select", "compare", "join", "discover", "split-choice", "story", "part"].includes(kind)) return ["left", "right"];
+  if (["split", "select", "compare", "join", "discover", "split-choice", "story", "part", "whole", "redistribute", "organize"].includes(kind)) return ["left", "right"];
   if (d.tokens.some(token => token.community === "wagon") && d.phase === "move") return ["left", "wagon"];
   return ["left"];
 }
@@ -59,7 +62,7 @@ function zoneTokens(group, task) {
 function portal(season, task, onConfirm) {
   const gate = button("", onConfirm, "Lichttor");
   gate.className = "portal";
-  gate.dataset.state = canConfirm(task) && task.b > 0 ? "ready" : "idle";
+  gate.dataset.state = canConfirm(task) && travelCount(task) > 0 ? "ready" : "idle";
   gate.style.backgroundImage = `url(assets/hybrid/seasons/${season}/PT-01.webp)`;
   gate.append(make("span", { class: "portal-effect", "aria-hidden": "true" }));
   gate.disabled = task.draft.phase !== "travel" || Boolean(task.result);
@@ -96,7 +99,7 @@ export function renderBoard(board, task, season, controls, selected) {
   const d = task.draft;
   const { onToken, onZone, onAnswer, onConfirm, onNext } = controls;
   const visible = groups(task);
-  const scene = make("div", { class: "game-scene", "data-layout": task.layout });
+  const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
   const field = make("div", { class: "groups", "data-count": visible.length });
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
@@ -105,27 +108,38 @@ export function renderBoard(board, task, season, controls, selected) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
       (task.help >= 2 && group === "left" && task.kind === "five-add");
+    if (five && task.help >= 2 && !task.result) zone.classList.add("hint-five");
     if (five) {
       const tiles = make("span", { class: "five-grid", "aria-hidden": "true" });
       zone.append(tiles);
     }
-    const target = actionable && ["move", "travel"].includes(d.phase) || choosing && group !== "reference";
+    const target = actionable && (d.phase === "travel" || d.phase === "move" && movementZones(task).includes(group)) || choosing && group !== "reference";
     if (target) {
       const hit = button("", () => onZone(group), zones[group]);
       hit.className = "zone-target";
       zone.append(hit);
     }
     if (group === "travel") decorate(zone, season);
+    if (group === "right" && task.kind === "part" && !task.result) {
+      const cover = make("span", { class: "hidden-part", role: "img", "aria-label": "Verdeckte Teilmenge" });
+      cover.textContent = "?";
+      zone.append(cover);
+      field.append(zone);
+      continue;
+    }
+    if (task.help >= 2 && !task.result) zone.classList.add("hint-zone");
     const herd = make("div", { class: "herd" });
     herd.classList.toggle("five", five);
     herd.classList.toggle("scatter", !five && ["scatter", "mixed", "reordered"].includes(task.layout));
-    herd.classList.toggle("reordered", task.layout === "reordered" && group === "right");
+    herd.classList.toggle("reordered", task.layout === "reordered" && d.rearranged);
     if (group === "wagon") zone.classList.add("wagon");
     if (task.layout === "swap") herd.classList.add("swap-row");
     const tokens = zoneTokens(group, task);
+    if (d.rearranged) tokens.reverse();
     for (const [i, token] of tokens.entries()) {
       const animal = piece(token, task, d.pairs.some(pair => pair.includes(token.id)), selected === token.id, actionable);
       animal.style.setProperty("--i", i);
+      if (task.kind === "swap" && task.help >= 3 && !task.result && token.community === "left") animal.classList.add("hinted");
       if (countHelp && d.marked?.includes(token.id)) animal.classList.add("counted");
       if (actionable && task.help >= 3 && d.hintToken === token.id) animal.classList.add("hinted");
       animal.onclick = () => actionable ? onToken(token.id) : choosing && group !== "reference" && onZone(group);
@@ -143,12 +157,12 @@ export function renderBoard(board, task, season, controls, selected) {
       field.append(equal);
     }
   }
-  if (task.layout === "travel") scene.append(portal(season, task, onConfirm));
+  if (task.layout === "travel" && d.phase !== "move") scene.append(portal(season, task, onConfirm));
   scene.append(field);
   const actions = make("div", { class: "task-actions" });
   if (task.result) {
     actions.append(button("Weiter", onNext));
-  } else if (d.phase === "move" || d.phase === "pair" || (d.phase === "travel" && task.b === 0)) {
+  } else if (d.phase === "move" || d.phase === "pair" || (d.phase === "travel" && travelCount(task) === 0)) {
     const confirm = button("✦", onConfirm, "Bestätigen");
     confirm.className = "magic";
     actions.append(confirm);
