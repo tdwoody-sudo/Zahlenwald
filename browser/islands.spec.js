@@ -33,11 +33,16 @@ test("arrival starts after intro with the approved portrait-specific recording, 
   await expect(page.locator(".comic img")).toHaveAttribute("src","assets/comics/islands/C-SKY01.webp");
   await press(page,"Weiter");
   expect((await states(page)).profiles[id].story.seen.filter(event=>event==="arrival")).toHaveLength(1);
-  while (await page.locator(".comic").count()) await press(page,"Weiter");
+  for (;;) {
+    await expect(page.locator("#board")).not.toHaveAttribute("inert", "");
+    if (await page.locator(".game-scene:not(.scene-underlay)").count()) break;
+    await press(page,"Weiter");
+  }
   const active=(await states(page)).profiles[id].learning.world.active;
   await press(page,"Menü");
   await press(page,"Ankunft erneut ansehen");
   await press(page,"Weiter");
+  await expect(page.locator(".game-scene:not(.scene-underlay)")).toBeVisible();
   expect((await states(page)).profiles[id].learning.world.active).toEqual(active);
   expect((await states(page)).profiles[id].story.seen.filter(event=>event==="arrival")).toHaveLength(1);
 });
