@@ -87,3 +87,31 @@ test("changing the test asset library preserves an in-progress transfer and rele
   await expect(page.locator(".island-surface")).toHaveCount(0);
   expect((await states(page)).profiles[id].learning.world.active).toEqual(saved);
 });
+
+test("cancelling and confirming deletion only affects the selected profile", async ({ page }) => {
+  await page.goto("/");
+  const learning = LearnerProfile.create("luna", "Luna");
+  await saveFixture(page, "luna", 0, ["intro", "arrival"], undefined);
+  const original = await states(page);
+  original.profiles.amelia = {
+    ...original.profiles.amelia,
+    started: true,
+    story: { seen: ["intro"], pending: { type: "arrival", index: 0 } },
+    learning: { ...learning, id: "amelia" }
+  };
+  await page.evaluate(value => localStorage.setItem("zahlenwald-v2", JSON.stringify(value)), original);
+  await page.reload();
+  const luna = page.locator(".character").filter({ hasText: "Luna & Lottel" });
+  const remove = luna.getByRole("button", { name: "Spielstand löschen" });
+  page.once("dialog", dialog => dialog.dismiss());
+  await remove.click();
+  expect(await states(page)).toEqual(original);
+  page.once("dialog", dialog => dialog.accept());
+  await remove.click();
+  await expect(luna.getByRole("button", { name: "Beginnen" })).toBeVisible();
+  expect((await states(page)).profiles.amelia).toEqual(original.profiles.amelia);
+  await page.reload();
+  await expect(luna.getByRole("button", { name: "Beginnen" })).toBeVisible();
+  await press(page, "Weiterspielen");
+  await expect(page.locator(".comic img")).toHaveAttribute("src", "assets/comics/islands/C-SKY01.webp");
+});

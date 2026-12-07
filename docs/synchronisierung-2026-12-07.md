@@ -25,3 +25,10 @@ Abgeglichen wurden die aktuellen Dokumente 00–06 und die zentrale Taskliste 08
 ## Abnahmegrenzen
 
 Offen bleiben die PixelLab-Abmessungen, tatsächlich nutzbare Standplätze auf finalen Polygonen, sichtbare Animationsgrenzen, Abstände und Tiefenperspektive mit finalen Sprites sowie Portal-V5-Grafiken. Der technische Buchablauf ist testbar. Das neue Geschichtenbuch-Produktionslayout wartet auf GRAFIK-STORYBOOK-PROD. Die akustische Einzelprüfung, physisches Touch und pädagogische Erprobung stehen aus. Die Projektvorschau zeigt den Entwicklungsstand.
+
+## Prüfnachweise
+
+- [30 Browser-Beispielaufgaben je Figurenpfad](inselwelt-browserfamilien.tsv) mit tatsächlichen Runtime-IDs, Kompetenz-IDs und Bilddateien des Browser-Artefakts.
+- [Aktuelles Dialogregister](inselwelt-dialogregister.tsv) mit 139 Laufzeitzuordnungen, Spieltrigger, Seiten- und Zeilenposition sowie neutralen Varianten. Das frühere Story-Register dokumentiert den Stand vor der Inselintegration.
+- 48 Node-Tests bestanden. Die numerische Matrix enthält 9.617 Fälle über die Obergrenzen eins bis zehn. Die Browser-Matrix umfasst 2.236 zulässige Kombinationen bei der Obergrenze zehn und bedient die tatsächlichen Steuerelemente. Die Kampagnen prüfen zusätzlich Darstellung, Maus und emuliertes Touch bei den Leitfällen.
+- Die 16 neuen Sprachdateien wurden vollständig dekodiert. Bei den gelieferten Bildern entsprechen die SHA-256-Prüfsummen und Dimensionen der PNG-Dateien den Quellmanifesten.
