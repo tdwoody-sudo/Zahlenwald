@@ -1,5 +1,5 @@
-import { animateLumi } from "./animation.js";
-import { applyAsset, islandForCapacity } from "./assets.js";
+import { animateLumi, playVisualClip } from "./animation.js";
+import { applyAsset, assets, islandForCapacity } from "./assets.js";
 import { action, canConfirm, equationChoices, movementZones, travelCount } from "./board-state.js";
 import { expected } from "./families.js";
 
@@ -31,6 +31,11 @@ function piece(token, task, paired, selected, actionable) {
   node.classList.toggle("celebrate", task.result === "correct");
   node.setAttribute("aria-pressed", String(selected || paired || traveler));
   if (!actionable) node.tabIndex = -1;
+  if (traveler && assets.get("effects.selection.ring")) {
+    const ring = make("span", { class: "selection-ring", "aria-hidden": "true" });
+    node.append(ring);
+    playVisualClip(ring, assets.get("effects.selection.ring").variants[0]);
+  }
   node.append(make("span", { class: "sprite", "aria-hidden": "true" }));
   animateLumi(node, task.result === "correct" ? "joy" : node.classList.contains("dropping") ? "drop" : "idle");
   return node;
@@ -82,12 +87,15 @@ function connections(board, pairs) {
   for (const pair of pairs) {
     const [a, b] = pair.map(id => board.querySelector(`[data-token="${id}"]`)?.getBoundingClientRect());
     if (!a || !b) continue;
-    const x = a.left + a.width / 2, y = a.top + a.height * .66;
-    const dx = b.left + b.width / 2 - x, dy = b.top + b.height * .66 - y;
+    const footY = assets.get("character.lumi.gold").foot[1];
+    const x = a.left + a.width / 2, y = a.top + a.height * footY;
+    const dx = b.left + b.width / 2 - x, dy = b.top + b.height * footY - y;
     const line = make("span", { class: "pair-line", "aria-hidden": "true" });
     Object.assign(line.style, { left: x - rect.left + "px", top: y - rect.top + "px",
       width: Math.hypot(dx, dy) + "px", transform: `rotate(${Math.atan2(dy, dx)}rad)` });
     board.append(line);
+    const band = Math.hypot(dx, dy) > 160 ? "ribbon" : "thread";
+    playVisualClip(line, assets.get("effects.pairing." + band)?.variants[0]);
   }
 }
 
@@ -99,7 +107,9 @@ export function renderBoard(board, task, controls, selected) {
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
   const largestGroup = Math.max(...visible.map(group => zoneTokens(group, task).length));
   const movableCount = d.phase === "move" ? d.tokens.length : 0;
-  const islandId = islandForCapacity(Math.max(largestGroup, movableCount, task.layout === "five" ? 5 : 0));
+  const structure = ["five", "mixed"].includes(task.layout) ? 10 : 0;
+  const rearranged = task.layout === "reordered" && largestGroup > 6 ? 20 : 0;
+  const islandId = islandForCapacity(Math.max(largestGroup, movableCount, structure, rearranged));
   if (!islandId) throw Error("Keine Insel mit ausreichender Kapazität");
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
@@ -108,8 +118,23 @@ export function renderBoard(board, task, controls, selected) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
     const island = applyAsset(zone, islandId);
     zone.dataset.capacity = island.capacity;
+    zone.style.setProperty("--island-rows", island.rows ?? 2);
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
+    if (visible.length === 1 && task.family === "count-field" && assets.get("world.islands.candidates.island-plain")) {
+      applyAsset(floor, "world.islands.candidates.island-plain");
+      floor.classList.add("prefab-island");
+    }
+    const decor = [
+      [group === "goal" ? "world.vegetation.bushes.bush-01" : "world.vegetation.grass.grass-01", "grass"],
+      [group === "right" ? "world.vegetation.mushrooms.mushroom-01" : "world.vegetation.flowers.flower-02", "flower"]
+    ];
+    for (const [id, position] of decor) {
+      if (!assets.get(id)) continue;
+      const object = make("span", { class: "island-decoration " + position, "aria-hidden": "true" });
+      applyAsset(object, id);
+      floor.append(object);
+    }
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
       (task.help >= 2 && group === "left" && task.kind === "five-add");
     if (five && task.help >= 2 && !task.result) zone.classList.add("hint-five");
@@ -157,9 +182,22 @@ export function renderBoard(board, task, controls, selected) {
     }
   }
   if (task.layout === "travel" && d.phase !== "move") scene.append(portal(task, onConfirm));
+  const pond = assets.get("world.island.pond");
+  if (pond && task.family === "count-field") {
+    const distant = make("span", { class: "distant-island", "aria-hidden": "true" });
+    applyAsset(distant, "world.island.pond");
+    scene.append(distant);
+    playVisualClip(distant, pond.animations.idle);
+  }
   scene.append(field);
   const actions = make("div", { class: "task-actions" });
   if (task.result) {
+    const burst = assets.get("effects.success.burst-a");
+    if (task.result === "correct" && burst) {
+      const spark = make("span", { class: "result-sparks", "aria-hidden": "true" });
+      scene.append(spark);
+      playVisualClip(spark, { ...burst.variants[0], loop: false });
+    }
     actions.append(button("Weiter", onNext));
   } else if (d.phase === "move" || d.phase === "pair" || (d.phase === "travel" && travelCount(task) === 0)) {
     const confirm = button("✦", onConfirm, "Bestätigen");

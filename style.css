@@ -377,3 +377,138 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   [data-shape="lumi"] .sprite, .portal[data-state="active"] .portal-effect, .portal-particle { animation: none; }
 }
+
+[data-asset-pack="pixellab"] #board { --unit: clamp(23px, min(7.4vw, 9.5vh, (100vw - 104px) / 16.5), 62px); }
+@media (max-width: 650px) {
+  [data-asset-pack="pixellab"] #board { --unit: clamp(22px, min(7.1vw, 9.5vh), 40px); }
+}
+[data-asset-pack="pixellab"] .island-surface {
+  top: calc(50% - var(--unit) * (var(--island-rows) * .5 + .065));
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: min(100%, calc(var(--unit) * 5.85));
+  height: calc(var(--unit) * (var(--island-rows) + 1.45));
+  translate: -50% 0;
+  image-rendering: pixelated;
+}
+[data-asset-pack="pixellab"] .island-surface.prefab-island {
+  top: calc(50% - var(--unit) * .93);
+  height: calc(var(--unit) * 3.9);
+  width: min(100%, calc(var(--unit) * 6.1));
+  background-size: 100% 100%;
+}
+.island-decoration {
+  position: absolute;
+  width: calc(var(--unit) * .47);
+  height: calc(var(--unit) * .47);
+  top: 3%;
+  background: var(--asset-image) center bottom / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.island-decoration.grass { left: 8%; }
+.island-decoration.flower { right: 8%; }
+.prefab-island .island-decoration { top: 13%; }
+.prefab-island .island-decoration.grass { left: 13%; }
+.prefab-island .island-decoration.flower { right: 13%; }
+.distant-island {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: clamp(65px, 13vmin, 135px);
+  aspect-ratio: 1;
+  background: var(--asset-image) center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: .8;
+}
+.selection-ring {
+  position: absolute;
+  inset: 20% 0 -18%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+[data-asset-pack="pixellab"] .travel-selected { outline: none !important; }
+[data-asset-pack="pixellab"] .pair-line {
+  height: calc(var(--unit) * .19);
+  background-repeat: no-repeat;
+  box-shadow: none;
+  z-index: 2;
+  image-rendering: pixelated;
+}
+.result-sparks {
+  position: absolute;
+  width: calc(var(--unit) * 2.2);
+  aspect-ratio: 1;
+  top: 7%;
+  left: 50%;
+  translate: -50%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+[data-asset-pack="pixellab"] .portal-effect { inset: 9%; }
+[data-asset-pack="pixellab"] #task {
+  border-image: var(--pixel-frame) 28 fill stretch;
+  border-width: 13px 20px;
+}
+[data-asset-pack="pixellab"] :is(#menu-dialog, #forest .companion-dialogue .caption) {
+  border-image: var(--pixel-frame) 28 fill stretch;
+}
+[data-asset-pack="pixellab"] #forest :is(.task-actions button, .comic-controls button, .equal),
+[data-asset-pack="pixellab"] :is(#menu-dialog button,#close-book),
+[data-asset-pack="pixellab"] #forest > nav button:not(#book) {
+  border-image: var(--pixel-button) 12 fill stretch;
+  border-width: 9px 14px;
+}
+[data-asset-pack="pixellab"] #forest > nav :is(#menu, #help),
+[data-asset-pack="pixellab"] #forest .task-actions :is(.magic, button[aria-label="Weiter"], button[aria-label="Antwort prüfen"]) {
+  width: 48px;
+  height: 48px;
+  font-size: 0;
+  color: transparent;
+  border: 0;
+  background: var(--pixel-icon) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+#menu { --pixel-icon: var(--pixel-settings); }
+#help { --pixel-icon: var(--pixel-star); }
+.task-actions :is(.magic, button[aria-label="Antwort prüfen"]) { --pixel-icon: var(--pixel-confirm); }
+.task-actions button[aria-label="Weiter"] { --pixel-icon: var(--pixel-next); }
+
+#playtest-scenes { margin: 1.5rem auto 0; width: min(100%, 42rem); }
+#playtest-scenes h2 { font: 1.35rem Mooswald, Georgia, serif; }
+#playtest-scenes div { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+#playtest-scenes button {
+  color: #482d16;
+  border: 10px solid transparent;
+  border-image: var(--pixel-button) 12 fill stretch;
+  font-family: Mooswald, Georgia, serif;
+  background: none;
+  padding: .2rem .55rem;
+}
+
+[data-asset-pack="pixellab"] #forest .number-answer input {
+  border-image: var(--pixel-panel) 19 fill stretch;
+}
+#chapter-progress {
+  display: block;
+  width: min(100%, 210px);
+  height: 23px;
+  margin: 0 auto .6rem;
+  appearance: none;
+  border: 0;
+  background: none;
+}
+#chapter-progress::-webkit-progress-bar {
+  border: 7px solid transparent;
+  border-image: var(--pixel-button) 12 fill stretch;
+}
+#chapter-progress::-webkit-progress-value {
+  background: #537952;
+  border-radius: 2px;
+}
+#chapter-progress::-moz-progress-bar { background: #537952; }
+[data-asset-pack="pixellab"] .zone[data-capacity="20"] .island-surface {
+  top: calc(50% - var(--unit) * 1.83);
+}

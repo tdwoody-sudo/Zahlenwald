@@ -1,3 +1,4 @@
+import candidate from "../assets/manifests/island-pixellab.json" with { type: "json" };
 import development from "../assets/manifests/island-dev.json" with { type: "json" };
 import production from "../assets/manifests/island-production.json" with { type: "json" };
 
@@ -17,6 +18,7 @@ export function createLibrary(manifest, developmentMode) {
 const options = new URLSearchParams(globalThis.location?.search);
 export const releaseMode = options.get("release") === "1";
 const skin = options.get("skin") === "contrast";
+export const pixelLab = !releaseMode && !skin;
 const manifest = skin ? {
   ...development,
   assets: Object.fromEntries(Object.entries(development.assets).map(([id, entry]) =>
@@ -25,7 +27,7 @@ const manifest = skin ? {
 if (production.version !== manifest.version || production.worldUnit !== manifest.worldUnit) {
   throw Error("Inkompatibles Produktionsmanifest");
 }
-export const assets = createLibrary({ ...manifest, assets: { ...manifest.assets, ...production.assets } }, !releaseMode);
+export const assets = createLibrary({ ...manifest, assets: { ...manifest.assets, ...(pixelLab ? candidate.assets : {}), ...production.assets } }, !releaseMode);
 export const islandIds = ["world.island.small", "world.island.medium", "world.island.large"];
 export const chapterAssets = ["world.sky", ...islandIds, "character.lumi.gold", "character.lumi.blue", "world.portal"];
 

@@ -1,0 +1,2010 @@
+{
+  "version": 1,
+  "worldUnit": "lumi-footprint",
+  "assets": {
+    "character.lumi.gold": {
+      "status": "candidate",
+      "direction": "south",
+      "foot": [
+        0.5,
+        0.7894736842105263
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/lumi/gold/idle.png",
+          "atlas": {
+            "frames": 8,
+            "columns": 3,
+            "rows": 3,
+            "duration": 140
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_001.png",
+              "sha256": "b86d858a0c34957a7a0756897254f23eadb13139bbbaebab9ed0b17bfa9212e8"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_002.png",
+              "sha256": "cdb4bf0815a50bcc8656de58b7dd8e0c34ed7276ce0117c09e0498dc71b866c3"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_003.png",
+              "sha256": "56779a60147ab8bb8830a50af92460248acb68e2c6f1a2e02ad6e30f8a72acdf"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_004.png",
+              "sha256": "f0edfe5fb4b39b3b8687349cbd54a7a99b850dad20742c4daf79bd5e8e5da387"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_005.png",
+              "sha256": "b8c937128770a6d9d41c49dc8bca90e8797c70a48235b048d08c7f552e31b3c7"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_006.png",
+              "sha256": "f67634e61f50c91ba5fce67ada09a3771543453129988cd2e8912ec65508c340"
+            },
+            {
+              "source": "lumis/Idle/animations/Idle/south/frame_007.png",
+              "sha256": "d60b5c190fb1c6bd1e607af6ad1acd32c98e5387bf5e151f1d58a8540f3aa8c1"
+            }
+          ]
+        },
+        "fly": {
+          "file": "assets/pixellab/lumi/gold/fly.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 75
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_001.png",
+              "sha256": "db74fc9356f7a37ef5127417850896893ee43420f4df8d1ab7c44a407a17eb04"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_002.png",
+              "sha256": "cad5f7c812643611628931127e636ac78e20654bd21e805a87484fe7ea716b1f"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_003.png",
+              "sha256": "ae3755c4ccd62babf3ad4f3324ee8230098a1c97bb0dcc2c5df4607679c1d0f4"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_004.png",
+              "sha256": "c197f32461bd9a29015a5a9066ae2d8e4ca6bf7ac409c38c25d50812173ae8be"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_005.png",
+              "sha256": "65a084d166ad751f4405e2558b768de9eae29718b1caf1758eec437f00851190"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_006.png",
+              "sha256": "96f46df0a7ae96715db726758fb2c4e6fe0f7a39200c0c4acb8db9340e8e1a0b"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_007.png",
+              "sha256": "297dc306b99c9ba01924f6fc6ac430a5da8f403bd1343ccfcb6aaf4d1b962b24"
+            },
+            {
+              "source": "lumis/Idle/animations/Fly_Drag/south/frame_008.png",
+              "sha256": "bfeddf41abd9d703cd81725bcc8d63b9e7f32e74b626b96c90af4a575e32834a"
+            }
+          ]
+        },
+        "drop": {
+          "file": "assets/pixellab/lumi/gold/drop.png",
+          "atlas": {
+            "frames": 7,
+            "columns": 3,
+            "rows": 3,
+            "duration": 45
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_001.png",
+              "sha256": "80418e3244df8c2bb7345ba302053419b585c7ebbe1a183dd881b3b82e5ea1f0"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_002.png",
+              "sha256": "82b7c6ec1ae1872c3231ec4acf785660145655d9e205284d121d5e2bc71fae40"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_003.png",
+              "sha256": "307b157ce467d52a48aaed50c66b97e8f01fcd11d4313a1b157ab57ad91269f0"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_004.png",
+              "sha256": "dbe3ee3677f0aa89438ad028eaa56d83c7927b6e0bc57b3f57e19742bc665a3c"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_005.png",
+              "sha256": "cacf97ab4e92befe060f0a7a42ae70d57ac31e37ff9eaf9e575f89cb162c396f"
+            },
+            {
+              "source": "lumis/Idle/animations/Drop_Land/south/frame_006.png",
+              "sha256": "61849c65a77c4d47dada44d11e469bc6fc962d6c3b818166cb729219e9471a23"
+            }
+          ]
+        },
+        "joy": {
+          "file": "assets/pixellab/lumi/gold/joy.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 85
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_001.png",
+              "sha256": "17580f04a2474c16209fea7b24986dd6bd4b89b8f4bed9a19ffb6a37fd697327"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_002.png",
+              "sha256": "433284b25243335fdd7673add62db6b3d9bace90c68d4119baced5a12bb82f9a"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_003.png",
+              "sha256": "c7989d991ef696f297df3cd9548e554b678ba5ad769344db2fcae5f6d12760da"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_004.png",
+              "sha256": "f13cb5976bcdccf5b728d502e68a0af2928681be47b589756a73a25634d2aa37"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_005.png",
+              "sha256": "fa3a7a756761eb3fb6cba925e75392db8b5ad785b43c6282301c9f3a75a3a44a"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_006.png",
+              "sha256": "534fddb05a9a5f3d742c29c242b9370c1df731baf6566f5b8702dc1096d6916a"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_007.png",
+              "sha256": "392a43380c9242bbd25bb72b82bbeff8ce660d6dc30b91e7e2809cd48ec50ab1"
+            },
+            {
+              "source": "lumis/Idle/animations/Joy/south/frame_008.png",
+              "sha256": "90bd374b626eba13430f4820114b460c8d4ea2bd7047f2816bbba4f3a3ade926"
+            }
+          ]
+        },
+        "wave": {
+          "file": "assets/pixellab/lumi/gold/wave.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_001.png",
+              "sha256": "6437cc7889e957c07f0670155393237212f106557d751d50b9b522b1bf5bac19"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_002.png",
+              "sha256": "bb65062ec54319bb19f5bb5ab0f28f2524a27cebf81056af87c15da5bb5a8c48"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_003.png",
+              "sha256": "7c72ba980ed43357f10213904d957c716fe5f0aa0b0a37684c591584bcdb43ae"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_004.png",
+              "sha256": "89f5f8e1109c93e5963b9faae55a40b11daa02ea7bfeeffc5734d63a477060ab"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_005.png",
+              "sha256": "f7b2f9c14defedda040222c907b57f00999330ec793105b7ddcfa2ef255cb6ed"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_006.png",
+              "sha256": "96dd1162ad2245f17500c83123b7932513e553a204482d8c8845803ea983ce46"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_007.png",
+              "sha256": "bc352b69dc611868bf1cd8de688f330c699bb262f87d2be910124240391f3441"
+            },
+            {
+              "source": "lumis/Idle/animations/Wave/south/frame_008.png",
+              "sha256": "61c8cecad8c1335e11daf54fbb6cb94b3020b5b46b61a17bd9378392bf606d91"
+            }
+          ]
+        },
+        "glow": {
+          "file": "assets/pixellab/lumi/gold/glow.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 65
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_000.png",
+              "sha256": "f15c2aa5fa377f98303871471c5da9a97f9a0b400f381083f1308e59b30e2eb0"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_001.png",
+              "sha256": "8a1428b01c7c1ecfcb79a23966babbdf72287c1567b8d77188f2181ef6545808"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_002.png",
+              "sha256": "7baf61e9982452bbda4d9d1501bacfe1c5e5fda8b8bd97a3805525559d3beaf8"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_003.png",
+              "sha256": "c1676985b446a266ffcf01f7157ab302faea2a7430e9445aeed6d3352359522e"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_004.png",
+              "sha256": "2cd9d34c52f4b127b885ad64d65155b7581f77d93595150fa184892f58c9b73d"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_005.png",
+              "sha256": "f309cd27108a51b5b1f19aa55fa03c33bddfd15777de390ba2c7a2ccf027e223"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_006.png",
+              "sha256": "5b5cf99dc4c44c44efd50bd65e70b079bf536112d793cd0f3e3b33f3fa4068ae"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_007.png",
+              "sha256": "f09af979a4417fba6df62597abd2f8354e2f38798098827ca4cc91d65afc15ae"
+            },
+            {
+              "source": "lumis/Idle/animations/Remains_still_with_a_calm_happy_facial_expression/south/frame_008.png",
+              "sha256": "7fae2e11ae29dbd39a4dd69a0d811543930e9319b46f17ec090e65262e4d0288"
+            }
+          ]
+        }
+      },
+      "color": "#f0bb58"
+    },
+    "character.lumi.blue": {
+      "status": "candidate",
+      "direction": "south",
+      "foot": [
+        0.5,
+        0.7894736842105263
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/lumi/blue/idle.png",
+          "atlas": {
+            "frames": 8,
+            "columns": 3,
+            "rows": 3,
+            "duration": 140
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_001.png",
+              "sha256": "2620ad79e75f5f67eb8df98a693a938d6c6681bf99c2fb9bb7e70ace688d6418"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_002.png",
+              "sha256": "93b42c769ee946b7ea41bf00ea6d33f2f4322d5bcbbf5ac18dff1179e2629be5"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_003.png",
+              "sha256": "3cf950801c4316c1b0e9b86ecd424544e733ab4369737b4176bb229e3c88836b"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_004.png",
+              "sha256": "b75bdba2697ab0ea571a7b69e25369e2b60972c70944951d079dc17e360702e4"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_005.png",
+              "sha256": "0b69b7c473ee6cc31b76b25c46509f511c3bd53a79316b976407749678c76ccf"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_006.png",
+              "sha256": "94f0cf8c33a4b821e363b532b44c81a770b37c0356f16745e71b09ec52c3767f"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Idle/south/frame_007.png",
+              "sha256": "41b43863e8bc96a0d0262975473c588647d0d974978825fe6c095fdec998e740"
+            }
+          ]
+        },
+        "fly": {
+          "file": "assets/pixellab/lumi/blue/fly.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 75
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_001.png",
+              "sha256": "22845ea4fcc1caddf6e32f5a919927c809d5b4c6bbd383fd81fb4b41056babf6"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_002.png",
+              "sha256": "c7465bfebc81001c70c5c957996ae68990ff2929e065147adec8721ff53646c5"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_003.png",
+              "sha256": "3e6e18427c7dd25cf8c16a2500f6c3414309e00d90f168e9362f2d493b144a17"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_004.png",
+              "sha256": "852b4fb7ba9c766a6d00bc2a9ecd155e245b840ed6c8efef5f8bc29566fba400"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_005.png",
+              "sha256": "1da17a5a850bf8c3724f2cbf7a42442b806f6136fd5b84f5202d2f16e82076eb"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_006.png",
+              "sha256": "e5d73fb5e58bfc3b9089a23275bdc94a020967b7b3f56864edabdcae18e246fe"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_007.png",
+              "sha256": "ae15ab12fa0ffed345442b59ab95cb8ba85f7b7134cb8e3850500fff565ec219"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Fly_Drag/south/frame_008.png",
+              "sha256": "cb66d17cecbbaafa8c2c486dde5cf809b8cb056e79a441870e9432aa3d7c963a"
+            }
+          ]
+        },
+        "drop": {
+          "file": "assets/pixellab/lumi/blue/drop.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 45
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_001.png",
+              "sha256": "fec273aa6f52fe3c9eb3fed5c3a022c24e4fb8b54f0a13b5bf94fe471dcafb6a"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_002.png",
+              "sha256": "a9dc02bd0c8dd8dd75b962370feed1fcb95adcdf1825f3e2b8c53710ae88a000"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_003.png",
+              "sha256": "ca85faea39cdbfe9180d79eb19612f8d8fa63e7eac0cbdab223198f7d9a6791b"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_004.png",
+              "sha256": "d0d6d3b3a78e07404f888513c3e9a6b1483ca95be9f5a0ab2239f75add5283d8"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_005.png",
+              "sha256": "e5bbf02b96b7dc83567b3b500a134d1855bb2f8c6b238148a93790755fab5cb9"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_006.png",
+              "sha256": "da7a479d8f08313146be4c7f89d6553016dbee105b50f71f56d4d5ce2ae523da"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_007.png",
+              "sha256": "d65204c6273d883979282d171398539493e948c22b12ad93e3b863180f7fa157"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Drop/south/frame_008.png",
+              "sha256": "7c6e1308e8e9f508be014d682798e27b0e5982428b3e56b4c464fe4687026f18"
+            }
+          ]
+        },
+        "joy": {
+          "file": "assets/pixellab/lumi/blue/joy.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 85
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_001.png",
+              "sha256": "3ee70ad5e6d62fea6a41878f2d132e8ca213124bdd4dfaf5e9da5ef32f2bbfcb"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_002.png",
+              "sha256": "cc0033c48ab0bad48105def03df5939882eac00172a8baf0c371213339375a22"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_003.png",
+              "sha256": "9dc5eee66c24a59d5156e8f462671f07f95834e8130bfa678abc74e8a223f6b4"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_004.png",
+              "sha256": "e4138ac81b0414f7416a2f06757f8b07296ff66c0140d624c8e3a383783efd25"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_005.png",
+              "sha256": "4d1b65cddf83daa75ffd49223fa4a7bf6e7580f0e97ca091031a95f22c6aa618"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_006.png",
+              "sha256": "3b69da0b7532da5d7040d350159053b83ac758fbd23f8f4da43c7860be005136"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_007.png",
+              "sha256": "946c2de635e2fe561a1516609b7fccdc51fd4ebeefff3da648d83e83778e312b"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Makes_a_cheerful_little_jump_raises_its_arms_with/south/frame_008.png",
+              "sha256": "0d5c878742e91e9db903bd09f772ff505ca69d1a462595cdc3a56c6439404e3b"
+            }
+          ]
+        },
+        "wave": {
+          "file": "assets/pixellab/lumi/blue/wave.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_001.png",
+              "sha256": "57a42659bf3eb3de80c12fe2a85f458b24b495e6fe112bff92d9f653e63e3cf3"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_002.png",
+              "sha256": "d2e3a55d137f2cf66131e32be7d59b3a5960292a430e2034f5ff62a370d6e626"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_003.png",
+              "sha256": "4db0f683be4d60dfec73f9408d1fa2a58266873eecd5daca67c46b3d25a661dc"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_004.png",
+              "sha256": "4bef5883f04c85daedc5f050f92aaa14b591aece2a47574aab15b4c1ecd90455"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_005.png",
+              "sha256": "783b5f2b9014040f2e2406f6002b0d15550abc6743560f0fc5dde0262f374321"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_006.png",
+              "sha256": "9536747eaee79ec88a0d7904d54bcbe4a7998e620896eab4a8fcbc70519d1f42"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_007.png",
+              "sha256": "141fc3340c1267e32f2ee9ad2a030afd7a19a96581fbae287936f47ebda3abb9"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Wave/south/frame_008.png",
+              "sha256": "aa3a09d3ddbab55f405c67030d9f3276ae70c19b63e530e023eb158bd031250e"
+            }
+          ]
+        },
+        "glow": {
+          "file": "assets/pixellab/lumi/blue/glow.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 65
+          },
+          "loop": false,
+          "sources": [
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_000.png",
+              "sha256": "310b8e53a0c973dc5cac5d6e116910dca8098f88bb958258a43e27dda909f244"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_001.png",
+              "sha256": "3c669a091f1418ab0017e90ecdb2b04f2e863a256ab560289638871d9f617672"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_002.png",
+              "sha256": "ae353792514b5f67f371bd870f915623f20d72d1529dd7ea529ec9fbbb218c39"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_003.png",
+              "sha256": "d3dd8bf52850e3e039366c643e0e8d2450d977c3e556cdf31fc9b764131405af"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_004.png",
+              "sha256": "9d021f8ae691f197b7e0d0cefcd776af239d66935313ab58b068ec893697c25f"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_005.png",
+              "sha256": "8a3b35cef9ee33e86320399c6f5941b6e2bf8af08b3f20e0b11f94e05da1c060"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_006.png",
+              "sha256": "bcff2db5302e3e30d327400f0b1e1493e73539916b9adf4999c92735d9d473d5"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_007.png",
+              "sha256": "7be08afbd735ac36698d8c6520a2fd0abd165cbc8284bb860b93c385a30c7175"
+            },
+            {
+              "source": "lumis/Recolor_only_the_gol/animations/Glow/south/frame_008.png",
+              "sha256": "90b6b8038630d12a594fad5f1cd4e174c23999d25bdd673e7fcfca5ac97e48d4"
+            }
+          ]
+        }
+      },
+      "color": "#80c9f0"
+    },
+    "effects.unlock.halo-a": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/unlock/halo-a.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/unlock/halo-a/static.png",
+      "sha256": "e34324c76e84a8c91b7841545e5d3d1a5c3a49fc3f8c1b6eae51ba2a41bf16d8",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/unlock/halo-a-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_000.png",
+              "sha256": "e34324c76e84a8c91b7841545e5d3d1a5c3a49fc3f8c1b6eae51ba2a41bf16d8"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_001.png",
+              "sha256": "878b6a3204e71a91b2f4777d89882e20a573c8be91643c2f03bacc5f0325a7d5"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_002.png",
+              "sha256": "604d3f857b40044546728a9ff4056963647965837ead46a763148c10fc177009"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_003.png",
+              "sha256": "0362021e7f42c74c0318ebf6fc3042a4ac29958ec8872eaf92c8a1aed1b9e2ad"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_004.png",
+              "sha256": "12e035afa1638dd8421f03103bc333add0b06b65e1e404fa1c7e621b91d58fa9"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_005.png",
+              "sha256": "44ac3516096d2ec6783e494a2f1a1e05bf20f27d74bb45503d5743b361505eee"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_006.png",
+              "sha256": "99d4f0504b13046a4a286b1de15f63109ae4223a3d559a0dcc08e9fe94b23388"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_007.png",
+              "sha256": "69fd7ad5ecafa81e56aaef0d63bcb23f5f7ba82a50bdf68791f6021be26763cc"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-a/animations/variant-01/frame_008.png",
+              "sha256": "f2e5bed6d84845f48d09e05ee5ff2959c476676cf6e2f0fb8da7a629043a8b7b"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.unlock.halo-b": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/unlock/halo-b.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/unlock/halo-b/static.png",
+      "sha256": "b39c08186a190cd0de2ef3fa1bda4e74fbf0d1bb6e642fb202f2cdb70c18aef8",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/unlock/halo-b-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_000.png",
+              "sha256": "b39c08186a190cd0de2ef3fa1bda4e74fbf0d1bb6e642fb202f2cdb70c18aef8"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_001.png",
+              "sha256": "e7fb5c15fe352559135e408d0adb24463cb516d2ce2931a70459b12b3cf0d711"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_002.png",
+              "sha256": "ac0d970f780b3a17cdae0b7de815aa7caee41d73a8a7975f80a40925eb9a9341"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_003.png",
+              "sha256": "1c2dbc33405049d6c654ea9d4a2c3556b6245be466117e4ef72d4902975ab66a"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_004.png",
+              "sha256": "646bc87e15146f13a6d96e6a227a6d8674ac4249ba4cebe98df29a432baa1be8"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_005.png",
+              "sha256": "0934ab493cde9c1f98613170cdbd610c2114522c6dea512ae83ec44c8d51af86"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_006.png",
+              "sha256": "cce22fbc4152a2241d44117fb835f1ab509f8212281cd9634de7eec841643f3a"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_007.png",
+              "sha256": "54dc59c44bca9490156e8f0150e1882c18ccbc7e6cab6efef1160bfeef2cee69"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_008.png",
+              "sha256": "c4e9be18ee625e1f0baaf396295b0f8e321294d4fe82d2936a6118065075038d"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.success.burst-a": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/success/burst-a.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/success/burst-a/static.png",
+      "sha256": "66498c337a904dea76b9049e2339d7e12a50ccd299d6d7f803884d17c1e75ac9",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/success/burst-a-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_000.png",
+              "sha256": "66498c337a904dea76b9049e2339d7e12a50ccd299d6d7f803884d17c1e75ac9"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_001.png",
+              "sha256": "7cfad69f548ed02b0eb43b3ab1d9df398880286915496e963a9bd8e0fee86418"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_002.png",
+              "sha256": "6ed5749858f8aadca351186f2d62289a652ac164d34ae0b239fc2a95fd1e8d17"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_003.png",
+              "sha256": "f73dad03a215698698273a1ce8a1eedbc814f927bc82f36da4daecc7811999fb"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_004.png",
+              "sha256": "2e1deb609fb8846e1fa988a705734b90548fed0f3ef45f4ddc8faee6259305f1"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_005.png",
+              "sha256": "350e1fb0012f90bf8616440bbca055faf3d4062d4de52feedf72f698d4e6bb3d"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_006.png",
+              "sha256": "e8b71dd713bcfc4c0061d1cd8613337180c2ce874b1d8cb36ccee7df7039735d"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_007.png",
+              "sha256": "38b3315e0445edb4010929f47544265455d674b8edadee611284ce40e6a39e7e"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-a/animations/variant-01/frame_008.png",
+              "sha256": "6081175c78b3ca126588a80361cbaa2e290088cfd10b7f7a5913fd83cf3d395b"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.success.burst-b": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/success/burst-b.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/success/burst-b/static.png",
+      "sha256": "85d9caef61269763729c6021ce73ce8cd9ebbb025fe2eabff4c744d294fed399",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/success/burst-b-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_000.png",
+              "sha256": "85d9caef61269763729c6021ce73ce8cd9ebbb025fe2eabff4c744d294fed399"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_001.png",
+              "sha256": "315a850f08c42fdf692bcca33dc0a3af567ebdaf02cf54b5c1bb13b8f9bde262"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_002.png",
+              "sha256": "3ae35e46c6e6942831a2593a0a363401edb843d6accdfb53cd2c04571ee2c912"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_003.png",
+              "sha256": "625f82c7282d45f7a5ff8f04dfc4789724bc805f8befe55eca3d58dba9dfeac4"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_004.png",
+              "sha256": "bd6a4b3012127db927407d22e84786a89710233be9e9b0eeae79644cf3cf03a8"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_005.png",
+              "sha256": "4fb29959b6c7e5ee18e58a86efbfefe8ab70b405064fee84300616f600082673"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_006.png",
+              "sha256": "5517d42f758fb7889ad70e21114fd60b62cc50a0c92bc03db2d4cbdc2ac7f8ce"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_007.png",
+              "sha256": "ead4e239d375ff6c8d045b267de52b4d0e7679419539681a363556b25bcb1314"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_008.png",
+              "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.selection.ring": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/selection/ring.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/selection/ring/static.png",
+      "sha256": "27368960eec702af78a62a8b72d54089c9913ea64d87b9833d54520fee4640dd",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/selection/ring-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_000.png",
+              "sha256": "27368960eec702af78a62a8b72d54089c9913ea64d87b9833d54520fee4640dd"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_001.png",
+              "sha256": "dadfc85a29b83e342bec023351c40aae34a19dbd3495582cd31b9185d50e6c6d"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_002.png",
+              "sha256": "c7bddf03ecdd36cbb6b775be9cda4bd0a7ef8097913e4bf7d4646928712c3b24"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_003.png",
+              "sha256": "b89be3d814303a395ff266ad601c30341093e08810817fa93435be2fc900f43d"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_004.png",
+              "sha256": "f7121528529271a68808aa79b9a38f2bef9437570ea121e065cb76993a36952a"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_005.png",
+              "sha256": "3ce2cabe6da6a6c1be5f841d190b1442470067d4af08347b4873a588c5aebb57"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_006.png",
+              "sha256": "25bfb014e250f9cdfee52bf41b9002ccbfa6aee80be825d45ddd19cfd0088289"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_007.png",
+              "sha256": "bacb2bbed1d7df707a799552271a5c85b5e7eb43346b145d5d778f808438fcfd"
+            },
+            {
+              "source": "pack1/assets/effects/selection/ring/animations/variant-01/frame_008.png",
+              "sha256": "baf2d25ae7f9654fcc775c9b6e16e92c2e151dea557609cf34f9effda1dacacd"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.pairing.thread": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/pairing/thread.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pack1/assets/effects/pairing/thread/static.png",
+      "sha256": "dcf5f4db9300b86538da00be2d54379d02e0bed534e10267877444eafcd94076",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/pairing/thread-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_000.png",
+              "sha256": "dcf5f4db9300b86538da00be2d54379d02e0bed534e10267877444eafcd94076"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_001.png",
+              "sha256": "daee6410d7258293083db631efd7dfd5094a867fd5591f449776a3794abc4547"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_002.png",
+              "sha256": "92dfa9f50b7e7926a6e1482c5d3c528a6761442af42700b405c428683c45246f"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_003.png",
+              "sha256": "f1edf8c5ade172eafdcdf14e39b6233ebbe5f2b562bad461e539f94dc38559ed"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_004.png",
+              "sha256": "a3bc14431fc9c44f46bc8127db6206f47a6bfac96d0f70ea45425c6a54563d33"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_005.png",
+              "sha256": "b75d513060f35792a84a1259a95232dd75fb812c39cc1e8244cfc42e79944a43"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_006.png",
+              "sha256": "ee207ab6b9061d985cd57e9c338f94d25b9ac4c38183910499c1065e6fe8dc75"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_007.png",
+              "sha256": "7d88e4da7e5cb4edb8099c313638429c58aa572a7d2ac88bfa8135d67c19f7d8"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/thread/animations/variant-01/frame_008.png",
+              "sha256": "8a5567bacd593ebb762e16db52b09e095425452c9bc3786b8c82a278f35dab11"
+            }
+          ]
+        }
+      ]
+    },
+    "effects.pairing.ribbon": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/pairing/ribbon.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pack1/assets/effects/pairing/ribbon/static.png",
+      "sha256": "f0cfa3dfb18d93f1e5ae9cc9936aa4910f31481e436c03428286abb8efe83320",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/pairing/ribbon-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_000.png",
+              "sha256": "f0cfa3dfb18d93f1e5ae9cc9936aa4910f31481e436c03428286abb8efe83320"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_001.png",
+              "sha256": "700c93376d1e25fc50ebd73e57819486dce9a95bbf3a35ee04a3b941e4d79b7b"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_002.png",
+              "sha256": "34c78236ff03e45a6d2794a2ad8b3a9601a0b3eb7dcf0c3a1b820e9f18494d34"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_003.png",
+              "sha256": "6783604b241c4c58eb159499d6c2ef6e3b8e226090cd326a6981cabd5bb6ea19"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_004.png",
+              "sha256": "86f412b0b070092ae975354e48f1b234c29dcfeaaf6e4543e96c1f8f58fd46ae"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_005.png",
+              "sha256": "002f8b8e83fc01f5122e9145ee0750712dd18c2a2e0a6993363992a47bd62fab"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_006.png",
+              "sha256": "34d293edc4181a4eca71ef3b8c6a4e7bfcf610d2db191c286aa302f39c0b3e5b"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_007.png",
+              "sha256": "7fcfe6b97f054c1f7665d3a0f47621c4efd4e3e08a92948a869cc8cf36407c71"
+            },
+            {
+              "source": "pack1/assets/effects/pairing/ribbon/animations/variant-01/frame_008.png",
+              "sha256": "15f2587b6cd59535b07a4e20a112869fdc55f039d42444bbb38c8c0cd90c5a53"
+            }
+          ]
+        }
+      ]
+    },
+    "world.terrain.rocks.rock-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/terrain/rocks/rock-01.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "pack1/assets/world/terrain/rocks/rock-01/static.png",
+      "sha256": "94efde7ca4099b736898818da02557f094e46c7612943d6401ee5f784dca9c8d"
+    },
+    "world.terrain.rocks.rock-02": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/terrain/rocks/rock-02.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "pack1/assets/world/terrain/rocks/rock-02/static.png",
+      "sha256": "9883b3e9e84ea607e4556239713875a8186b1ef6480a09f131621e2ca127702f"
+    },
+    "world.terrain.rocks.rock-03": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/terrain/rocks/rock-03.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "pack1/assets/world/terrain/rocks/rock-03/static.png",
+      "sha256": "f18aa79f002059bdffc952c4cb18bc27512f111f278473ecdd475fce615c39bb"
+    },
+    "world.terrain.rocks.rock-04": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/terrain/rocks/rock-04.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "pack1/assets/world/terrain/rocks/rock-04/static.png",
+      "sha256": "e3de31f7f4fb8f36d11184d73b8224c7d5cca760c26d07d1506bd19a2dd494f4"
+    },
+    "world.terrain.pond.pond-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/terrain/pond/pond-01.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pack1/assets/world/terrain/pond/pond-01/static.png",
+      "sha256": "29b10c3086c12b12255e24c2b74b566d15690c7d22dd239c3f0911b7662de555",
+      "variants": [
+        {
+          "file": "assets/pixellab/world/terrain/pond/pond-01-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_000.png",
+              "sha256": "29b10c3086c12b12255e24c2b74b566d15690c7d22dd239c3f0911b7662de555"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_001.png",
+              "sha256": "f67461956ce75360c8c466b65197d57e57196592ba6104505d88db34e110cffe"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_002.png",
+              "sha256": "0d321974d8b394c43b3f8d404d30d26a6d551811319bdb5adecbc3139c359af5"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_003.png",
+              "sha256": "8f06f43ad98740aa57ea20949e9b1642be1e692e1b21c8b548c8a44ee9bb6b8e"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_004.png",
+              "sha256": "d9d1009e0b2b7e5146389c48b4f21f53674372291af38f461dd3ddc080d3aa90"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_005.png",
+              "sha256": "c9a0c81c36746be264f47704cf3c6d967a68f75bec48ec70472d47d64c2f1fb8"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_006.png",
+              "sha256": "d7674c0205ecbd2e42dca2ba6e3916a3a6b63ba75772817d7475f98369339f59"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_007.png",
+              "sha256": "54d61d14f9e979787376c1447b6e712f22f2857ea287ab73e86add0dbae61618"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-01/frame_008.png",
+              "sha256": "6a6dc692b9088b536107abc86ccfe499afb3d74739b0e391b05f5526c61be2e8"
+            }
+          ]
+        },
+        {
+          "file": "assets/pixellab/world/terrain/pond/pond-01-2.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_000.png",
+              "sha256": "29b10c3086c12b12255e24c2b74b566d15690c7d22dd239c3f0911b7662de555"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_001.png",
+              "sha256": "0ba7758be5c053f878c692cc8db676ebf83b8c439c6c41bec678d3b9a3183131"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_002.png",
+              "sha256": "898227079088aa3bbd9d7a5a76883c7e70a7dca7b63a6c8274a4d13799860bcc"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_003.png",
+              "sha256": "abd555a85a4efc55dd64a41ef98d2b9906db25413214bc5463c431afe7b1b1e1"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_004.png",
+              "sha256": "c9667094cbf5e8869a089166b45f613cccc9302c7677eb8d3dbfe2f09c617830"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_005.png",
+              "sha256": "1aec8afb1f917160fe5caa415c30f5c01ab9f6e53ab87806907b2caff0dfe1a9"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_006.png",
+              "sha256": "e90e010721fba4401d835631d8b59d9a0380148122bafe7faa4851db0d6d3d08"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_007.png",
+              "sha256": "5d698a6e9d399eb0006021a5fe4a25498eaa3b19450e3ee74bcbc5a1efd6c9ac"
+            },
+            {
+              "source": "pack1/assets/world/terrain/pond/pond-01/animations/variant-02/frame_008.png",
+              "sha256": "88e096f5175dfaeaea8ed76a286ea5504324d15ad1d2665316aa15c71eaad205"
+            }
+          ]
+        }
+      ]
+    },
+    "world.vegetation.flowers.flower-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/flowers/flower-01.png",
+      "size": [
+        16,
+        15
+      ],
+      "source": "pack1/assets/world/vegetation/flowers/flower-01/static.png",
+      "sha256": "85474cca99ee7d2331245ca9cbf6e14f7ae1768fcbb9b4d8626cc450f01d243a"
+    },
+    "world.vegetation.flowers.flower-02": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/flowers/flower-02.png",
+      "size": [
+        13,
+        14
+      ],
+      "source": "pack1/assets/world/vegetation/flowers/flower-02/static.png",
+      "sha256": "0cdc08d92c2e25b65bf1d1d17b02ff6ba7b990d6fcd54ee41e5967fb23c126e2"
+    },
+    "world.vegetation.flowers.flower-03": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/flowers/flower-03.png",
+      "size": [
+        20,
+        19
+      ],
+      "source": "pack1/assets/world/vegetation/flowers/flower-03/static.png",
+      "sha256": "4ee99eb4e310ec3bbf1f5aac35d1d9fb33143a691ba0753c117b83affbc0b6dc"
+    },
+    "world.vegetation.mushrooms.mushroom-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/mushrooms/mushroom-01.png",
+      "size": [
+        56,
+        52
+      ],
+      "source": "pack1/assets/world/vegetation/mushrooms/mushroom-01/static.png",
+      "sha256": "578f3d3a909bbd1a9201ffc3e85cf6e22e50f1dc264216cce297a7e1871d2ff6"
+    },
+    "world.vegetation.mushrooms.mushroom-02": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/mushrooms/mushroom-02.png",
+      "size": [
+        53,
+        52
+      ],
+      "source": "pack1/assets/world/vegetation/mushrooms/mushroom-02/static.png",
+      "sha256": "144aca76a860743b34f197a6e0608fd7283204787eead4573601c0f1cc3baf7c"
+    },
+    "world.vegetation.mushrooms.mushroom-03": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/mushrooms/mushroom-03.png",
+      "size": [
+        51,
+        52
+      ],
+      "source": "pack1/assets/world/vegetation/mushrooms/mushroom-03/static.png",
+      "sha256": "f8b40cd293b53b5d91ef4ae1e00393828bea752c531a1625c1cb67dedcc3d28b"
+    },
+    "world.vegetation.grass.grass-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/grass/grass-01.png",
+      "size": [
+        31,
+        30
+      ],
+      "source": "pack1/assets/world/vegetation/grass/grass-01/static.png",
+      "sha256": "68a9c6bbadb179581d92b2d1c6c5f9c4e993e65accaa5cee765a4e7fcc0ef30d"
+    },
+    "world.vegetation.grass.grass-02": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/grass/grass-02.png",
+      "size": [
+        33,
+        31
+      ],
+      "source": "pack1/assets/world/vegetation/grass/grass-02/static.png",
+      "sha256": "acc2e9fb4802181abd3b8ffd79a2f23816a06109ff99b9aaabfb1fdc0ffca4de"
+    },
+    "world.vegetation.grass.grass-03": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/grass/grass-03.png",
+      "size": [
+        26,
+        36
+      ],
+      "source": "pack1/assets/world/vegetation/grass/grass-03/static.png",
+      "sha256": "69754aa7a7e319248fceb6ab3a32e596776a68cb00fa7720905e0f3d15d84ca8"
+    },
+    "world.vegetation.grass.grass-04": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/grass/grass-04.png",
+      "size": [
+        25,
+        21
+      ],
+      "source": "pack1/assets/world/vegetation/grass/grass-04/static.png",
+      "sha256": "d319ac24aab3f66e9dba5c9d75bbd14905009d1de7e12ba0ae44ea945b1844e5"
+    },
+    "world.vegetation.bushes.bush-01": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/bushes/bush-01.png",
+      "size": [
+        115,
+        105
+      ],
+      "source": "pack1/assets/world/vegetation/bushes/bush-01/static.png",
+      "sha256": "5b0eae6c58e4532f062565a48182fb75b297182d54ef2d922298d4d61c9a9aae",
+      "variants": [
+        {
+          "file": "assets/pixellab/world/vegetation/bushes/bush-01-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_000.png",
+              "sha256": "5b0eae6c58e4532f062565a48182fb75b297182d54ef2d922298d4d61c9a9aae"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_001.png",
+              "sha256": "0beab1d058433c9821edee8fca65daea5213349585b17f47b6c7ef0741d3b123"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_002.png",
+              "sha256": "b6e2a3ed013795418c7190d33a1a8fbce97076b17af9d4adde3ffafe014fc873"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_003.png",
+              "sha256": "2c5db68c81024dc602d7e559d8d05198cf861142036b59eb34952270a2cc8ec9"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_004.png",
+              "sha256": "436b35ee87b83b877fff13477f2895ac826e51a118dc1fd0454d72b6ce73c84b"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_005.png",
+              "sha256": "0b2e207cb08263a4148b9af5af9039b05b1fd8e7b2db53a0bc8e3595d2377135"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_006.png",
+              "sha256": "1f3d4f329ec6fe32ae1ffa0e03fcdd01cac65317810ab8b036fc607d843026fa"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_007.png",
+              "sha256": "bbdc940b78e29ac4868903538baa230b873180c027556aa4cc8aee60b7972aa0"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-01/animations/variant-01/frame_008.png",
+              "sha256": "b91d26c5d0fe95490b1a56686a12b0504f5a5a5749da58e84409ff528d8e952b"
+            }
+          ]
+        }
+      ]
+    },
+    "world.vegetation.bushes.bush-02": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/vegetation/bushes/bush-02.png",
+      "size": [
+        106,
+        100
+      ],
+      "source": "pack1/assets/world/vegetation/bushes/bush-02/static.png",
+      "sha256": "7540b2cacacb6bc3ca79af6c0cfe4010460dc4e6e94759c6908d81bb9feb8d29",
+      "variants": [
+        {
+          "file": "assets/pixellab/world/vegetation/bushes/bush-02-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_000.png",
+              "sha256": "7540b2cacacb6bc3ca79af6c0cfe4010460dc4e6e94759c6908d81bb9feb8d29"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_001.png",
+              "sha256": "505cd7ef78af30466b448c6491334741ab2fe7cfd5d415a0dda6085ca8b83e56"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_002.png",
+              "sha256": "b82b662c66501b31f3215619cd6c4d6fd96872fd2bf50f33e263b1f417a19165"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_003.png",
+              "sha256": "2f8285575edf306d0b4c9d923a5c9196d930d4a42b73c9b7f8932d19667f96d4"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_004.png",
+              "sha256": "4cc181c6c3b29684e6d9cf4030f4cdf3d49c91f000bc497d6ccc7ccb13f73c14"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_005.png",
+              "sha256": "ad3728f1b9ebd0f8a2e8a12a57f0b48fc75fb3d550a646d54073b72c7d3e2715"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_006.png",
+              "sha256": "e2f67ab22cd25f990866aa8c846aa4a97a7234ccf7aa7e543ee425c742d723b7"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_007.png",
+              "sha256": "d31266d9f7970a99fbcc197b6a59cc1b221be9c35e9f16683d5c51e10f145ddc"
+            },
+            {
+              "source": "pack1/assets/world/vegetation/bushes/bush-02/animations/variant-01/frame_008.png",
+              "sha256": "00daed96d720128a30705b2bc593d4b56ecb55be07b68a1c280d224dc8a565eb"
+            }
+          ]
+        }
+      ]
+    },
+    "world.islands.candidates.island-plain": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/islands/candidates/island-plain.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pack1/assets/world/islands/candidates/island-plain/static.png",
+      "sha256": "136464931343cd59238fb0c6edaa98aa5d3058b936d3f2567109f6f8102fad7a",
+      "polygon": [
+        [
+          0.2,
+          0.19
+        ],
+        [
+          0.8,
+          0.19
+        ],
+        [
+          0.92,
+          0.31
+        ],
+        [
+          0.82,
+          0.42
+        ],
+        [
+          0.18,
+          0.42
+        ],
+        [
+          0.08,
+          0.31
+        ]
+      ],
+      "capacity": 5
+    },
+    "world.islands.candidates.island-pond": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/islands/candidates/island-pond.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pack1/assets/world/islands/candidates/island-pond/static.png",
+      "sha256": "c79aa594e5949e309460ba96d0dc9a8c45931cf83c1a60b78ba1fe6d8b7b1b62",
+      "variants": [
+        {
+          "file": "assets/pixellab/world/islands/candidates/island-pond-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_000.png",
+              "sha256": "c79aa594e5949e309460ba96d0dc9a8c45931cf83c1a60b78ba1fe6d8b7b1b62"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_001.png",
+              "sha256": "2b5785a136cb6d4eb3a77fd29b1afef31d2bca9eeb3fc3ec2b28441f1bd7a085"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_002.png",
+              "sha256": "3638c9a74e1f5a311dbf475c04ab181b63d5a7f0f10729ccbc0998cbf2f2713e"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_003.png",
+              "sha256": "12c752727beaa46574ab3fd40d8b9f9a20478ebd1a3e38ce9f0faec4a0a62bf7"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_004.png",
+              "sha256": "e93180bec695e5d4809d00dd00249b3f6c87c7728da16d7f09621989ab09d9b2"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_005.png",
+              "sha256": "38d987874679e313a1e1058a009645966f36aaa8cc08351ba05d58cb034ff1b7"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_006.png",
+              "sha256": "cb5596ab06a1d009f9659fbaacde521ffc6e8acafedf8f4c99a8b84de4d07690"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_007.png",
+              "sha256": "1d3a815cbeb90a4b98b703bd5776f6ae09427554ed8cc85b6473a317a428c6d6"
+            },
+            {
+              "source": "pack1/assets/world/islands/candidates/island-pond/animations/variant-01/frame_008.png",
+              "sha256": "5f51300ea11f64875711c89c1106349a9b39901a76fdbf2b6677f79fef673dfe"
+            }
+          ]
+        }
+      ]
+    },
+    "world.island.pond": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/pond.png",
+      "size": [
+        256,
+        256
+      ],
+      "source": "pond/assets/world/islands/candidates/pond/static.png",
+      "sha256": "1da0a57a284deb1c3ddd474c92dcbcf371d4908837a5cb0104d549efcca6dfcc",
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/world/pond-loop.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 105
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_000.png",
+              "sha256": "f5dfff8142f2940fa99bf8bfeea70bcdff15a84938bb90ed94d0062302d6fac8"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_001.png",
+              "sha256": "7399ed8dc23a56efc8d48608fe45e33f38a7d91a1d308a53554345537edf2357"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_002.png",
+              "sha256": "dee2bc96c45a6b5436492cec86df860cd86cda8a366327cec6339c73a9e9289f"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_003.png",
+              "sha256": "2775acc437c3a56a971e1cf27d7a590600facd54de04d71158c47b4013198e46"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_004.png",
+              "sha256": "b62469638f79bb5cc766d4894365ff504c21e74548498f01372a9718777a5169"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_005.png",
+              "sha256": "f7be0f79b716335198b3adfc3d0ef8c7f0d39e8ecf4a4a0dad607ead67a78753"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_006.png",
+              "sha256": "68f7713a01dac978d909654f9a07767409655192fa7cbc21b06cccd5792da431"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_007.png",
+              "sha256": "9dd3cbf6483e1b7f6037a3731c1f653e2eed364ae27cdaea05866328fb1815b2"
+            },
+            {
+              "source": "pond/assets/world/islands/candidates/pond/animation/frame_008.png",
+              "sha256": "1a20904a5fd219f06f25054ffa657a8f91a48d1a25802e7a10f7fb613d2caf55"
+            }
+          ]
+        }
+      }
+    },
+    "world.portal": {
+      "status": "candidate",
+      "file": "assets/pixellab/effects/unlock/halo-b.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "pack1/assets/effects/unlock/halo-b/static.png",
+      "sha256": "b39c08186a190cd0de2ef3fa1bda4e74fbf0d1bb6e642fb202f2cdb70c18aef8",
+      "variants": [
+        {
+          "file": "assets/pixellab/effects/unlock/halo-b-1.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_000.png",
+              "sha256": "b39c08186a190cd0de2ef3fa1bda4e74fbf0d1bb6e642fb202f2cdb70c18aef8"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_001.png",
+              "sha256": "e7fb5c15fe352559135e408d0adb24463cb516d2ce2931a70459b12b3cf0d711"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_002.png",
+              "sha256": "ac0d970f780b3a17cdae0b7de815aa7caee41d73a8a7975f80a40925eb9a9341"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_003.png",
+              "sha256": "1c2dbc33405049d6c654ea9d4a2c3556b6245be466117e4ef72d4902975ab66a"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_004.png",
+              "sha256": "646bc87e15146f13a6d96e6a227a6d8674ac4249ba4cebe98df29a432baa1be8"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_005.png",
+              "sha256": "0934ab493cde9c1f98613170cdbd610c2114522c6dea512ae83ec44c8d51af86"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_006.png",
+              "sha256": "cce22fbc4152a2241d44117fb835f1ab509f8212281cd9634de7eec841643f3a"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_007.png",
+              "sha256": "54dc59c44bca9490156e8f0150e1882c18ccbc7e6cab6efef1160bfeef2cee69"
+            },
+            {
+              "source": "pack1/assets/effects/unlock/halo-b/animations/variant-01/frame_008.png",
+              "sha256": "c4e9be18ee625e1f0baaf396295b0f8e321294d4fe82d2936a6118065075038d"
+            }
+          ]
+        }
+      ],
+      "foot": [
+        0.5,
+        0.9
+      ],
+      "opening": [
+        0.5,
+        0.46
+      ],
+      "animations": {
+        "opening": {
+          "file": "assets/pixellab/effects/success/burst-b-1.png",
+          "atlas": {
+            "frames": 3,
+            "columns": 3,
+            "rows": 3,
+            "duration": 90
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_000.png",
+              "sha256": "85d9caef61269763729c6021ce73ce8cd9ebbb025fe2eabff4c744d294fed399"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_001.png",
+              "sha256": "315a850f08c42fdf692bcca33dc0a3af567ebdaf02cf54b5c1bb13b8f9bde262"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_002.png",
+              "sha256": "3ae35e46c6e6942831a2593a0a363401edb843d6accdfb53cd2c04571ee2c912"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_003.png",
+              "sha256": "625f82c7282d45f7a5ff8f04dfc4789724bc805f8befe55eca3d58dba9dfeac4"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_004.png",
+              "sha256": "bd6a4b3012127db927407d22e84786a89710233be9e9b0eeae79644cf3cf03a8"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_005.png",
+              "sha256": "4fb29959b6c7e5ee18e58a86efbfefe8ab70b405064fee84300616f600082673"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_006.png",
+              "sha256": "5517d42f758fb7889ad70e21114fd60b62cc50a0c92bc03db2d4cbdc2ac7f8ce"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_007.png",
+              "sha256": "ead4e239d375ff6c8d045b267de52b4d0e7679419539681a363556b25bcb1314"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_008.png",
+              "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee"
+            }
+          ]
+        },
+        "active": {
+          "file": "assets/pixellab/effects/success/burst-b-1.png",
+          "atlas": {
+            "frames": 4,
+            "columns": 3,
+            "rows": 3,
+            "duration": 95
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_000.png",
+              "sha256": "85d9caef61269763729c6021ce73ce8cd9ebbb025fe2eabff4c744d294fed399"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_001.png",
+              "sha256": "315a850f08c42fdf692bcca33dc0a3af567ebdaf02cf54b5c1bb13b8f9bde262"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_002.png",
+              "sha256": "3ae35e46c6e6942831a2593a0a363401edb843d6accdfb53cd2c04571ee2c912"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_003.png",
+              "sha256": "625f82c7282d45f7a5ff8f04dfc4789724bc805f8befe55eca3d58dba9dfeac4"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_004.png",
+              "sha256": "bd6a4b3012127db927407d22e84786a89710233be9e9b0eeae79644cf3cf03a8"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_005.png",
+              "sha256": "4fb29959b6c7e5ee18e58a86efbfefe8ab70b405064fee84300616f600082673"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_006.png",
+              "sha256": "5517d42f758fb7889ad70e21114fd60b62cc50a0c92bc03db2d4cbdc2ac7f8ce"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_007.png",
+              "sha256": "ead4e239d375ff6c8d045b267de52b4d0e7679419539681a363556b25bcb1314"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_008.png",
+              "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee"
+            }
+          ]
+        },
+        "closing": {
+          "file": "assets/pixellab/effects/success/burst-b-1.png",
+          "atlas": {
+            "frames": 6,
+            "columns": 3,
+            "rows": 3,
+            "duration": 60,
+            "start": 3
+          },
+          "loop": true,
+          "sources": [
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_000.png",
+              "sha256": "85d9caef61269763729c6021ce73ce8cd9ebbb025fe2eabff4c744d294fed399"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_001.png",
+              "sha256": "315a850f08c42fdf692bcca33dc0a3af567ebdaf02cf54b5c1bb13b8f9bde262"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_002.png",
+              "sha256": "3ae35e46c6e6942831a2593a0a363401edb843d6accdfb53cd2c04571ee2c912"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_003.png",
+              "sha256": "625f82c7282d45f7a5ff8f04dfc4789724bc805f8befe55eca3d58dba9dfeac4"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_004.png",
+              "sha256": "bd6a4b3012127db927407d22e84786a89710233be9e9b0eeae79644cf3cf03a8"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_005.png",
+              "sha256": "4fb29959b6c7e5ee18e58a86efbfefe8ab70b405064fee84300616f600082673"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_006.png",
+              "sha256": "5517d42f758fb7889ad70e21114fd60b62cc50a0c92bc03db2d4cbdc2ac7f8ce"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_007.png",
+              "sha256": "ead4e239d375ff6c8d045b267de52b4d0e7679419539681a363556b25bcb1314"
+            },
+            {
+              "source": "pack1/assets/effects/success/burst-b/animations/variant-01/frame_008.png",
+              "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee"
+            }
+          ]
+        }
+      }
+    },
+    "terrain.tiles.grass": {
+      "status": "candidate",
+      "file": "assets/pixellab/terrain/grass.png",
+      "cell": [
+        64,
+        45
+      ],
+      "columns": 4,
+      "rows": 4,
+      "join": "reflect paired horizontal and vertical edges",
+      "source": "grass.png",
+      "sha256": "b3da96ff3db367ab037c502e83a343e59665cf5993f53643c6b04f588030994a"
+    },
+    "terrain.tiles.rock": {
+      "status": "candidate",
+      "file": "assets/pixellab/terrain/rock.png",
+      "cell": [
+        64,
+        45
+      ],
+      "columns": 4,
+      "rows": 4,
+      "join": "reflect paired horizontal and vertical edges",
+      "source": "rock.png",
+      "sha256": "24f1b100375782a04af48bbe4ba8d9e0f508806680da2a46c99dae7a365e58c8"
+    },
+    "world.island.small": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/island-small.png",
+      "size": [
+        392,
+        171
+      ],
+      "foot": [
+        0.5,
+        0.5263157894736842
+      ],
+      "capacity": 5,
+      "columns": 5,
+      "rows": 1,
+      "polygon": [
+        [
+          0.06377551020408163,
+          0.07602339181286549
+        ],
+        [
+          0.9362244897959183,
+          0.07602339181286549
+        ],
+        [
+          0.9362244897959183,
+          0.47368421052631576
+        ],
+        [
+          0.06377551020408163,
+          0.47368421052631576
+        ]
+      ]
+    },
+    "world.island.medium": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/island-medium.png",
+      "size": [
+        392,
+        219
+      ],
+      "foot": [
+        0.5,
+        0.6301369863013698
+      ],
+      "capacity": 10,
+      "columns": 5,
+      "rows": 2,
+      "polygon": [
+        [
+          0.06377551020408163,
+          0.0593607305936073
+        ],
+        [
+          0.9362244897959183,
+          0.0593607305936073
+        ],
+        [
+          0.9362244897959183,
+          0.589041095890411
+        ],
+        [
+          0.06377551020408163,
+          0.589041095890411
+        ]
+      ]
+    },
+    "world.island.large": {
+      "status": "candidate",
+      "file": "assets/pixellab/world/island-large.png",
+      "size": [
+        392,
+        315
+      ],
+      "foot": [
+        0.5,
+        0.7428571428571429
+      ],
+      "capacity": 20,
+      "columns": 5,
+      "rows": 4,
+      "polygon": [
+        [
+          0.06377551020408163,
+          0.04126984126984127
+        ],
+        [
+          0.9362244897959183,
+          0.04126984126984127
+        ],
+        [
+          0.9362244897959183,
+          0.7142857142857143
+        ],
+        [
+          0.06377551020408163,
+          0.7142857142857143
+        ]
+      ]
+    },
+    "ui.pixel.frame": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/frame.png",
+      "crop": [
+        14,
+        174,
+        242,
+        243
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f",
+      "slice": 28
+    },
+    "ui.pixel.panel": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/panel.png",
+      "crop": [
+        166,
+        15,
+        242,
+        88
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f",
+      "slice": 19
+    },
+    "ui.pixel.button": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/button.png",
+      "crop": [
+        136,
+        136,
+        242,
+        169
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f",
+      "slice": 12
+    },
+    "ui.pixel.progress": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/progress.png",
+      "crop": [
+        15,
+        136,
+        122,
+        169
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f",
+      "slice": 12
+    },
+    "ui.pixel.empty-progress": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/empty-progress.png",
+      "crop": [
+        14,
+        94,
+        242,
+        130
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f",
+      "slice": 15
+    },
+    "ui.pixel.confirm": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/confirm.png",
+      "crop": [
+        16,
+        56,
+        49,
+        89
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "ui.pixel.next": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/next.png",
+      "crop": [
+        56,
+        16,
+        89,
+        48
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "ui.pixel.star": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/star.png",
+      "crop": [
+        96,
+        16,
+        129,
+        48
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "ui.pixel.settings": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/settings.png",
+      "crop": [
+        56,
+        56,
+        89,
+        89
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "ui.pixel.magic": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/magic.png",
+      "crop": [
+        96,
+        56,
+        129,
+        89
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "ui.pixel.leaf": {
+      "status": "candidate",
+      "file": "assets/pixellab/ui/leaf.png",
+      "crop": [
+        16,
+        16,
+        49,
+        48
+      ],
+      "source": "ui.png",
+      "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    }
+  }
+}

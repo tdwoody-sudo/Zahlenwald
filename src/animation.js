@@ -21,12 +21,14 @@ export function animate(element, frames, options) {
 
 export function animateLumi(element, channel) {
   const descriptor = assets.get(element.dataset.asset);
-  const clip = descriptor?.animations?.[channel];
+  playVisualClip(element.querySelector(".sprite"), descriptor?.animations?.[channel]);
+}
+
+export function playVisualClip(sprite, clip) {
   if (!clip?.atlas) return;
-  const sprite = element.querySelector(".sprite");
   const { columns, rows, frames, duration, start = 0 } = clip.atlas;
   sprite.getAnimations().forEach(animation => animation.cancel());
-  sprite.style.backgroundImage = `url("${clip.file ?? descriptor.file}")`;
+  sprite.style.backgroundImage = `url("${clip.file}")`;
   atlasFrame(sprite, columns, rows, start);
   if (reduced()) return;
   const keyframes = Array.from({ length: frames }, (_, index) => {
@@ -50,7 +52,10 @@ export async function playDeparture(board) {
     if (clip?.atlas) {
       effect.style.backgroundImage = `url("${clip.file ?? definition.file}")`;
       effect.style.opacity = "1";
-      return playAtlas(effect, clip.atlas);
+      const opacity = state === "opening"
+        ? animate(effect, [{ opacity: 0 }, { opacity: 1 }], { duration: clip.atlas.frames * clip.atlas.duration })
+        : Promise.resolve();
+      return Promise.all([playAtlas(effect, clip.atlas), opacity]);
     }
     return animate(effect, frames, { duration, fill: "both", easing: "ease-in-out" });
   }

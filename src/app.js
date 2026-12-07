@@ -1,4 +1,5 @@
-import { assets, chapterAssets, releaseMode } from "./assets.js";
+import { playtestProfile, playtestScenes } from "./playtest-scenes.js";
+import { assets, chapterAssets, pixelLab, releaseMode } from "./assets.js";
 import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
@@ -14,13 +15,21 @@ const $ = id => document.getElementById(id);
 const sky = assets.get("world.sky");
 document.documentElement.style.setProperty("--forest-image", `url("${sky.file}")`);
 document.documentElement.dataset.worldMode = releaseMode ? "release" : "development";
+if (pixelLab) {
+  document.documentElement.dataset.assetPack = "pixellab";
+  $("dev-world").textContent = "PixelLab-Spieltest";
+  for (const key of ["frame","panel","button","confirm","next","star","settings","magic","progress"]) {
+    const ui = assets.get("ui.pixel." + key);
+    document.documentElement.style.setProperty("--pixel-" + key, `url("${ui.file}")`);
+  }
+}
 const board = $("board");
 const openNumberBook = numberBook($("book-dialog"), $("book"), $("close-book"));
-let data, active, selected, story, stopNarration, busy, feedback;
-const profile = () => data.profiles[active];
+let data, active, selected, story, stopNarration, busy, feedback, sample;
+const profile = () => sample ?? data.profiles[active];
 const character = () => characters.find(c => c.id === active);
 const learner = () => profile().learning;
-const persist = () => save(localStorage, data);
+const persist = () => { if (!sample) save(localStorage, data); };
 const task = () => learner().world.active;
 const stories = storyLibrary();
 
@@ -41,6 +50,7 @@ function speak() {
 function home() {
   stopVoice();
   active = null;
+  sample = null;
   story = null;
   $("forest").hidden = true;
   $("home").hidden = false;
@@ -63,6 +73,16 @@ function home() {
     }));
     $("characters").append(card);
   }
+}
+
+function openSample(scene) {
+  sample = playtestProfile(scene);
+  active = sample.id;
+  selected = feedback = story = null;
+  $("home").hidden = true;
+  $("forest").hidden = false;
+  updateVoiceButton();
+  render();
 }
 
 async function open(id) {
@@ -335,6 +355,7 @@ function onConfirm() {
 function onNext() {
   const current = task();
   feedback = selected = null;
+  if (sample) return home();
   if (current.result === "demonstrated") {
     learner().world.active = null;
     MissionSelector.next(learner(), Date.now(), current);
@@ -366,6 +387,8 @@ installDrag(board, (id, target, zone) => {
 $("menu").onclick = () => {
   if (busy) return;
   $("replay-arrival").hidden = Boolean(story) || !profile().story.seen.includes("arrival");
+  $("chapter-progress").hidden = !pixelLab || Boolean(sample);
+  $("chapter-progress").value = learner().world.completed.length;
   $("menu-dialog").showModal();
 };
 $("replay-arrival").onclick = async () => {
@@ -470,6 +493,11 @@ function demonstrate(current) {
 
 try {
   data = load(localStorage);
+  if (pixelLab && new URLSearchParams(location.search).get("spieltest") === "1") {
+    const scenes = $("playtest-scenes");
+    scenes.hidden = false;
+    scenes.querySelector("div").replaceChildren(...playtestScenes.map(scene => button(scene[0], () => openSample(scene))));
+  }
   home();
 } catch {
   $("error").textContent = "Der Spielstand konnte nicht gelesen werden.";
