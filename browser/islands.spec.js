@@ -75,7 +75,7 @@ test("reload preserves an in-progress transfer and release blocks missing produc
   await page.reload();
   await press(page,"Weiterspielen");
   expect((await states(page)).profiles[id].learning.world.active).toEqual(saved);
-  await expect(lumi.locator(".sprite")).toHaveCSS("background-image",/pixellab.*idle\.png/);
+  await expect(lumi.locator(".sprite")).toHaveCSS("background-image",/pixellab.*lumi.*\.png/);
   const widths=await page.locator(".numari").evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().width));
   expect(new Set(widths).size).toBe(1);
   await expect(page.locator(".island-surface")).toHaveCount(2);

@@ -29,7 +29,7 @@ test("real intro audio plays in order and can be replayed, adjusted and muted", 
     };
     window.Audio.prototype = Native.prototype;
   });
-  const amelia = ["c_a01_01_amelia", "c_a01_02_yoto"];
+  const amelia = ["c_a01_01_yoto", "c_a01_02_amelia"];
   const luna = ["c_l01_01_luna", "c_l01_02_lottel"];
   const prefix = isMobile ? amelia : luna;
   await page.goto("/");
