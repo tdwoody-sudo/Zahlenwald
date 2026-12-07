@@ -195,6 +195,7 @@ test("number book animation preserves the full source island arrangement", async
     const { x, y, width, height } = node.getBoundingClientRect();
     return [node.dataset.token, x, y, width, height];
   }));
+  await expect(tokens).toHaveCount(5);
   await page.evaluate(() => document.fonts.ready);
   const arrangement = await positions();
   const snapshots = await read(page);
