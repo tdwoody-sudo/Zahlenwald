@@ -604,7 +604,7 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
 #board [role="alert"] { margin: auto; overflow-wrap: anywhere; max-width: 95%; }
 
 .island-link { opacity: .7; height: 14px; }
-.scene-underlay { opacity: .53; pointer-events: none; }
+.scene-underlay { pointer-events: none; }
 .scene-underlay .task-actions { visibility: hidden; }
 .scene-underlay + .companion-dialogue {
   position: absolute;
@@ -612,3 +612,105 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
   z-index: 4;
   min-height: 0;
 }
+
+/* The drag layer keeps the real atlas, world size, and pointer-to-sprite offset. */
+.drag-proxy { translate: none; }
+.drag-source { visibility: hidden; }
+.numari[data-direction="left"] .sprite { transform: scaleX(-1) rotate(5deg); }
+.numari[data-direction="right"] .sprite { transform: rotate(5deg); }
+.numari[aria-pressed=true]:not(.paired) { outline: none; }
+.numari[aria-pressed=true] .sprite {
+  filter: drop-shadow(0 0 2px #fff3a7af) drop-shadow(0 0 5px #ffe58d75);
+}
+.zone.community-mark[data-zone="left"] .island-surface { border-bottom: 2px solid #e8bb5980; border-radius: 48%; }
+.zone.community-mark:is([data-zone="right"],[data-zone="wagon"]) .island-surface {
+  border-bottom: 2px dashed #7ed4f3a0;
+  border-radius: 48%;
+}
+[data-asset-pack="pixellab"] .zone .five-grid {
+  border-radius: 10% / 25%;
+  --grid-ink: #41391a73;
+}
+[data-asset-pack="pixellab"] .zone .hidden-part {
+  background: var(--asset-image) center / contain no-repeat;
+  image-rendering: pixelated;
+  top: 35%;
+  height: 39%;
+  width: 64%;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-asset-pack="pixellab"] .zone > .portal {
+  aspect-ratio: 4 / 3;
+  width: calc(2.4 * var(--unit));
+  background: none;
+  translate: -50% -86%;
+}
+.portal-frame {
+  position: absolute;
+  inset: 0;
+  background-image: var(--asset-image);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+[data-asset-pack="pixellab"] .portal-effect { inset: 23% 32% 18%; }
+.portal-particle { width: 4%; height: auto; aspect-ratio: 1; }
+[data-asset-pack="pixellab"] svg.pair-line { height: auto; overflow: visible; background: none; }
+[data-asset-pack="pixellab"] .zone .result-sparks {
+  top: 31%;
+  width: calc(2.6 * var(--unit));
+  z-index: 3;
+}
+.scene-underlay { opacity: 1; }
+.story-transcript { position: relative; font: 1rem system-ui; color: #482d16; }
+.story-transcript summary { cursor: pointer; color: #fff3cc; padding: 10px 6px; }
+.story-transcript[open] {
+  position: absolute;
+  z-index: 6;
+  bottom: 58px;
+  left: 50%;
+  translate: -50%;
+  width: min(90cqw, 510px);
+  max-height: 45cqh;
+  overflow: auto;
+  border: 13px solid transparent;
+  border-image: var(--pixel-frame) 28 fill stretch;
+  padding: .5rem;
+}
+.story-transcript[open] summary { color: #482d16; }
+.story-transcript p { margin: .45rem .25rem; }
+[data-asset-pack="pixellab"] #forest :is(.task-actions button, .comic-controls button, .equal),
+[data-asset-pack="pixellab"] :is(#menu-dialog button,#close-book,#playtest-scenes button),
+[data-asset-pack="pixellab"] #forest > nav button:not(#book, #menu, #help) {
+  border-image: var(--pixel-frame) 28 fill stretch;
+  border-width: 13px;
+  min-height: 48px;
+  text-align: center;
+}
+[data-asset-pack="pixellab"] #forest .task-actions :is(.magic, button[aria-label="Weiter"], button[aria-label="Antwort prüfen"]) {
+  border-image: none;
+  border: 0;
+}
+[data-asset-pack="pixellab"] .island-world.source-prototype {
+  display: grid;
+  grid-template-rows: minmax(0, 73%) minmax(0, 27%);
+  justify-items: center;
+  align-items: end;
+  overflow: hidden;
+  --island-width: min(45cqw, 58cqh, 410px);
+}
+[data-asset-pack="pixellab"] .source-prototype .zone[data-zone="left"] { align-self: center; }
+[data-asset-pack="pixellab"] .source-prototype .zone[data-zone="wagon"] {
+  width: min(72cqw, 88cqh, calc(var(--island-width) * 1.65));
+  align-self: start;
+}
+[data-asset-pack="pixellab"] .source-prototype .zone[data-zone="wagon"] .herd { top: 25%; }
+[data-asset-pack="pixellab"] .zone :is(.herd.five, .five-grid) {
+  top: 35%;
+  width: calc(4.55 * var(--unit));
+  height: calc(1.65 * var(--unit));
+}
+[data-asset-pack="pixellab"] .zone .herd.five { grid-auto-rows: calc(.825 * var(--unit)); }
+[data-asset-pack="pixellab"] .numari:is(.counted,.hinted)::after { display: none; }
+[data-asset-pack="pixellab"] .numari:is(.counted,.hinted) .sprite { filter: drop-shadow(0 0 4px #fff3a7af); }
+[data-asset-pack="pixellab"] dialog::backdrop { background: transparent; }

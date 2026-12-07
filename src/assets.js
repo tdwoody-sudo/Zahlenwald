@@ -29,9 +29,17 @@ const organic = {
   size: [233, 173], capacity: 10, foot: [.5, .47],
   polygon: [[.15,.20],[.85,.20],[.90,.38],[.78,.53],[.22,.53],[.10,.38]]
 };
+const portal = {
+  ...candidate.assets["world.portal"],
+  file: "assets/sources/lichttor_steinkreis/lichttor_atlas.png",
+  frame: { columns: 3, rows: 2, frames: 6, duration: 85 },
+  foot: [.5, 365 / 384],
+  opening: [.5, .47]
+};
+
 export const assets = createLibrary({
   ...development,
-  assets: { ...development.assets, ...candidate.assets, [organicId]: organic, ...production.assets }
+  assets: { ...development.assets, ...candidate.assets, [organicId]: organic, "world.portal": portal, ...production.assets }
 }, !releaseMode);
 export const islandIds = ["world.island.small", "world.island.medium", "world.island.large"];
 export const chapterAssets = ["world.sky", organicId, "character.lumi.gold", "character.lumi.blue", "world.portal"];

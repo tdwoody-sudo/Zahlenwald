@@ -49,7 +49,7 @@ export function numberBook(dialog, dock, close) {
   return introduction => void toggle(true, introduction);
 }
 
-export function storyBook({ image, caption, restart, next }) {
+export function storyBook({ image, caption, transcript, next }) {
   const book = document.createElement("section");
   book.className = "comic";
   if (image) {
@@ -68,10 +68,23 @@ export function storyBook({ image, caption, restart, next }) {
     book.classList.add("companion-dialogue");
     book.append(caption);
   }
-  if (restart && next) {
+  if (next) {
     const controls = document.createElement("div");
     controls.className = "comic-controls";
-    controls.append(button("Neustart", restart), button("Weiter", next));
+    if (transcript) {
+      const details = document.createElement("details");
+      details.className = "story-transcript";
+      const summary = document.createElement("summary");
+      summary.textContent = "Ganzen Text lesen";
+      details.append(summary);
+      for (const [speaker, text] of transcript) {
+        const line = document.createElement("p");
+        line.textContent = speaker ? `${speaker}: ${text}` : text;
+        details.append(line);
+      }
+      controls.append(details);
+    }
+    controls.append(button("Weiter", next));
     book.append(controls);
   }
   return book;

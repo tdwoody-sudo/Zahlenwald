@@ -205,3 +205,25 @@ test("P02 independent evidence in the available scope shortens known practice an
   assert.deepEqual(known.world.seen, ["intro", "arrival", "I01"]);
   assert.notStrictEqual(fresh.evidence["K-A01"][5].independent, known.evidence["K-A01"][5].independent);
 });
+
+test("addition states expose exactly the actual source and handle zero explicitly", () => {
+  for (const [family,a,b] of [["add-meadow",6,0], ["add-meadow",1,1], ["add-five",4,2]]) {
+    const task = makeTask(family, [a,b]);
+    assert.equal(count(task.draft,"left"),a);
+    assert.equal(count(task.draft,"wagon"),b);
+    if (!b) {
+      assert.match(prompt(task), /keine weiteren Lumis/);
+      assert.equal(canConfirm(task), true);
+      assert.equal(confirmAction(task), "continue");
+      assert.equal(expected(task), a);
+    } else {
+      assert.doesNotMatch(prompt(task), /\b1 Lumis\b/);
+      assert.equal(canConfirm(task), false);
+    }
+  }
+  const join = makeTask("rescue-join", [4,6]);
+  assert.equal(count(join.draft,"left"),4);
+  assert.equal(count(join.draft,"right"),6);
+  assert.equal(count(join.draft,"goal"),0);
+  assert.equal(canConfirm(join),false);
+});

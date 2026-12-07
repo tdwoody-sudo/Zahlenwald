@@ -1,4 +1,4 @@
-import { animateLumi, playVisualClip } from "./animation.js";
+import { animateLumi, atlasFrame, moveLumi, playVisualClip } from "./animation.js";
 import { applyAsset, assets, islandForCapacity, loadSceneAssets } from "./assets.js";
 import { action, canConfirm, equationChoices, movementZones, travelCount } from "./board-state.js";
 import { expected } from "./families.js";
@@ -26,16 +26,11 @@ function piece(token, task, paired, selected, actionable) {
   node.classList.toggle("dropping", task.draft.dropped === token.id);
   node.dataset.token = token.id;
   node.dataset.community = token.community;
-  node.classList.toggle("marked", ["pair", "swap"].includes(task.layout) || ["compare", "join", "add", "round-trip"].includes(task.kind));
+
   node.classList.toggle("paired", paired);
   node.classList.toggle("celebrate", task.result === "correct");
   node.setAttribute("aria-pressed", String(selected || paired || traveler));
   if (!actionable) node.tabIndex = -1;
-  if ((traveler || paired || selected) && assets.get("effects.selection.ring")) {
-    const ring = make("span", { class: "selection-ring", "aria-hidden": "true" });
-    node.append(ring);
-    playVisualClip(ring, assets.get("effects.selection.ring").variants[0]);
-  }
   node.append(make("span", { class: "sprite", "aria-hidden": "true" }));
   animateLumi(node, task.result === "correct" ? "joy" : node.classList.contains("dropping") ? "drop" : selected ? "wave" : "idle");
   return node;
@@ -76,26 +71,54 @@ function portal(task, onConfirm) {
   const gate = button("", onConfirm, "Lichttor");
   gate.className = "portal";
   gate.dataset.state = canConfirm(task) && travelCount(task) > 0 ? "ready" : "idle";
-  applyAsset(gate, "world.portal");
-  gate.append(make("span", { class: "portal-effect", "aria-hidden": "true" }));
+  const portal = applyAsset(gate, "world.portal");
+  const frame = make("span", { class: "portal-frame", "aria-hidden": "true" });
+  atlasFrame(frame, portal.frame.columns, portal.frame.rows, 0);
+  gate.append(frame, make("span", { class: "portal-effect", "aria-hidden": "true" }));
   gate.disabled = task.draft.phase !== "travel" || Boolean(task.result);
   return gate;
 }
 
+const svgNS = "http://www.w3.org/2000/svg";
+function svg(tag, attributes) {
+  const node = document.createElementNS(svgNS, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+
+function magicBand(board, from, to, unit, key, extra = "") {
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const length = Math.hypot(dx, dy);
+  if (length < 1) return;
+  const width = Math.max(5, unit * .24);
+  const texture = assets.get("effects.pairing.ribbon");
+  const tile = width * texture.size[0] / texture.size[1];
+  const id = "band-" + key;
+  const layer = svg("svg", { class: "pair-line " + extra, width: length, height: width * 4,
+    "aria-hidden": "true" });
+  Object.assign(layer.style, { left: from.x + "px", top: from.y - width * 2 + "px",
+    transformOrigin: "0 50%", transform: `rotate(${Math.atan2(dy, dx)}rad)` });
+  const definitions = svg("defs", {});
+  const pattern = svg("pattern", { id, width: tile, height: width, patternUnits: "userSpaceOnUse" });
+  pattern.append(svg("image", { href: texture.file, width: tile, height: width }));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pattern.append(svg("animateTransform", { attributeName:"patternTransform", type:"translate",
+      from:"0 0", to:`${tile} 0`, dur:"1.3s", repeatCount:"indefinite" }));
+  }
+  definitions.append(pattern);
+  layer.append(definitions, svg("path", { d: `M0 ${width*2} Q${length/2} 0 ${length} ${width*2}`,
+    fill:"none", stroke:`url(#${id})`, "stroke-width":width }));
+  board.append(layer);
+}
+
 function connections(board, pairs) {
   const rect = board.getBoundingClientRect();
-  for (const pair of pairs) {
+  const foot = assets.get("character.lumi.gold").foot;
+  for (const [key, pair] of pairs.entries()) {
     const [a, b] = pair.map(id => board.querySelector(`[data-token="${id}"]`)?.getBoundingClientRect());
     if (!a || !b) continue;
-    const footY = assets.get("character.lumi.gold").foot[1];
-    const x = a.left + a.width / 2, y = a.top + a.height * footY;
-    const dx = b.left + b.width / 2 - x, dy = b.top + b.height * footY - y;
-    const line = make("span", { class: "pair-line", "aria-hidden": "true" });
-    Object.assign(line.style, { left: x - rect.left + "px", top: y - rect.top + "px",
-      width: Math.hypot(dx, dy) + "px", transform: `rotate(${Math.atan2(dy, dx)}rad)` });
-    board.append(line);
-    const band = Math.hypot(dx, dy) > 160 ? "ribbon" : "thread";
-    playVisualClip(line, assets.get("effects.pairing." + band)?.variants[0]);
+    const anchor = box => ({ x: box.x + box.width * foot[0] - rect.x, y: box.y + box.height * foot[1] - rect.y });
+    magicBand(board, anchor(a), anchor(b), a.width, "pair-" + key);
   }
 }
 
@@ -109,7 +132,8 @@ function scenePlan(task) {
 
 export async function prepareBoard(task) {
   const plan = scenePlan(task);
-  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.burst-a", "effects.selection.ring"];
+  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.burst-a"];
+  if (task.kind === "part") ids.push("world.vegetation.bushes.bush-01");
   if (task.layout === "travel") ids.push("world.portal");
   if (task.layout === "pair" || task.kind === "join") ids.push("effects.pairing.thread", "effects.pairing.ribbon");
   await loadSceneAssets(ids);
@@ -122,6 +146,9 @@ export function renderBoard(board, task, controls, selected) {
   const { visible, islandId } = plan;
   const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
+  if (visible.length === 2 && ["add", "five-add"].includes(task.kind) && new URLSearchParams(location.search).get("quellinsel") === "1") {
+    field.classList.add("source-prototype");
+  }
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
   const choosing = !task.result && ["compare", "select", "split-choice"].includes(task.kind) && d.phase === "answer" && task.mechanic !== "pair-number";
@@ -129,6 +156,7 @@ export function renderBoard(board, task, controls, selected) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
     const island = applyAsset(zone, islandId);
     zone.dataset.capacity = island.capacity;
+    if (visible.length > 1) zone.classList.add("community-mark");
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
     if (group === "left" && plan.portal) zone.append(portal(task, onConfirm));
@@ -147,6 +175,7 @@ export function renderBoard(board, task, controls, selected) {
     }
     if (group === "right" && task.kind === "part" && !task.result) {
       const cover = make("span", { class: "hidden-part", role: "img", "aria-label": "Verdeckte Teilmenge" });
+      applyAsset(cover, "world.vegetation.bushes.bush-01");
       cover.textContent = "?";
       zone.append(cover);
       field.append(zone);
@@ -183,8 +212,11 @@ export function renderBoard(board, task, controls, selected) {
     const burst = assets.get("effects.success.burst-a");
     if (task.result === "correct" && burst) {
       const spark = make("span", { class: "result-sparks", "aria-hidden": "true" });
-      scene.append(spark);
-      playVisualClip(spark, { ...burst.variants[0], loop: false });
+      const target = task.kind === "join" ? "goal" : ["split", "build-missing"].includes(task.kind) ? "right" :
+        task.mechanic === "compare" && expected(task) < 0 ? "right" : "left";
+      const affected = field.querySelector(`[data-zone="${target}"]`) ?? field.querySelector(".zone");
+      affected.append(spark);
+      void playVisualClip(spark, { ...burst.variants[0], loop: false }).then(() => spark.remove());
     }
     actions.append(button("Weiter", onNext));
   } else if (d.phase === "move" || d.phase === "pair" || (d.phase === "travel" && travelCount(task) === 0)) {
@@ -222,14 +254,9 @@ export function renderBoard(board, task, controls, selected) {
       const area = board.getBoundingClientRect();
       const from = source.getBoundingClientRect();
       const to = goal.getBoundingClientRect();
-      const dx = to.x + to.width / 2 - from.x - from.width / 2;
-      const dy = to.y + to.height * .45 - from.y - from.height * .45;
-      const ribbon = make("span", { class: "pair-line island-link", "aria-hidden": "true" });
-      Object.assign(ribbon.style, { left: from.x + from.width / 2 - area.x + "px",
-        top: from.y + from.height * .45 - area.y + "px", width: Math.hypot(dx, dy) + "px",
-        transform: `rotate(${Math.atan2(dy, dx)}rad)` });
-      board.append(ribbon);
-      playVisualClip(ribbon, assets.get("effects.pairing.ribbon").variants[0]);
+      const anchor = box => ({ x: box.x + box.width / 2 - area.x, y: box.y + box.height * .45 - area.y });
+      const lumi = source.querySelector(".numari").getBoundingClientRect();
+      magicBand(board, anchor(from), anchor(to), lumi.width, "goal", "island-link");
     }
   }
 }
@@ -240,7 +267,10 @@ export function installDrag(board, move) {
   board.addEventListener("pointerdown", event => {
     const token = event.target.closest("[data-token]");
     if (!token || token.tabIndex < 0 || event.button !== 0) return;
-    drag = { token, pointer: event.pointerId, x: event.clientX, y: event.clientY };
+    if (drag) return;
+    const rect = token.getBoundingClientRect();
+    drag = { token, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+      offsetX: event.clientX - rect.x, offsetY: event.clientY - rect.y, lastX: event.clientX };
   });
   const cleanup = () => {
     drag?.proxy?.remove();
@@ -254,13 +284,19 @@ export function installDrag(board, move) {
       drag.proxy = drag.token.cloneNode(true);
       drag.proxy.classList.add("drag-proxy", "flying");
       drag.proxy.setAttribute("aria-hidden", "true");
-      Object.assign(drag.proxy.style, { width: rect.width + "px", height: rect.width + "px" });
+      Object.assign(drag.proxy.style, { width: rect.width + "px", height: rect.height + "px" });
       drag.proxy.style.setProperty("--unit", rect.width + "px");
       document.body.append(drag.proxy);
-      animateLumi(drag.proxy, "fly");
+      animateLumi(drag.proxy, "fly", event.clientX - drag.x);
       drag.token.classList.add("drag-source");
     }
-    if (drag.proxy) Object.assign(drag.proxy.style, { left: event.clientX + "px", top: event.clientY + "px" });
+    if (drag.proxy) {
+      Object.assign(drag.proxy.style, { left: event.clientX - drag.offsetX + "px", top: event.clientY - drag.offsetY + "px" });
+      if (Math.abs(event.clientX - drag.lastX) > 2) {
+        drag.proxy.dataset.direction = event.clientX < drag.lastX ? "left" : "right";
+      }
+      drag.lastX = event.clientX;
+    }
   });
   window.addEventListener("pointerup", event => {
     if (drag?.pointer !== event.pointerId) return;
@@ -269,7 +305,11 @@ export function installDrag(board, move) {
       const target = destination?.closest("[data-token]")?.dataset.token;
       const zone = destination?.closest(".portal") ? "travel" : destination?.closest("[data-zone]")?.dataset.zone;
       handled = true;
-      move(drag.token.dataset.token, target, zone);
+      const box = drag.proxy.getBoundingClientRect();
+      if (!move(drag.token.dataset.token, target, zone, box)) {
+        const original = drag.token.getBoundingClientRect();
+        void moveLumi(drag.token, box.x - original.x, box.y - original.y);
+      }
       setTimeout(() => { handled = false; }, 0);
     }
     cleanup();

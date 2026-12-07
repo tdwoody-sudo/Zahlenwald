@@ -19,30 +19,52 @@ export function animate(element, frames, options) {
     .finished.catch(() => {});
 }
 
-export function animateLumi(element, channel) {
+export function animateLumi(element, channel, direction = 0) {
   const descriptor = assets.get(element.dataset.asset);
-  playVisualClip(element.querySelector(".sprite"), descriptor?.animations?.[channel]);
+  const sprite = element.querySelector(".sprite");
+  element.dataset.animation = channel;
+  if (channel === "fly" && direction) element.dataset.direction = direction < 0 ? "left" : "right";
+  else delete element.dataset.direction;
+  const playback = playVisualClip(sprite, descriptor?.animations?.[channel]);
+  if (["wave", "drop", "joy"].includes(channel)) {
+    void playback.then(finished => {
+      if (finished && element.isConnected && element.dataset.animation === channel) animateLumi(element, "idle");
+    });
+  }
+  return playback;
 }
 
 export function playVisualClip(sprite, clip) {
-  if (!clip?.atlas) return;
+  if (!clip?.atlas) return Promise.resolve(true);
   const { columns, rows, frames, duration, start = 0 } = clip.atlas;
   sprite.getAnimations().forEach(animation => animation.cancel());
   sprite.style.backgroundImage = `url("${clip.file}")`;
   atlasFrame(sprite, columns, rows, start);
-  if (reduced()) return;
+  if (reduced()) return Promise.resolve(true);
   const keyframes = Array.from({ length: frames }, (_, index) => {
     atlasFrame(sprite, columns, rows, start + index);
     return { backgroundPosition: sprite.style.backgroundPosition, easing: "steps(1,end)" };
   });
-  sprite.animate([...keyframes, keyframes.at(-1)], {
-    duration: frames * duration, iterations: clip.loop ? Infinity : 1, fill: "both"
+  atlasFrame(sprite, columns, rows, start);
+  const animation = sprite.animate([...keyframes, keyframes.at(-1)], {
+    duration: frames * duration, iterations: clip.loop ? Infinity : 1, fill: "none"
   });
+  return animation.finished.then(() => true, () => false);
+}
+
+export async function moveLumi(node, dx, dy) {
+  if (Math.hypot(dx, dy) >= 2 && !reduced()) {
+    animateLumi(node, "fly", -dx);
+    await animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
+      { duration: 240, easing: "ease-out" });
+  }
+  if (node.isConnected) animateLumi(node, "drop");
 }
 
 export async function playDeparture(board) {
   const gate = board.querySelector(".portal");
   const effect = gate.querySelector(".portal-effect");
+  const frame = gate.querySelector(".portal-frame");
   const travelers = [...board.querySelectorAll("[data-traveler]")];
   const gateBox = gate.getBoundingClientRect();
   const definition = assets.get("world.portal");
@@ -59,7 +81,10 @@ export async function playDeparture(board) {
     }
     return animate(effect, frames, { duration, fill: "both", easing: "ease-in-out" });
   }
-  await phase("opening", [{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }], 600);
+  await Promise.all([
+    phase("opening", [{ opacity: 0 }, { opacity: 1 }], 600),
+    playAtlas(frame, definition.frame)
+  ]);
   gate.getAnimations({ subtree: true }).filter(animation => animation.playState === "finished").forEach(animation => animation.cancel());
   gate.dataset.state = "active";
   const active = definition.animations?.active;
@@ -84,7 +109,7 @@ export async function playDeparture(board) {
     const x = gateBox.left + gateBox.width * openingX - rect.left - rect.width / 2;
     const y = gateBox.top + gateBox.height * openingY - rect.top - rect.height / 2;
     piece.classList.add("flying");
-    animateLumi(piece, "fly");
+    animateLumi(piece, "fly", x);
     await animate(piece, [
       { transform: "translate(0,0)" },
       { transform: `translate(${x}px,${y}px)` }
@@ -99,7 +124,10 @@ export async function playDeparture(board) {
   }));
   clearInterval(loop);
   particles.forEach(mote => mote.remove());
-  await phase("closing", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], 420);
+  await Promise.all([
+    phase("closing", [{ opacity: 1 }, { opacity: 0 }], 420),
+    playAtlas(frame, { ...definition.frame, reverse: true })
+  ]);
   effect.style.opacity = "";
   effect.style.backgroundImage = "";
   gate.dataset.state = "idle";

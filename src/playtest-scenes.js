@@ -10,6 +10,8 @@ export const playtestScenes = [
   ["Portalreise", "travel-remaining", [8, 3]]
 ];
 
+export const sourceIslandPrototype = ["Quellinsel-Prototyp", "add-meadow", [6, 3]];
+
 export function playtestProfile([, familyId, params]) {
   const family = TaskFamilyRegistry.all[familyId];
   const learning = LearnerProfile.create("luna", "Luna");

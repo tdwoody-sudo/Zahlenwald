@@ -1,4 +1,4 @@
-import { playtestProfile, playtestScenes } from "./playtest-scenes.js";
+import { playtestProfile, playtestScenes, sourceIslandPrototype } from "./playtest-scenes.js";
 import { assets, chapterAssets, pixelLab, releaseMode } from "./assets.js";
 import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
@@ -6,7 +6,7 @@ import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector, TaskFamilyRegistry } from "./reference/learning-engine.js";
 import { action, canConfirm, confirmAction, count, initial, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
 import { button, installDrag, moveToken, prepareBoard, renderBoard } from "./numari.js";
-import { animate, playDeparture } from "./animation.js";
+import { moveLumi, playDeparture } from "./animation.js";
 import { playGameSound, storyLibrary } from "./story-scenes.js";
 import { narrateComic } from "./reference/comic-audio.js";
 import "./reference/sound.js";
@@ -154,7 +154,7 @@ function renderStory() {
   caption.className = "caption";
   const book = storyBook({
     image: scene.image, caption,
-    restart: () => showStory(library, type, 0),
+    transcript: scene.dialogue,
     next: () => showStory(library, type, index + 1)
   });
   const sceneUnderlay = !scene.image && board.querySelector(".game-scene");
@@ -243,15 +243,16 @@ function showSceneError(current, error) {
   notice.className = "caption";
   notice.setAttribute("role", "alert");
   notice.textContent = current.id + " · " + error.message;
-  board.replaceChildren(notice, button("Erneut versuchen", () => void (sample ? openSample(playtestScenes.find(scene => scene[1] === current.family)) : continueChapter())));
+  board.replaceChildren(notice, button("Erneut versuchen", () => void (sample ? openSample([...playtestScenes, sourceIslandPrototype].find(scene => scene[1] === current.family)) : continueChapter())));
 }
 
-function render(animateMovement = false) {
+function render(animateMovement = false, release = null) {
   const current = task();
   $("help").hidden = Boolean(current.result);
   const before = new Map(animateMovement ? [...board.querySelectorAll("[data-token]")].map(node =>
     [node.dataset.token, node.getBoundingClientRect()]
   ) : []);
+  if (release) before.set(release.id, release.rect);
   const focus = document.activeElement?.dataset.token;
   $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
     current.result === "correct" ? solution(current) : feedback || prompt(current);
@@ -267,10 +268,7 @@ function render(animateMovement = false) {
       if (!start) continue;
       const end = node.getBoundingClientRect();
       const dx = start.x - end.x, dy = start.y - end.y;
-      if (Math.hypot(dx, dy) < 2) continue;
-      node.classList.add("walking");
-      void animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
-        { duration: 220, easing: "ease-out" }).finally(() => node.classList.remove("walking"));
+      if (Math.hypot(dx, dy) >= 2 || current.draft.dropped === node.dataset.token) void moveLumi(node, dx, dy);
     }
   }
   if (focus) board.querySelector(`[data-token="${focus}"]`)?.focus({ preventScroll: true });
@@ -330,10 +328,10 @@ function onToken(id) {
   render();
 }
 
-function changed() {
+function changed(release = null) {
   selected = feedback = null;
   persist();
-  render(true);
+  render(true, release);
 }
 
 function onZone(zone) {
@@ -432,8 +430,10 @@ function showBook() {
   openNumberBook();
 }
 
-installDrag(board, (id, target, zone) => {
-  if (!busy && moveToken(task(), id, target, zone)) changed();
+installDrag(board, (id, target, zone, rect) => {
+  if (busy || !moveToken(task(), id, target, zone)) return false;
+  changed({ id, rect });
+  return true;
 });
 $("menu").onclick = () => {
   if (busy) return;
@@ -562,7 +562,9 @@ try {
   if (pixelLab && new URLSearchParams(location.search).get("spieltest") === "1") {
     const scenes = $("playtest-scenes");
     scenes.hidden = false;
-    scenes.querySelector("div").replaceChildren(...playtestScenes.map(scene => button(scene[0], () => openSample(scene))));
+    const choices = new URLSearchParams(location.search).get("quellinsel") === "1"
+      ? [...playtestScenes, sourceIslandPrototype] : playtestScenes;
+    scenes.querySelector("div").replaceChildren(...choices.map(scene => button(scene[0], () => openSample(scene))));
   }
   home();
 } catch {
