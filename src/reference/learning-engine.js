@@ -149,10 +149,17 @@ const AttemptEvaluator = (() => {
 
 const MissionSelector = (() => {
   const familyById = TaskFamilyRegistry.all;
+  function numberLimit(profile) {
+    const { grade, maxNumber } = profile.settings;
+    const entry = profile.evidence["K-A01"]?.[5];
+    const independent = ["selbstständig", "gefestigt"].includes(entry?.status);
+    return grade === 1 && !independent ? Math.min(5, maxNumber) : maxNumber;
+  }
   function pick(family, profile, purpose, avoid, now) {
     const review = purpose === "review" || purpose === "prerequisite";
-    const { world, settings } = profile;
-    const options = TaskFamilyRegistry.candidates(family, settings.maxNumber);
+    const { world } = profile;
+    const maximum = numberLimit(profile);
+    const options = TaskFamilyRegistry.candidates(family, maximum);
     if (!options.length) return null;
     const sequence = ++world.sequence;
     const preferred = !review && !world.counts[family.id] && !avoid &&
@@ -160,20 +167,21 @@ const MissionSelector = (() => {
     const hash = [...profile.id + family.id].reduce((value, char) =>
       (Math.imul(value, 31) + char.charCodeAt(0)) >>> 0, sequence);
     const rotated = options.slice(hash % options.length).concat(options.slice(0, hash % options.length));
-    const entry = profile.evidence[family.skill]?.[Math.min(family.scope, settings.maxNumber)];
+    const entry = profile.evidence[family.skill]?.[Math.min(family.scope, maximum)];
     const useful = rotated.filter(params => "I:" + family.id + ":" + params.join("-") !== avoid &&
       (!review || !entry?.independent[family.id] || entry.independent[family.id].day < AttemptEvaluator.day(now)));
-    const task = TaskFamilyRegistry.create(family, preferred || useful[0] || rotated[0], settings.maxNumber, sequence, review);
+    const task = TaskFamilyRegistry.create(family, preferred || useful[0] || rotated[0], maximum, sequence, review);
     task.purpose = purpose;
     return task;
   }
   function next(profile, now = Date.now(), avoid) {
     const { world, settings } = profile;
+    const maximum = numberLimit(profile);
     if (world.active) return world.active;
     const mission = chapterMissions[world.mission];
     const opened = new Set(chapterMissions.slice(0, world.mission + 1).flatMap(item => item.families));
-    const withinRange = family => TaskFamilyRegistry.candidates(family, settings.maxNumber).length > 0;
-    const evidenceFor = family => profile.evidence[family.skill]?.[Math.min(family.scope, settings.maxNumber)];
+    const withinRange = family => TaskFamilyRegistry.candidates(family, maximum).length > 0;
+    const evidenceFor = family => profile.evidence[family.skill]?.[Math.min(family.scope, maximum)];
     const available = [...opened].map(id => familyById[id]).filter(withinRange);
     const mastered = family => ["selbstständig", "gefestigt"].includes(evidenceFor(family)?.status);
     const reviewWindow = !mission || world.seen.includes(mission.id) || world.completed.length > 0;
@@ -194,7 +202,7 @@ const MissionSelector = (() => {
     }
     if (avoid) {
       const current = familyById[avoid.family];
-      const hasAlternative = TaskFamilyRegistry.candidates(current, settings.maxNumber).some(params =>
+      const hasAlternative = TaskFamilyRegistry.candidates(current, maximum).some(params =>
         "I:" + current.id + ":" + params.join("-") !== avoid.id);
       const alternative = hasAlternative ? current :
         (mission?.families ?? []).map(id => familyById[id]).find(family => family !== current && withinRange(family));

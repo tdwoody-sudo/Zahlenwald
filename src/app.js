@@ -1,3 +1,4 @@
+import { assets, chapterAssets, releaseMode } from "./assets.js";
 import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
@@ -10,10 +11,9 @@ import { narrateComic } from "./reference/comic-audio.js";
 import "./reference/sound.js";
 
 const $ = id => document.getElementById(id);
-const seasons = ["BG-01-Standard", "BG-02-Morgen", "BG-03-Fruehling", "BG-04-Herbst", "BG-05-Winter", "BG-06-Mondlicht", "BG-07-Regen"];
-const season = seasons[Number(new URLSearchParams(location.search).get("wald") || 1) - 1] ?? seasons[0];
-document.documentElement.style.setProperty("--forest-image", `url(assets/hybrid/seasons/${season}/BG-01.webp)`);
-$("forest").dataset.season = season;
+const sky = assets.get("world.sky");
+document.documentElement.style.setProperty("--forest-image", `url("${sky.file}")`);
+document.documentElement.dataset.worldMode = releaseMode ? "release" : "development";
 const board = $("board");
 const openNumberBook = numberBook($("book-dialog"), $("book"), $("close-book"));
 let data, active, selected, story, stopNarration, busy, feedback;
@@ -104,9 +104,9 @@ function startStory(library, type) {
 
 function showStory(library, type, index) {
   stopVoice();
-  const scenes = library.scenes(type, character());
+  const scenes = library.scenes(type, character(), profile().story.rescued === true);
   if (index >= scenes.length) {
-    profile().story.seen.push(type);
+    if (!profile().story.seen.includes(type)) profile().story.seen.push(type);
     delete profile().story.pending;
     persist();
     story = null;
@@ -123,7 +123,7 @@ function showStory(library, type, index) {
 function renderStory() {
   stopVoice();
   const { library, type, index, scene } = story;
-  $("task").textContent = type === "intro" ? "Das Abenteuer beginnt" : type === "book" ? "Das Zauberzahlenbuch" :
+  $("task").textContent = type === "intro" ? "Das Abenteuer beginnt" : type === "arrival" ? "Ankunft über den Wolken" : type === "book" ? "Das Zauberzahlenbuch" :
     chapterMissions.find(m => m.id === type)?.title ?? "Ein neuer Zauber";
   const caption = document.createElement("p");
   caption.className = "caption";
@@ -142,6 +142,13 @@ async function continueChapter(library = null) {
   const { world } = learner();
   const seen = p.story.seen;
   if (!seen.includes("intro")) return startStory(library, "intro");
+  if (!seen.includes("arrival")) return startStory(library, "arrival");
+  const unavailable = assets.missing(chapterAssets);
+  if (world.mission < chapterMissions.length && unavailable.length) {
+    $("task").textContent = "Kapitel I wartet auf die freigegebenen Inselgrafiken.";
+    board.replaceChildren();
+    return;
+  }
   const spell = learner().spells.find(id => !seen.includes(id) && ["F01", "F03"].includes(id));
   if (spell) return startStory(library, spell);
   const mission = chapterMissions[world.mission];
@@ -184,7 +191,7 @@ function render(animateMovement = false) {
   const focus = document.activeElement?.dataset.token;
   $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
     current.result === "correct" ? solution(current) : feedback || prompt(current);
-  renderBoard(board, current, season, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
+  renderBoard(board, current, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
   if (before.size) {
     for (const node of board.querySelectorAll("[data-token]")) {
       const start = before.get(node.dataset.token);
@@ -211,8 +218,8 @@ function solution(current) {
   }
   if (current.kind === "swap") return `${current.a} + ${current.b} = ${current.a + current.b} und ${current.b} + ${current.a} = ${current.a + current.b}`;
   if (current.mechanic.includes("travel")) return `${current.a} − ${current.b} = ${current.a - current.b}`;
-  if (current.kind === "story") return answer ? "Die Lumis kommen zu ihren Freunden auf die Lichtung." :
-    `${current.b} Lumis reisen weiter. ${current.a} Lumis bleiben auf der Lichtung.`;
+  if (current.kind === "story") return answer ? "Die Lumis kommen zu ihren Freunden auf die Insel." :
+    `${current.b} Lumis reisen weiter. ${current.a} Lumis bleiben auf der Insel.`;
   if (current.kind === "round-trip") {
     const stay = keptAfterTravel(current);
     const away = travelCount(current);
@@ -226,6 +233,11 @@ function onToken(id) {
   if (busy) return;
   const current = task();
   const d = current.draft;
+  if (d.phase === "travel") {
+    const group = d.tokens.find(token => token.id === id)?.group;
+    if (action(current, id, group === "travel" ? "left" : "travel")) return changed();
+    return;
+  }
   if (current.family === "count-field" && current.help >= 2) {
     d.marked ??= [];
     d.marked = d.marked.includes(id) ? d.marked.filter(mark => mark !== id) : [...d.marked, id];
@@ -277,6 +289,7 @@ function onAnswer(answer) {
   selected = null;
   feedback = result === "retry" ? "Schau noch einmal genau hin. " + prompt(current) : null;
   if (result === "correct") {
+    if (learner().world.mission === 3 && current.family.startsWith("rescue-") && current.b > 0) profile().story.rescued = true;
     if (current.kind === "story") {
       if (answer === 0) current.draft.tokens = current.draft.tokens.filter(token => token.community === "left");
       else current.draft.tokens.forEach(token => { token.group = "left"; });
@@ -350,7 +363,15 @@ function showBook() {
 installDrag(board, (id, target, zone) => {
   if (!busy && moveToken(task(), id, target, zone)) changed();
 });
-$("menu").onclick = () => { if (!busy) $("menu-dialog").showModal(); };
+$("menu").onclick = () => {
+  if (busy) return;
+  $("replay-arrival").hidden = Boolean(story) || !profile().story.seen.includes("arrival");
+  $("menu-dialog").showModal();
+};
+$("replay-arrival").onclick = async () => {
+  $("menu-dialog").close();
+  startStory(await stories, "arrival");
+};
 $("close-menu").onclick = () => $("menu-dialog").close();
 $("exit").onclick = () => { $("menu-dialog").close(); home(); };
 $("restart").onclick = () => {

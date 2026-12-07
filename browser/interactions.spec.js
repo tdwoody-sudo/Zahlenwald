@@ -15,7 +15,7 @@ async function seed(page, fixtures, url = "/") {
     const [familyId, params] = fixtures[id];
     const task = TaskFamilyRegistry.create(TaskFamilyRegistry.all[familyId], params, 10, 1);
     task.draft = initial(task);
-    const story = { seen: ["intro", "book", "I01", "I02", "I03", "I04", "I05", "I06", "I07", "I08"] };
+    const story = { seen: ["intro", "arrival", "book", "I01", "I02", "I03", "I04", "I05", "I06", "I07", "I08"] };
     learning.world.mission = phase[familyId];
     learning.world.active = task;
     return [id, { id, started: true, learning, story, spells: [], voice: false }];
@@ -63,7 +63,7 @@ test("drag, keyboard rollback and independent drafts survive reload", async ({ p
   await expect(page.locator('[data-zone="left"] [data-token]')).toHaveCount(1);
   await source.focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("button", { name: "Vorratswagen", exact: true }).focus();
+  await page.getByRole("button", { name: "Quellinsel", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator('[data-zone="left"] [data-token]')).toHaveCount(0);
   await press(page, "Menü");
@@ -82,32 +82,28 @@ test("drag, keyboard rollback and independent drafts survive reload", async ({ p
   expect(amelia.learning.world.active.draft.tokens).toHaveLength(14);
 });
 
-test("continuous portal on seven seasons and no departure for zero", async ({ page, isMobile }, info) => {
+test("continuous island portal and no departure for zero", async ({ page, isMobile }, info) => {
   test.setTimeout(60_000);
-  for (let season = 1; season <= 7; season++) {
-    await seed(page, { luna: ["travel-remaining", [3, 1]], amelia: ["travel-remaining", [3, 0]] }, "/?wald=" + season);
-    await start(page, "Luna");
-    const gate = page.getByRole("button", { name: "Lichttor" });
-    await expect(gate).toHaveAttribute("data-state", "idle");
-    const person = page.locator('[data-token="left0"]');
-    await drag(page, person, page.locator('[data-zone="travel"]'), isMobile);
-    await expect(gate).toHaveAttribute("data-state", "ready");
-    await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("wald-" + season + "-bereit.png") });
-    if (season === 1) {
-      await gate.evaluate(portal => {
-        window.portalStates = [];
-        new MutationObserver(records => window.portalStates.push(...records.map(record => record.oldValue)))
-          .observe(portal, { attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
-      });
-      await gate.click();
-      await expect(gate).toHaveAttribute("data-state", "active", { timeout: 8000 });
-      await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("wald-1-aktiv.png") });
-      await expect(gate).toHaveAttribute("data-state", "idle", { timeout: 8000 });
-      expect(await page.evaluate(() => window.portalStates)).toEqual(["ready", "opening", "active", "closing"]);
-      await expect(page.locator('[data-zone="left"] [data-token]')).toHaveCount(2);
-      await expect(page.getByRole("textbox", { name: "Zahl" })).toBeVisible();
-    }
-  }
+  await seed(page, { luna: ["travel-remaining", [3, 1]], amelia: ["travel-remaining", [3, 0]] });
+  await start(page, "Luna");
+  const gate = page.getByRole("button", { name: "Lichttor" });
+  await expect(gate).toHaveAttribute("data-state", "idle");
+  const person = page.locator('[data-token="left0"]');
+  await drag(page, person, gate, isMobile);
+  await expect(gate).toHaveAttribute("data-state", "ready");
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("inselportal-bereit.png") });
+  await gate.evaluate(portal => {
+    window.portalStates = [];
+    new MutationObserver(records => window.portalStates.push(...records.map(record => record.oldValue)))
+      .observe(portal, { attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
+  });
+  await gate.click();
+  await expect(gate).toHaveAttribute("data-state", "active", { timeout: 8000 });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("inselportal-aktiv.png") });
+  await expect(gate).toHaveAttribute("data-state", "idle", { timeout: 8000 });
+  expect(await page.evaluate(() => window.portalStates)).toEqual(["ready", "opening", "active", "closing"]);
+  await expect(page.locator('[data-zone="left"] [data-token]')).toHaveCount(2);
+  await expect(page.getByRole("textbox", { name: "Zahl" })).toBeVisible();
   await press(page, "Menü");
   await press(page, "Zur Figurenauswahl");
   await start(page, "Amelia");
@@ -188,7 +184,7 @@ test("book uses its six recordings and falls back when a clip is unavailable", a
   await expect.poll(() => page.evaluate(() => window.mediaStarted.some(url => url.endsWith("book_lottel_02_v1.mp3")))).toBe(true);
 });
 
-test("number book animation preserves the full wagon arrangement on the board", async ({ page, isMobile }, info) => {
+test("number book animation preserves the full source island arrangement", async ({ page, isMobile }, info) => {
   await seed(page, { luna: ["build-quantity", [3, 0]], amelia: ["build-quantity", [3, 0]] }, "/?wald=5");
   await start(page, isMobile ? "Amelia" : "Luna");
   const board = page.locator("#board");
@@ -204,7 +200,7 @@ test("number book animation preserves the full wagon arrangement on the board", 
   const snapshots = await read(page);
   const dockRect = await cover.boundingBox();
   expect(dockRect.y + dockRect.height * (470 / 512)).toBeGreaterThan(await page.evaluate(() => innerHeight));
-  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("buch-geschlossen-wagen.png") });
+  await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("buch-geschlossen-quellinsel.png") });
 
   await page.locator("#book-dialog").evaluate(dialog => {
     window.bookStates = [];
@@ -232,7 +228,6 @@ test("reload during departure resumes the saved selection exactly once", async (
   await seed(page, { luna: ["travel-remaining", [3, 1]], amelia: ["travel-remaining", [3, 0]] });
   await start(page, "Luna");
   await page.locator('[data-token="left0"]').click();
-  await page.getByRole("button", { name: "Reiselichtung" }).click({position:{x:2,y:2}});
   const gate = page.getByRole("button", { name: "Lichttor" });
   await gate.click();
   await expect(gate).toHaveAttribute("data-state", "opening");

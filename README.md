@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Die Anwendung läuft auf Port 3000. `?wald=1` bis `?wald=7` wählt den saisonalen Hintergrund.
+Die Anwendung läuft auf Port 3000 in der gekennzeichneten Entwicklungsansicht. `?skin=contrast` wechselt die Testpalette. `?release=1` prüft die Freigabe der Inselassets vor dem Einstieg in die Aufgaben.
 
 ## Tests
 
@@ -24,3 +24,5 @@ Die Browser-Suite durchläuft die 30 Familien und den Kapitelabschluss auf Deskt
 ## Projektstruktur
 
 `src/families.js` definiert die Aufgabenfamilien und ihre Zuordnung zu den Kompetenzen. Aufgabenzustand, Renderer, Story und adaptive Auswahl bleiben getrennt. Die Originalgrafiken und Metadaten stammen aus dem Projektordner und aus dem Referenzrepository. `assets/audio/p1-manifest.json` hält die bestätigten Dialog-IDs, Quelldateien und Größen fest. [Zahlenwesen](https://github.com/tdwoody-sudo/Zahlenwesen)
+
+[Synchronisierung und PixelLab-Anschluss vom 07.12.2026](docs/synchronisierung-2026-12-07.md)

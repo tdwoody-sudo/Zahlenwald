@@ -156,3 +156,52 @@ test("H4 picks a different available family when the number space has one candid
   const previous = create(all["five-frame"], [5,0], 5, 1);
   assert.notEqual(MissionSelector.next(learner, 0, previous).family, previous.family);
 });
+
+test("P01 starts an unknown first-grade learner at five and opens ten after independent evidence", () => {
+  const learner = LearnerProfile.create("luna", "Luna");
+  learner.settings.grade = 1;
+  const independent = new Set();
+  for (let i = 0; i < 10; i++) {
+    const task = MissionSelector.next(learner, 0);
+    if (!task) continue;
+    if (task.scope === 10) {
+      assert.ok(independent.size >= 2);
+      assert.equal(learner.evidence["K-A01"][5].status, "selbstständig");
+      return;
+    }
+    assert.equal(task.scope, 5);
+    assert.equal(MissionSelector.next(structuredClone(learner), 0).id, task.id);
+    assert.equal(AttemptEvaluator.submit(learner, task.sequence, expected(task), 0), "correct");
+    independent.add(task.family);
+    MissionSelector.advance(learner);
+  }
+  assert.fail("Nach unabhängiger Evidenz wurde der Zehnerraum nicht geöffnet");
+});
+
+test("P02 independent evidence in the available scope shortens known practice and keeps story milestones", () => {
+  const known = LearnerProfile.create("luna", "Luna");
+  const fresh = LearnerProfile.create("amelia", "Amelia");
+  for (const [sequence, id, params] of [[1, "count-field", [4,0]], [2, "select-quantity", [4,3]]]) {
+    const task = create(all[id], params, 10, sequence);
+    assert.equal(task.scope, 5);
+    known.world.active = task;
+    assert.equal(AttemptEvaluator.submit(known, sequence, expected(task), 0), "correct");
+  }
+  assert.equal(known.evidence["K-A01"][5].status, "selbstständig");
+  known.world.active = null;
+  known.world.sequence = 2;
+  for (const learner of [known, fresh]) learner.world.seen = ["intro", "arrival", "I01"];
+  function finishFirstMission(learner, help) {
+    let count = 0;
+    for (let task; (task = MissionSelector.next(learner, 0)); count++) {
+      task.help = help;
+      AttemptEvaluator.submit(learner, task.sequence, expected(task), 0);
+      MissionSelector.advance(learner);
+    }
+    return count;
+  }
+  assert.ok(finishFirstMission(known, 0) < finishFirstMission(fresh, 2));
+  assert.deepEqual(known.world.completed, ["I01"]);
+  assert.deepEqual(known.world.seen, ["intro", "arrival", "I01"]);
+  assert.notStrictEqual(fresh.evidence["K-A01"][5].independent, known.evidence["K-A01"][5].independent);
+});

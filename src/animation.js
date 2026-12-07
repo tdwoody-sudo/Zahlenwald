@@ -1,3 +1,4 @@
+import { assets } from "./assets.js";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function atlasFrame(element, columns, rows, frame) {
@@ -18,50 +19,80 @@ export function animate(element, frames, options) {
     .finished.catch(() => {});
 }
 
+export function animateLumi(element, channel) {
+  const descriptor = assets.get(element.dataset.asset);
+  const clip = descriptor?.animations?.[channel];
+  if (!clip?.atlas) return;
+  const sprite = element.querySelector(".sprite");
+  const { columns, rows, frames, duration, start = 0 } = clip.atlas;
+  sprite.getAnimations().forEach(animation => animation.cancel());
+  sprite.style.backgroundImage = `url("${clip.file ?? descriptor.file}")`;
+  atlasFrame(sprite, columns, rows, start);
+  if (reduced()) return;
+  const keyframes = Array.from({ length: frames }, (_, index) => {
+    atlasFrame(sprite, columns, rows, start + index);
+    return { backgroundPosition: sprite.style.backgroundPosition, easing: "steps(1,end)" };
+  });
+  sprite.animate([...keyframes, keyframes.at(-1)], {
+    duration: frames * duration, iterations: clip.loop ? Infinity : 1, fill: "both"
+  });
+}
+
 export async function playDeparture(board) {
   const gate = board.querySelector(".portal");
   const effect = gate.querySelector(".portal-effect");
-  const rune = board.querySelector(".rune");
-  const travelers = [...board.querySelectorAll('[data-zone="travel"] [data-token]')];
+  const travelers = [...board.querySelectorAll("[data-traveler]")];
   const gateBox = gate.getBoundingClientRect();
-  const options = { frames: 16, columns: 4, rows: 4 };
-  const playRune = (number, reverse = false) => {
-    rune.className = "rune";
-    rune.style.backgroundImage = `url(assets/hybrid/reiselichtung/ST-01-FX0${number}.png)`;
-    return playAtlas(rune, { frames: 8, columns: 4, rows: 2, reverse });
-  };
-
-  gate.dataset.state = "opening";
-  const ringBox = rune.getBoundingClientRect();
-  const fieldBox = board.getBoundingClientRect();
-  const light = document.createElement("span");
-  light.className = "portal-magic";
-  const x = ringBox.left + ringBox.width / 2;
-  const y = ringBox.top + ringBox.height / 2;
-  light.style.left = x - fieldBox.left + "px";
-  light.style.top = y - fieldBox.top + "px";
-  board.append(light);
-  const dx = gateBox.left + gateBox.width * .5 - x;
-  const dy = gateBox.top + gateBox.height * .49 - y;
-  const ray = animate(light, [
-    { opacity: 0, transform: "scale(.4)" },
-    { opacity: 1, transform: `translate(${dx * .5}px,${dy * .35 - 20}px)`, offset: .62 },
-    { opacity: 0, transform: `translate(${dx}px,${dy}px) scale(.5)` }
-  ], { duration: 1000, easing: "ease-in-out", fill: "both" }).finally(() => light.remove());
-  await Promise.all([playAtlas(effect, options), playRune(2), ray]);
+  const definition = assets.get("world.portal");
+  function phase(state, frames, duration) {
+    gate.dataset.state = state;
+    const clip = definition.animations?.[state];
+    if (clip?.atlas) {
+      effect.style.backgroundImage = `url("${clip.file ?? definition.file}")`;
+      return playAtlas(effect, clip.atlas);
+    }
+    return animate(effect, frames, { duration, fill: "both", easing: "ease-in-out" });
+  }
+  await phase("opening", [{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }], 600);
+  gate.getAnimations({ subtree: true }).filter(animation => animation.playState === "finished").forEach(animation => animation.cancel());
   gate.dataset.state = "active";
-  await Promise.all(travelers.map((piece, i) => {
+  const active = definition.animations?.active;
+  let loop;
+  if (active?.atlas && !reduced()) {
+    effect.style.backgroundImage = `url("${active.file ?? definition.file}")`;
+    const { frames, columns, rows, duration } = active.atlas;
+    let frame = 0;
+    atlasFrame(effect, columns, rows, frame);
+    loop = setInterval(() => atlasFrame(effect, columns, rows, ++frame % frames), duration);
+  }
+  const particles = Array.from({ length: 5 }, (_, i) => {
+    const mote = document.createElement("i");
+    mote.className = "portal-particle";
+    mote.style.setProperty("--particle-angle", i * 72 + "deg");
+    gate.append(mote);
+    return mote;
+  });
+  const [openingX, openingY] = definition.opening;
+  await Promise.all(travelers.map(async (piece, i) => {
     const rect = piece.getBoundingClientRect();
-    const x = gateBox.left + gateBox.width * .5 - rect.left - rect.width * .5;
-    const y = gateBox.top + gateBox.height * .49 - rect.top - rect.height * .5;
+    const x = gateBox.left + gateBox.width * openingX - rect.left - rect.width / 2;
+    const y = gateBox.top + gateBox.height * openingY - rect.top - rect.height / 2;
     piece.classList.add("flying");
-    return animate(piece, [
-      { transform: "translate(0,0)", opacity: 1 },
-      { transform: `translate(${x * .45}px,${y * .35 - 18}px)`, opacity: 1, offset: .45 },
-      { transform: `translate(${x}px,${y}px) scale(.5)`, opacity: 0 }
-    ], { duration: 720, delay: i * 95, fill: "forwards", easing: "ease-in-out" });
+    animateLumi(piece, "fly");
+    await animate(piece, [
+      { transform: "translate(0,0)" },
+      { transform: `translate(${x}px,${y}px)` }
+    ], { duration: 570, delay: i * 95, fill: "forwards", easing: "ease-in-out" });
+    piece.classList.remove("flying");
+    piece.classList.add("glowing");
+    animateLumi(piece, "glow");
+    await animate(piece, [
+      { filter: "brightness(1.3)", opacity: 1 },
+      { filter: "brightness(2.5)", opacity: 0 }
+    ], { duration: 230, fill: "forwards" });
   }));
-  gate.dataset.state = "closing";
-  await Promise.all([playAtlas(effect, { ...options, reverse: true }), playRune(3)]);
+  clearInterval(loop);
+  particles.forEach(mote => mote.remove());
+  await phase("closing", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], 420);
   gate.dataset.state = "idle";
 }

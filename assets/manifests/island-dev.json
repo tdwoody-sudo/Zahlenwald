@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "worldUnit": "lumi-footprint",
+  "assets": {
+    "world.sky": { "status": "approved", "file": "assets/world/sky/SKY-01-F01.png" },
+    "world.island.small": { "status": "test", "shape": "island", "foot": [0.5, 0.78], "polygon": [[0.08,0.12],[0.92,0.12],[0.92,0.78],[0.08,0.78]], "capacity": 5 },
+    "world.island.medium": { "status": "test", "shape": "island", "foot": [0.5, 0.78], "polygon": [[0.06,0.12],[0.94,0.12],[0.94,0.78],[0.06,0.78]], "capacity": 10 },
+    "world.island.large": { "status": "test", "shape": "island", "foot": [0.5, 0.78], "polygon": [[0.05,0.1],[0.95,0.1],[0.95,0.8],[0.05,0.8]], "capacity": 20 },
+    "character.lumi.gold": { "status": "test", "shape": "lumi", "color": "#f0bb58", "direction": "south", "foot": [0.5, 0.88], "animations": { "idle": "idle", "fly": "fly", "drop": "drop", "joy": "joy", "wave": "wave", "glow": "glow" } },
+    "character.lumi.blue": { "status": "test", "shape": "lumi", "color": "#80c9f0", "direction": "south", "foot": [0.5, 0.88], "animations": { "idle": "idle", "fly": "fly", "drop": "drop", "joy": "joy", "wave": "wave", "glow": "glow" } },
+    "world.portal": { "status": "test", "shape": "portal", "foot": [0.5, 0.94], "opening": [0.5, 0.45], "animations": { "opening": "opening", "active": "active", "closing": "closing" } },
+    "ui.numberBook": { "status": "approved", "file": "assets/buch/zahlenbuch_atlas.png", "atlas": { "frames": 6, "columns": 3, "rows": 2, "duration": 100 } },
+    "ui.storyBook": { "status": "approved", "file": "assets/zahlenbuch.webp" },
+    "story.C-SKY01": { "status": "approved", "file": "assets/comics/islands/C-SKY01.webp" },
+    "story.C-R01": { "status": "approved", "file": "assets/comics/islands/C-R01.webp" },
+    "story.C-R02": { "status": "approved", "file": "assets/comics/islands/C-R02.webp" },
+    "story.C-F01": { "status": "approved", "file": "assets/comics/islands/C-F01.webp" }
+  }
+}

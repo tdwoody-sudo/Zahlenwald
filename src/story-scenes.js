@@ -1,3 +1,4 @@
+import { islandDialogueText } from "./island-dialogues.js";
 import { introStories, introRecordings, lessonDialogues } from "./reference/story.js";
 import { dialogueText } from "./dialogues.js";
 
@@ -23,12 +24,22 @@ const missionArt = {
 };
 
 export async function storyLibrary() {
-  const response = await fetch("assets/audio/p1-manifest.json");
-  if (!response.ok) throw Error("Audioregister konnte nicht geladen werden.");
-  const manifest = await response.json();
-  const clip = id => manifest[id] && { id, source: "assets/audio/p1/" + manifest[id].file };
+  const files = await Promise.all(["p1", "island"].map(async folder => {
+    const response = await fetch(`assets/audio/${folder}-manifest.json`);
+    if (!response.ok) throw Error("Audioregister konnte nicht geladen werden.");
+    return response.json();
+  }));
+  const [manifest, island] = files;
+  const clip = id => island[id] ? { id, source: "assets/audio/island/" + island[id].file } :
+    manifest[id] && { id, source: "assets/audio/p1/" + manifest[id].file };
+  const neutral = {
+    "I06.LUNA.STORY03.v1": "I06.LUNA.NEUTRAL03.v1",
+    "I09.LOTTEL.STORY02.v1": "I09.LOTTEL.NEUTRAL02.v1",
+    "I09.LUNA.STORY03.v1": "I09.LUNA.NEUTRAL03.v1",
+    "I09.YOTO.STORY02.v1": "I09.YOTO.NEUTRAL02.v1"
+  };
   return {
-    scenes(type, character) {
+    scenes(type, character, rescued = false) {
       const { id, name, guide } = character;
       const speakers = [name.toUpperCase(), guide.toUpperCase()];
       if (type === "intro") return introStories[id].scenes.map(scene => ({
@@ -38,6 +49,15 @@ export async function storyLibrary() {
           return recording && { id: key, ...recording, source: "assets/audio/voices/de/intro/" + recording.file };
         })
       }));
+      if (type === "arrival") {
+        const path = id === "luna" ? "C-SKY-L." : "C-SKY-A.";
+        const keys = Object.keys(island).filter(key => key.startsWith(path)).sort();
+        return [{
+          image: "C-SKY01",
+          dialogue: keys.map(key => [key.split(".")[2] === speakers[0] ? name : guide, islandDialogueText[key]]),
+          voiceClips: keys.map(clip)
+        }];
+      }
       if (type === "book") return book[speakers[1]].map((text, i) => ({
         image: `C-B0${i + 1}`, dialogue: [[guide, text]], voiceClips: [clip(`BOOK.${speakers[1]}.0${i + 1}.v1`)]
       }));
@@ -54,10 +74,12 @@ export async function storyLibrary() {
       const art = missionArt[type];
       const scenes = keys.map((key, index) => {
         const speaker = key.split(".")[1] === speakers[0] ? name : guide;
+        const replacement = key.replace(/v1$/, "v2");
+        const resolved = (!rescued && neutral[key]) || (island[replacement] ? replacement : key);
         return {
           image: art?.[Math.min(art.length - 1, Math.floor(index * art.length / keys.length))],
-          dialogue: [[speaker, type === "I06" ? farn[index][1] : dialogueText[key]]],
-          voiceClips: [clip(key)]
+          dialogue: [[speaker, islandDialogueText[resolved] ?? (type === "I06" ? farn[index][1] : dialogueText[key])]],
+          voiceClips: [{ ...clip(resolved), ...(type === "I06" ? { alias: key } : {}) }]
         };
       });
       if (!art) return scenes;

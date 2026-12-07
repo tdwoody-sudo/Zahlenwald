@@ -46,6 +46,7 @@ export function action(task, id, target) {
     if (!movementZones(task).includes(target) || token.group === target || !movementZones(task).includes(token.group)) return false;
   } else return false;
   token.group = target;
+  d.dropped = id;
   return true;
 }
 
@@ -125,35 +126,35 @@ export function prompt(task) {
   const { a, b, kind, mechanic, draft: d } = task;
   const journey = travelCount(task);
   if (task.family === "story-action") {
-    if (kind === "join") return "Zwei Gemeinschaften kommen zum Fest. Bringe sie auf der mittleren Lichtung zusammen.";
-    if (kind === "add") return `${a} Lumis warten auf der Lichtung. Hole ${b} aus dem Wagen dazu.`;
+    if (kind === "join") return "Zwei Gemeinschaften kommen zum Fest. Bringe sie auf der mittleren Insel zusammen.";
+    if (kind === "add") return `${a} Lumis warten auf der Insel. Hole ${b} von der Quellinsel dazu.`;
     if (kind === "travel") return journey
-      ? `${a} Lumis sind hier. ${b} möchten auf eine andere Lichtung. Hilf ihnen durch das Tor.`
-      : "Kein Lumi möchte weiterreisen. Bestätige die leere Reiselichtung.";
+      ? `${a} Lumis sind hier. ${b} möchten auf eine andere Insel. Hilf ihnen durch das Tor.`
+      : "Kein Lumi möchte weiterreisen. Bestätige die leere Reisegruppe.";
     if (kind === "missing") return `Auf der Festlichtung sind ${b} Lumis. Es sollen ${a} werden. Hole die fehlenden.`;
     if (d.phase === "pair") return "Zwei Festgemeinschaften suchen Tanzpartner. Bilde Paare zwischen den Gemeinschaften.";
   }
   if (kind === "round-trip" && d.phase === "travel") return journey
     ? `Schicke die ${journey} neu angekommenen Lumis durch das Tor.`
-    : "Es sind keine Lumis dazugekommen. Bestätige die leere Reiselichtung.";
+    : "Es sind keine Lumis dazugekommen. Bestätige die leere Reisegruppe.";
   if (d.phase === "travel") return kind === "correct-travel"
     ? `Korrigiere die Reisegruppe. Genau ${b} Lumis möchten abreisen.`
-    : b === 0 ? "Niemand reist ab. Bestätige die leere Reiselichtung." :
-      `Versammle ${b === 1 ? "einen Lumi" : b + " Lumis"} auf der Reiselichtung. Tippe dann auf das Lichttor.`;
+    : b === 0 ? "Niemand reist ab. Bestätige die leere Reisegruppe." :
+      `Wähle ${b === 1 ? "einen Lumi" : b + " Lumis"} auf dieser Insel als Reisegruppe aus. Tippe dann auf das Lichttor.`;
   if (d.phase === "pair") return "Verbinde je einen Lumi aus beiden Gemeinschaften. Schau, welche Lumis übrig bleiben.";
   if (d.phase === "move") return ({
-    build: `Hole ${a} Lumis aus dem Vorratswagen und bestätige deine Menge.`,
-    split: `Bringe von ${a} Lumis genau ${b} auf die zweite Lichtung.`,
+    build: `Hole ${a} Lumis von der Quellinsel und bestätige deine Menge.`,
+    split: `Bringe von ${a} Lumis genau ${b} auf die zweite Insel.`,
     organize: `Ordne die ${a} Lumis in Fünferreihen.`,
     redistribute: `Hier stehen ${a} und ${b} Lumis. Verteile sie anders und bestätige.`,
     "build-missing": `${b} Lumis sind da. Stelle getrennt die Menge her, die bis ${a} fehlt.`,
     "round-trip": task.family === "missing-inverse" ? `Ergänze von ${b} auf ${a} Lumis.` : `Hole ${b} zu ${a} Lumis.`,
     discover: d.splits.length ? `${d.splits[0]} + ${a - d.splits[0]} = ${a}. Finde eine andere Aufteilung.` : "Finde eine Aufteilung der Lumis.",
-    join: "Bringe die beiden Gemeinschaften auf der mittleren Lichtung zusammen.",
-    add: `Zu ${a} Lumis kommen ${b} dazu. Hole sie aus dem Wagen.`,
-    "five-add": `Hole ${b} Lumis aus dem Wagen. Fülle zuerst die Fünferreihe.`,
+    join: "Bringe die beiden Gemeinschaften auf der mittleren Insel zusammen.",
+    add: `Zu ${a} Lumis kommen ${b} dazu. Hole sie von der Quellinsel.`,
+    "five-add": `Hole ${b} Lumis von der Quellinsel. Fülle zuerst die Fünferreihe.`,
     missing: `Ergänze die Gemeinschaft auf ${a} Lumis.`,
-    inverse: d.inverseReturning ? `Schicke ${a - b} Lumis zurück zum Wagen.` : `Ergänze die Gemeinschaft auf ${a} Lumis.`
+    inverse: d.inverseReturning ? `Schicke ${a - b} Lumis zurück zur Quellinsel.` : `Ergänze die Gemeinschaft auf ${a} Lumis.`
   })[kind];
   if (mechanic.endsWith("equation")) return kind === "add" ? "Welche Rechnung beschreibt die Ankunft?" : "Welche Rechnung passt zu dem, was du gesehen hast?";
   return ({
@@ -168,12 +169,12 @@ export function prompt(task) {
     add: "Wie viele Lumis sind es jetzt zusammen?",
     join: "Wie viele Lumis sind es zusammen?",
     swap: `Hier sind ${a} und ${b} Lumis. Dort ${b} und ${a}. Sind es gleich viele?`,
-    travel: "Wie viele Lumis sind auf der Lichtung geblieben?",
+    travel: "Wie viele Lumis sind auf der Insel geblieben?",
     missing: mechanic === "move-number" ? "Wie viele Lumis hast du ergänzt?" : `Wie viele Lumis fehlen bis ${a}?`,
     "five-add": "Wie viele Lumis sind es zusammen?",
     compare: mechanic === "compare" ? (d.rearranged ? "Die Lumis stehen jetzt anders. Welche Gemeinschaft hat mehr?" : "Welche Gemeinschaft hat mehr Lumis?") : "Wie viele Lumis hat eine Gemeinschaft mehr?",
-    story: a >= b ? `${b} Lumis möchten zu ${a} Lumis auf die Lichtung. Welche Handlung passt?` :
-      `Für das Fest versammeln sich ${a + b} Lumis. ${b} möchten auf eine andere Lichtung. Welche Handlung passt?`
+    story: a >= b ? `${b} Lumis möchten zu ${a} Lumis auf die Insel. Welche Handlung passt?` :
+      `Für das Fest versammeln sich ${a + b} Lumis. ${b} möchten auf eine andere Insel. Welche Handlung passt?`
   })[kind];
 }
 

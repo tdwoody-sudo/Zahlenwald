@@ -26,7 +26,7 @@ const missions = [
     ["add-five", "C02", "move", "five-add", "five"],
     ["swap-equation", "C02", "move-equation", "add", "scatter"]
   ]],
-  ["Neue Wege", [
+  ["Neue Wege über den Wolken", [
     ["travel-portal", "D01", "travel", "travel", "travel"],
     ["travel-remaining", "D01", "travel-number", "travel", "travel"],
     ["travel-equation", "D01", "travel-equation", "travel", "travel"],

@@ -1,0 +1,77 @@
+{
+  "status": "visual approved; upscale from collage",
+  "assets": [
+    {
+      "id": "C-SKY01",
+      "sourceRect": [
+        0,
+        0,
+        832,
+        466
+      ],
+      "size": [
+        1600,
+        900
+      ],
+      "sourceSize": [
+        832,
+        466
+      ],
+      "sha256": "e129066337b3ebbdc5b562715a9c0cd69195c4a829da32db7e6b161b62ab0232"
+    },
+    {
+      "id": "C-R02",
+      "sourceRect": [
+        840,
+        0,
+        1672,
+        466
+      ],
+      "size": [
+        1600,
+        900
+      ],
+      "sourceSize": [
+        832,
+        466
+      ],
+      "sha256": "ef531de6742651dc438d16da8e8b417678a95b4554aab5d07dde534f352beaa9"
+    },
+    {
+      "id": "C-R01",
+      "sourceRect": [
+        0,
+        474,
+        832,
+        941
+      ],
+      "size": [
+        1600,
+        900
+      ],
+      "sourceSize": [
+        832,
+        467
+      ],
+      "sha256": "acd61b4fc8cbb6a4642fd37af6483dfd014cd8983506f69005b710bf8915b1c3"
+    },
+    {
+      "id": "C-F01",
+      "sourceRect": [
+        840,
+        474,
+        1672,
+        941
+      ],
+      "size": [
+        1600,
+        900
+      ],
+      "sourceSize": [
+        832,
+        467
+      ],
+      "sha256": "1dee52c986934ba7fc18eb1a372fd7488fd2f7d81e9ac7f90a98ad14de2eb99d"
+    }
+  ]
+}

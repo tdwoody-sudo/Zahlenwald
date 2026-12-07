@@ -17,7 +17,7 @@ async function seed(page, player, family, params, mission) {
   learning.world.active = task;
   const profiles = Object.fromEntries(["luna", "amelia"].map(id => [id, {
     id, started: id === player, learning: id === player ? learning : {}, voice: false, spells: [],
-    story: { seen: ["intro", "book", ...chapterMissions.map(m => m.id)] }
+    story: { seen: ["intro", "arrival", "book", ...chapterMissions.map(m => m.id)] }
   }]));
   await page.goto("/");
   await page.evaluate(profiles => localStorage.setItem("zahlenwald-v2", JSON.stringify({ version: 1, profiles })), profiles);

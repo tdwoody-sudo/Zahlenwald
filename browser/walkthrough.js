@@ -10,8 +10,8 @@ export function walkthrough(task) {
     const ready = tokens("travel");
     const available = tokens("left").filter(token => kind !== "round-trip" || token.community === "wagon");
     return [
-      ...available.slice(0, Math.max(0, n - ready.length)).flatMap(item => move(item, "travel")),
-      ...ready.slice(0, Math.max(0, ready.length - n)).flatMap(item => move(item, "left")),
+      ...available.slice(0, Math.max(0, n - ready.length)).map(item => ["token", item.id]),
+      ...ready.slice(0, Math.max(0, ready.length - n)).map(item => ["token", item.id]),
       ["button", n ? "Lichttor" : "Bestätigen"]
     ];
   }

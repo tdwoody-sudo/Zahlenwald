@@ -28,7 +28,7 @@ for (let shard=0; shard<8; shard++) {
       learning.world.mission=index;
       learning.world.active=task;
       const profiles={
-        luna:{id:"luna",started:true,learning,story:{seen:["intro",...chapterMissions.map(m=>m.id)]},voice:false,spells:[]},
+        luna:{id:"luna",started:true,learning,story:{seen:["intro","arrival",...chapterMissions.map(m=>m.id)]},voice:false,spells:[]},
         amelia:{id:"amelia",started:false,learning:{},story:{},spells:[]}
       };
       await page.evaluate(profiles=>localStorage.setItem("zahlenwald-v2",JSON.stringify({version:1,profiles})),profiles);

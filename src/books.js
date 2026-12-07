@@ -1,10 +1,13 @@
+import { assets, applyAsset, comicSource } from "./assets.js";
 import { animate, atlasFrame, playAtlas } from "./animation.js";
 import { button } from "./numari.js";
 
 export function numberBook(dialog, dock, close) {
   const turn = dialog.querySelector(".book-turn");
   const cover = dock.querySelector(".book-cover");
-  const atlas = { frames: 6, columns: 3, rows: 2, duration: 100 };
+  const { atlas } = assets.get("ui.numberBook");
+  applyAsset(turn, "ui.numberBook");
+  applyAsset(cover, "ui.numberBook");
   let turning = false;
 
   async function toggle(open, introduction) {
@@ -52,10 +55,11 @@ export function storyBook({ image, caption, restart, next }) {
   if (image) {
     const spread = document.createElement("div");
     spread.className = "story-spread";
+    applyAsset(spread, "ui.storyBook");
     const pages = document.createElement("div");
     pages.className = "story-pages";
     const art = new Image();
-    art.src = `assets/comics/${image}.webp`;
+    art.src = comicSource(image);
     art.alt = "";
     pages.append(art, caption);
     spread.append(pages);

@@ -1,0 +1,31 @@
+{
+  "id": "SKY-01",
+  "status": "visual-approved",
+  "frames": [
+    {
+      "file": "SKY-01-F01.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "7bcd72770e9a4fc83f7c7dc654d5773d21e9f95e3f5e4691548c0b4ff3ddc98b"
+    },
+    {
+      "file": "SKY-01-F02.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b3366f4e7ecfabe0d78d55ec1b7183f2a49d0684b1f55694d640e815c9612955"
+    },
+    {
+      "file": "SKY-01-F03.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b749ffccd0bacdb47596c76de869a4815a6af818b2bb01806ccf9f32e1502a9c"
+    }
+  ],
+  "animation": "pending loop validation"
+}
