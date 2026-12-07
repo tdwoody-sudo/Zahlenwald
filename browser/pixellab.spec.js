@@ -27,6 +27,9 @@ test("all five test scenes are playable on the same board without changing saved
     await expect(page.locator("#task")).toHaveText(new RegExp(instruction));
     await expect(page.locator(".zone")).toHaveCount(islands);
     await expect(page.locator(".numari")).toHaveCount(tokens);
+    await expect(page.locator("#menu")).toHaveCSS("border-image-source","none");
+    await expect(page.locator("#menu")).toHaveCSS("background-image",/settings\.png/);
+    await expect(page.locator("#help")).toHaveCSS("background-image",/star\.png/);
     const metrics = await page.locator(".zone").evaluateAll(zones => zones.map(zone => {
       const surface = zone.querySelector(".island-surface").getBoundingClientRect();
       return {

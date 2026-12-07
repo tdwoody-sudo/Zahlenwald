@@ -468,6 +468,7 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   font-size: 0;
   color: transparent;
   border: 0;
+  border-image: none;
   background: var(--pixel-icon) center / contain no-repeat;
   image-rendering: pixelated;
 }
@@ -512,3 +513,4 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 [data-asset-pack="pixellab"] .zone[data-capacity="20"] .island-surface {
   top: calc(50% - var(--unit) * 1.83);
 }
+[data-asset-pack="pixellab"] .zone[data-capacity="20"] .island-decoration { display: none; }
