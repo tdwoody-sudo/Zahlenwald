@@ -457,11 +457,11 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 }
 [data-asset-pack="pixellab"] #forest :is(.task-actions button, .comic-controls button, .equal),
 [data-asset-pack="pixellab"] :is(#menu-dialog button,#close-book),
-[data-asset-pack="pixellab"] #forest > nav button:not(#book) {
+[data-asset-pack="pixellab"] #forest > nav button:not(#book, #menu, #help) {
   border-image: var(--pixel-button) 12 fill stretch;
   border-width: 9px 14px;
 }
-[data-asset-pack="pixellab"] #forest > nav :is(#menu, #help),
+[data-asset-pack="pixellab"] #forest > nav button:is(#menu, #help),
 [data-asset-pack="pixellab"] #forest .task-actions :is(.magic, button[aria-label="Weiter"], button[aria-label="Antwort prüfen"]) {
   width: 48px;
   height: 48px;
