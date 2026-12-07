@@ -6,10 +6,10 @@ export function atlasFrame(element, columns, rows, frame) {
   element.style.backgroundPosition = `${100 * (frame % columns) / Math.max(columns - 1, 1)}% ${100 * Math.floor(frame / columns) / Math.max(rows - 1, 1)}%`;
 }
 
-export async function playAtlas(element, { frames, columns, rows, duration = 100, reverse = false }) {
+export async function playAtlas(element, { frames, columns, rows, duration = 100, reverse = false, start = 0 }) {
   for (let i = 0; i < frames; i++) {
     if (!element.isConnected) return;
-    atlasFrame(element, columns, rows, reverse ? frames - 1 - i : i);
+    atlasFrame(element, columns, rows, start + (reverse ? frames - 1 - i : i));
     if (!reduced()) await new Promise(resolve => setTimeout(resolve, duration));
   }
 }
@@ -49,6 +49,7 @@ export async function playDeparture(board) {
     const clip = definition.animations?.[state];
     if (clip?.atlas) {
       effect.style.backgroundImage = `url("${clip.file ?? definition.file}")`;
+      effect.style.opacity = "1";
       return playAtlas(effect, clip.atlas);
     }
     return animate(effect, frames, { duration, fill: "both", easing: "ease-in-out" });
@@ -58,12 +59,12 @@ export async function playDeparture(board) {
   gate.dataset.state = "active";
   const active = definition.animations?.active;
   let loop;
-  if (active?.atlas && !reduced()) {
+  if (active?.atlas) {
     effect.style.backgroundImage = `url("${active.file ?? definition.file}")`;
-    const { frames, columns, rows, duration } = active.atlas;
+    const { frames, columns, rows, duration, start = 0 } = active.atlas;
     let frame = 0;
-    atlasFrame(effect, columns, rows, frame);
-    loop = setInterval(() => atlasFrame(effect, columns, rows, ++frame % frames), duration);
+    atlasFrame(effect, columns, rows, start);
+    if (!reduced()) loop = setInterval(() => atlasFrame(effect, columns, rows, start + ++frame % frames), duration);
   }
   const particles = Array.from({ length: 5 }, (_, i) => {
     const mote = document.createElement("i");
@@ -94,5 +95,7 @@ export async function playDeparture(board) {
   clearInterval(loop);
   particles.forEach(mote => mote.remove());
   await phase("closing", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], 420);
+  effect.style.opacity = "";
+  effect.style.backgroundImage = "";
   gate.dataset.state = "idle";
 }

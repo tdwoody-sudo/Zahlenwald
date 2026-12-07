@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { storyLibrary } from "../src/story-scenes.js";
 import { characters } from "../src/store.js";
 import { chapterMissions } from "../src/families.js";
@@ -58,5 +59,19 @@ test("test geometry is confined to the development library", () => {
   for(const id of ["character.lumi.gold","character.lumi.blue"]) {
     assert.equal(assets.get(id).direction,"south");
     assert.deepEqual(Object.keys(assets.get(id).animations),["idle","fly","drop","joy","wave","glow"]);
+  }
+});
+
+test("approved source raster assets match the supplied checksums and pixel dimensions", () => {
+  for (const [directory, entries] of [
+    ["assets/world/sky", JSON.parse(readFileSync("assets/world/sky/manifest.json")).frames],
+    ["assets/comics/islands", JSON.parse(readFileSync("assets/comics/islands/manifest.json")).assets]
+  ]) {
+    for (const entry of entries) {
+      const file = entry.file ?? entry.id + ".png";
+      const image = readFileSync(directory + "/" + file);
+      assert.equal(createHash("sha256").update(image).digest("hex"), entry.sha256, file);
+      assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], entry.size, file);
+    }
   }
 });

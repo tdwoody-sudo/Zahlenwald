@@ -360,8 +360,10 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
 }
 .portal[data-shape="portal"] { border: 5px solid #dab67b; border-radius: 50% 50% 16% 16%; background: #203d56b8; }
 .portal[data-state="ready"] { filter: drop-shadow(0 0 8px #fff3a7); }
-.portal-effect { position: absolute; inset: 5%; border-radius: inherit; opacity: 0; pointer-events: none; background: radial-gradient(ellipse, #fffbe6, #a4d5ffd9 40%, #4b7fda40 70%); }
-.portal[data-state="active"] .portal-effect { opacity: 1; animation: portal-loop 630ms ease-in-out infinite alternate; }
+.portal-effect { position: absolute; inset: 5%; border-radius: inherit; opacity: 0; pointer-events: none; background-repeat: no-repeat; image-rendering: pixelated; }
+.portal[data-shape="portal"] .portal-effect { background-image: radial-gradient(ellipse, #fffbe6, #a4d5ffd9 40%, #4b7fda40 70%); }
+.portal[data-state="active"] .portal-effect { opacity: 1; }
+.portal[data-state="active"][data-shape="portal"] .portal-effect { animation: portal-loop 630ms ease-in-out infinite alternate; }
 @keyframes portal-loop { to { transform: scale(.86); filter: brightness(1.2); } }
 .portal-particle { position: absolute; left: 50%; top: 44%; width: 5px; height: 5px; border-radius: 50%; background: #fff9b7; pointer-events: none; animation: portal-particle 540ms ease-out infinite; }
 @keyframes portal-particle {
