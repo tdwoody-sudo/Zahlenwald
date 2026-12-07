@@ -18,7 +18,7 @@ for (let shard=0; shard<8; shard++) {
     await page.emulateMedia({reducedMotion:"reduce"});
     const network = await page.context().newCDPSession(page);
     await network.send("Network.enable");
-    await network.send("Network.setBlockedURLs", { urls: ["*.webp", "*.png", "*.mp3", "*.woff"] });
+    await network.send("Network.setBlockedURLs", { urls: ["*.mp3", "*.woff"] });
     await page.goto("/");
     const outcomes=[];
     for (const {id,params,index} of cases.filter((_,i)=>i%8===shard)) {

@@ -55,7 +55,7 @@ test("the approved arrival, replacement and conditional recordings resolve", asy
 test("test geometry is confined to the development library", () => {
   const manifest=JSON.parse(readFileSync("assets/manifests/island-dev.json"));
   assert.deepEqual(assets.missing(chapterAssets),[]);
-  assert.equal(createLibrary(manifest,false).missing(chapterAssets).length,6);
+  assert.equal(createLibrary(manifest,false).missing(chapterAssets).length,4);
   for(const id of ["character.lumi.gold","character.lumi.blue"]) {
     assert.equal(assets.get(id).direction,"south");
     assert.deepEqual(Object.keys(assets.get(id).animations),["idle","fly","drop","joy","wave","glow"]);

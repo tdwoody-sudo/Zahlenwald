@@ -79,6 +79,8 @@ for data in json.loads((pack/"manifest.json").read_text())["assets"]:
 
 entries["world.islands.candidates.island-plain"]["polygon"] = [[.2,.19],[.8,.19],[.92,.31],[.82,.42],[.18,.42],[.08,.31]]
 entries["world.islands.candidates.island-plain"]["capacity"] = 5
+organic = rgba(pack / "assets/world/islands/candidates/island-plain/static.png")
+save(organic.crop(organic.getbbox()), "world/organic-ground")
 
 pond = source/"pond/assets/world/islands/candidates/pond"
 entries["world.island.pond"] = {**still(pond/"static.png","world/pond"),"animations":{"idle":clip(frames(pond/"animation"),"world/pond-loop",105,True)}}

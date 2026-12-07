@@ -39,7 +39,8 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   const cases = new Map();
   const starts = new Set();
   for (let step = 0; step < 240; step++) {
-    await expect(page.locator(".comic, .game-scene, .chapter-end")).toBeVisible();
+    await expect(page.locator("#board")).not.toHaveAttribute("inert", "");
+    await expect(page.locator(".comic, .game-scene:not(.scene-underlay), .chapter-end")).toBeVisible();
     if (await page.locator(".chapter-end").count()) break;
     if (await page.locator(".comic").count()) {
       if (!(await page.locator(".comic img").count())) {
@@ -61,6 +62,27 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
     }
     if (!starts.has(task.family)) {
       starts.add(task.family);
+      const evidence = await page.locator(".zone").evaluateAll(zones => zones.map(zone => {
+        const surface = zone.querySelector(".island-surface");
+        return {
+          asset: getComputedStyle(surface).backgroundImage,
+          size: [surface.offsetWidth, surface.offsetHeight],
+          tokens: [...zone.querySelectorAll(".sprite")].map(sprite => ({
+            asset: getComputedStyle(sprite).backgroundImage,
+            size: [sprite.offsetWidth,sprite.offsetHeight]
+          }))
+        };
+      }));
+      expect(evidence.length).toBeGreaterThan(0);
+      for (const zone of evidence) {
+        expect(zone.asset).toContain("organic-ground.png");
+        expect(zone.size.every(value => value > 0)).toBe(true);
+        for (const token of zone.tokens) {
+          expect(token.asset).toMatch(/pixellab.*lumi.*\.png/);
+          expect(token.size.every(value => value > 0)).toBe(true);
+        }
+      }
+      await writeFile(info.outputPath(task.family + "-szene.json"), JSON.stringify(evidence));
       await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath(task.family + ".png") });
     }
     await solve(page, task);

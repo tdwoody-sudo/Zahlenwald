@@ -1,6 +1,6 @@
 import { playGameSound } from "../story-scenes.js";
 
-function narrateComic(chapter, caption) {
+function narrateComic(chapter, caption, level = 1) {
   const turns = (chapter.dialogue ?? [["", chapter.text]]).map(([speaker, text]) => ({
     speaker, text, words: [...text.matchAll(/\S+/gu)]
   })).filter(turn => turn.words.length);
@@ -56,7 +56,7 @@ function narrateComic(chapter, caption) {
     const { source, volume, speechStart = 0, speechEnd } =
       typeof recording === "string" ? { source: recording } : recording;
     const track = new Audio(source);
-    if (volume !== undefined) track.volume = volume;
+    track.volume = (volume ?? 1) * level;
     audio = track;
     const words = turns.slice(from, to + 1).flatMap((turn, i) =>
       turn.words.map((word, index) => ({
@@ -87,14 +87,9 @@ function narrateComic(chapter, caption) {
     track.addEventListener("ended", () => finish(onEnd), { once: true });
     const recovery = error => finish(() => {
       track.pause();
-      if (error?.name === "NotAllowedError") {
-        show(from, turns[from].words.length);
-        playGameSound("comicVoiceEnd");
-      } else if (track.currentTime > speechStart) {
-        onEnd();
-      } else {
-        onError();
-      }
+      const id = typeof recording === "string" ? chapter.image : recording.id;
+      console.warn("Sprachaufnahme nicht abspielbar:", id, source, error?.name ?? track.error?.code);
+      onError();
     });
     track.addEventListener("error", recovery, { once: true });
     void track.play().then(sync, recovery);
@@ -141,6 +136,7 @@ function narrateComic(chapter, caption) {
     utterance = speech;
     speech.lang = "de-DE";
     speech.rate = .87;
+    speech.volume = level;
     speech.onstart = () => {
       clearTimeout(timer);
       timer = setTimeout(pace, 300);

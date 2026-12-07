@@ -5,7 +5,7 @@ import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector, TaskFamilyRegistry } from "./reference/learning-engine.js";
 import { action, canConfirm, confirmAction, count, initial, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
-import { button, installDrag, moveToken, renderBoard } from "./numari.js";
+import { button, installDrag, moveToken, prepareBoard, renderBoard } from "./numari.js";
 import { animate, playDeparture } from "./animation.js";
 import { playGameSound, storyLibrary } from "./story-scenes.js";
 import { narrateComic } from "./reference/comic-audio.js";
@@ -25,13 +25,14 @@ if (pixelLab) {
 }
 const board = $("board");
 const openNumberBook = numberBook($("book-dialog"), $("book"), $("close-book"));
-let data, active, selected, story, stopNarration, busy, feedback, sample;
+let data, active, selected, story, stopNarration, busy, feedback, sample, preparing;
 const profile = () => sample ?? data.profiles[active];
 const character = () => characters.find(c => c.id === active);
 const learner = () => profile().learning;
 const persist = () => { if (!sample) save(localStorage, data); };
 const task = () => learner().world.active;
 const stories = storyLibrary();
+const voiceVolume = () => profile().voiceVolume ?? 1;
 
 function stopVoice() {
   stopNarration?.();
@@ -44,6 +45,7 @@ function speak() {
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(spokenTask($("task").textContent));
   utterance.lang = "de-DE";
+  utterance.volume = voiceVolume();
   window.speechSynthesis.speak(utterance);
 }
 
@@ -51,6 +53,8 @@ function home() {
   stopVoice();
   active = null;
   sample = null;
+  preparing = null;
+  board.inert = false;
   story = null;
   $("forest").hidden = true;
   $("home").hidden = false;
@@ -75,14 +79,14 @@ function home() {
   }
 }
 
-function openSample(scene) {
+async function openSample(scene) {
   sample = playtestProfile(scene);
   active = sample.id;
   selected = feedback = story = null;
   $("home").hidden = true;
   $("forest").hidden = false;
   updateVoiceButton();
-  render();
+  if (await ready(task())) render();
 }
 
 async function open(id) {
@@ -142,18 +146,25 @@ function showStory(library, type, index) {
 
 function renderStory() {
   stopVoice();
+  $("help").hidden = true;
   const { library, type, index, scene } = story;
   $("task").textContent = type === "intro" ? "Das Abenteuer beginnt" : type === "arrival" ? "Ankunft über den Wolken" : type === "book" ? "Das Zauberzahlenbuch" :
     chapterMissions.find(m => m.id === type)?.title ?? "Ein neuer Zauber";
   const caption = document.createElement("p");
   caption.className = "caption";
-  board.replaceChildren(storyBook({
+  const book = storyBook({
     image: scene.image, caption,
     restart: () => showStory(library, type, 0),
     next: () => showStory(library, type, index + 1)
-  }));
-  if (profile().voice) stopNarration = narrateComic(scene, caption);
-  else caption.textContent = scene.dialogue.map(([name, text]) => name + ": " + text).join(" ");
+  });
+  const sceneUnderlay = !scene.image && board.querySelector(".game-scene");
+  if (sceneUnderlay) {
+    sceneUnderlay.inert = true;
+    sceneUnderlay.classList.add("scene-underlay");
+    board.replaceChildren(sceneUnderlay, book);
+  } else board.replaceChildren(book);
+  if (profile().voice) stopNarration = narrateComic(scene, caption, voiceVolume());
+  else caption.textContent = scene.dialogue.map(([name, text]) => name ? name + ": " + text : text).join(" ");
 }
 
 async function continueChapter(library = null) {
@@ -198,20 +209,58 @@ async function continueChapter(library = null) {
     next.draft = initial(next);
     persist();
   }
+  if (!await ready(next)) return;
   render();
   if (next.draft.departing) await depart();
   else speak();
 }
 
+async function ready(current) {
+  if (!current) return false;
+  const owner = profile();
+  const request = {};
+  preparing = request;
+  board.inert = true;
+  try {
+    await prepareBoard(current);
+    return preparing === request && active && profile() === owner && task() === current;
+  } catch (error) {
+    if (preparing === request && active && profile() === owner && task() === current) {
+      showSceneError(current, error);
+    }
+    return false;
+  } finally {
+    if (preparing === request) {
+      preparing = null;
+      board.inert = false;
+    }
+  }
+}
+
+function showSceneError(current, error) {
+  $("task").textContent = "Aufgabe konnte nicht geladen werden.";
+  const notice = document.createElement("p");
+  notice.className = "caption";
+  notice.setAttribute("role", "alert");
+  notice.textContent = current.id + " · " + error.message;
+  board.replaceChildren(notice, button("Erneut versuchen", () => void (sample ? openSample(playtestScenes.find(scene => scene[1] === current.family)) : continueChapter())));
+}
+
 function render(animateMovement = false) {
   const current = task();
+  $("help").hidden = Boolean(current.result);
   const before = new Map(animateMovement ? [...board.querySelectorAll("[data-token]")].map(node =>
     [node.dataset.token, node.getBoundingClientRect()]
   ) : []);
   const focus = document.activeElement?.dataset.token;
   $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
     current.result === "correct" ? solution(current) : feedback || prompt(current);
-  renderBoard(board, current, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
+  try {
+    renderBoard(board, current, { onToken, onZone, onAnswer, onConfirm, onNext }, selected);
+  } catch (error) {
+    showSceneError(current, error);
+    return;
+  }
   if (before.size) {
     for (const node of board.querySelectorAll("[data-token]")) {
       const start = before.get(node.dataset.token);
@@ -314,10 +363,12 @@ function onAnswer(answer) {
       if (answer === 0) current.draft.tokens = current.draft.tokens.filter(token => token.community === "left");
       else current.draft.tokens.forEach(token => { token.group = "left"; });
     }
+    window.speechSynthesis?.cancel();
     playGameSound("taskComplete");
   }
   persist();
   render();
+  if (result === "correct" || result === "retry") speak();
 }
 
 async function depart() {
@@ -387,6 +438,7 @@ installDrag(board, (id, target, zone) => {
 $("menu").onclick = () => {
   if (busy) return;
   $("replay-arrival").hidden = Boolean(story) || !profile().story.seen.includes("arrival");
+  $("voice-volume").value = String(Math.round(100 * voiceVolume()));
   $("chapter-progress").hidden = !pixelLab || Boolean(sample);
   $("chapter-progress").value = learner().world.completed.length;
   $("menu-dialog").showModal();
@@ -418,6 +470,20 @@ function updateVoiceButton() {
   $("voice").textContent = profile().voice ? "🔊" : "🔇";
 }
 
+$("voice-volume").onchange = event => {
+  profile().voiceVolume = Number(event.currentTarget.value) / 100;
+  persist();
+};
+$("replay-voice").onclick = () => {
+  if (busy || board.inert) return;
+  if (!profile().voice) {
+    profile().voice = true;
+    updateVoiceButton();
+    persist();
+  }
+  if (story) renderStory();
+  else speak();
+};
 $("voice").onclick = () => {
   profile().voice = !profile().voice;
   persist();

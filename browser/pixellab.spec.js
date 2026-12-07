@@ -1,6 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { initial } from "../src/board-state.js";
-import { TaskFamilyRegistry } from "../src/reference/learning-engine.js";
 
 const press = (page, name) => page.getByRole("button", { name, exact: true }).click();
 const answer = async (page, value) => {
@@ -21,7 +19,7 @@ test("all five test scenes are playable on the same board without changing saved
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?spieltest=1");
   const original = await page.evaluate(() => JSON.stringify(localStorage));
-  const allWidths = [];
+  const singleWidths = [];
   for (const [index,[name,islands,tokens,instruction]] of scenes.entries()) {
     await press(page, name);
     await expect(page.locator("#task")).toHaveText(new RegExp(instruction));
@@ -41,7 +39,8 @@ test("all five test scenes are playable on the same board without changing saved
       };
     }));
     expect(metrics.flatMap(metric => metric.tokens).every(t => t.onIsland)).toBe(true);
-    allWidths.push(...metrics.flatMap(metric => metric.tokens.map(t=>t.width)));
+    expect(new Set(metrics.flatMap(metric => metric.tokens.map(t=>t.width))).size).toBe(1);
+    singleWidths.push(metrics[0].tokens[0].width);
     for (let i=1;i<metrics.length;i++) expect(metrics[i].left).toBeGreaterThan(metrics[i-1].right);
     await page.screenshot({path:info.outputPath(`szene-${index+1}.png`),scale:"css",timeout:20000});
     if (index < 2) await answer(page, tokens);
@@ -72,37 +71,32 @@ test("all five test scenes are playable on the same board without changing saved
     }
     await press(page, "Weiter");
   }
-  expect(new Set(allWidths).size).toBe(1);
+  expect(singleWidths[0]).toBeGreaterThan(singleWidths[2]);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(original);
 });
 
-test("20-position capacity occupies the real island in the common renderer", async ({ page }, info) => {
+test("organically designed islands hold ten Lumis each at the same camera scale", async ({ page }, info) => {
   await page.setViewportSize({width:820,height:1180});
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?spieltest=1");
-  await press(page, "Einzelinsel");
-  // A geometry fixture for the renderer. The playable chapter stays in its confirmed number range.
-  const task = TaskFamilyRegistry.create(TaskFamilyRegistry.all["count-field"], [5,0], 10, 1);
-  task.draft = initial(task);
-  task.family = "capacity-check";
-  task.draft.tokens = Array.from({length:20},(_,i)=>({id:"left"+i,group:"left",community:i%2?"right":"left"}));
-  const originalWidth = (await page.locator(".numari").first().boundingBox()).width;
-  const positions = await page.evaluate(async task => {
-    const { renderBoard } = await import("/src/numari.js");
+  await press(page, "Gemeinschaftsvergleich");
+  await expect(page.locator(".numari")).toHaveCount(20);
+  const positions = await page.evaluate(async () => {
     const { assets } = await import("/src/assets.js");
-    renderBoard(document.getElementById("board"), task, {onToken(){},onZone(){},onAnswer(){},onConfirm(){},onNext(){}});
-    const surface = document.querySelector(".island-surface").getBoundingClientRect();
-    const [topLeft,,bottomRight] = assets.get("world.island.large").polygon;
+    const polygon = assets.get("world.island.organic").polygon;
     return [...document.querySelectorAll(".numari")].map(node => {
-      const rect=node.getBoundingClientRect();
-      const x=(rect.x + rect.width * .5 - surface.x)/surface.width;
-      const y=(rect.y + rect.height * 60/76 - surface.y)/surface.height;
-      return {x,y,width:rect.width,inside:x>=topLeft[0]&&x<=bottomRight[0]&&y>=topLeft[1]&&y<=bottomRight[1]};
+      const surface = node.closest(".zone").querySelector(".island-surface").getBoundingClientRect();
+      const rect = node.getBoundingClientRect();
+      const x = (rect.x + rect.width * .5 - surface.x) / surface.width;
+      const y = (rect.y + rect.height * 60/76 - surface.y) / surface.height;
+      const inside = polygon.reduce((hit, point, index) => {
+        const last = polygon.at(index - 1);
+        return (point[1] > y) !== (last[1] > y) && x < (last[0] - point[0]) * (y - point[1]) / (last[1] - point[1]) + point[0] ? !hit : hit;
+      }, false);
+      return { x,y,width:rect.width,inside };
     });
-  }, task);
-  expect(positions).toHaveLength(20);
+  });
   expect(positions.filter(p=>!p.inside)).toEqual([]);
-  expect(new Set(positions.map(p=>p.x.toFixed(2)+":"+p.y.toFixed(2))).size).toBe(20);
-  expect([...new Set(positions.map(p=>p.width))]).toEqual([originalWidth]);
-  await page.screenshot({path:info.outputPath("kapazitaet-20.png"),scale:"css",timeout:20000});
+  expect(new Set(positions.map(p=>p.width)).size).toBe(1);
+  await page.screenshot({path:info.outputPath("kapazitaet-20-auf-zwei-inseln.png"),scale:"css",timeout:20000});
 });

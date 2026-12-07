@@ -17,22 +17,52 @@ export function createLibrary(manifest, developmentMode) {
 
 const options = new URLSearchParams(globalThis.location?.search);
 export const releaseMode = options.get("release") === "1";
-const skin = options.get("skin") === "contrast";
-export const pixelLab = !releaseMode && !skin;
-const manifest = skin ? {
-  ...development,
-  assets: Object.fromEntries(Object.entries(development.assets).map(([id, entry]) =>
-    [id, entry.shape === "lumi" ? { ...entry, color: id.endsWith("gold") ? "#fff0a0" : "#6ae4df" } : entry]))
-} : development;
-if (production.version !== manifest.version || production.worldUnit !== manifest.worldUnit) {
+export const pixelLab = !releaseMode;
+if (production.version !== development.version || production.worldUnit !== development.worldUnit) {
   throw Error("Inkompatibles Produktionsmanifest");
 }
-export const assets = createLibrary({ ...manifest, assets: { ...manifest.assets, ...(pixelLab ? candidate.assets : {}), ...production.assets } }, !releaseMode);
+
+const original = candidate.assets["world.islands.candidates.island-plain"];
+const organicId = "world.island.organic";
+const organic = {
+  ...original, file: "assets/pixellab/world/islands/organic-ground.png",
+  size: [233, 173], capacity: 10, foot: [.5, .47],
+  polygon: [[.15,.20],[.85,.20],[.90,.38],[.78,.53],[.22,.53],[.10,.38]]
+};
+export const assets = createLibrary({
+  ...development,
+  assets: { ...development.assets, ...candidate.assets, [organicId]: organic, ...production.assets }
+}, !releaseMode);
 export const islandIds = ["world.island.small", "world.island.medium", "world.island.large"];
-export const chapterAssets = ["world.sky", ...islandIds, "character.lumi.gold", "character.lumi.blue", "world.portal"];
+export const chapterAssets = ["world.sky", organicId, "character.lumi.gold", "character.lumi.blue", "world.portal"];
 
 export function islandForCapacity(count) {
-  return islandIds.find(id => assets.get(id)?.capacity >= count);
+  return assets.get(organicId)?.capacity >= count ? organicId : null;
+}
+
+const decodedImages = new Map();
+
+export function loadSceneAssets(ids) {
+  const files = new Map();
+  for (const id of ids) {
+    const entry = assets.get(id);
+    if (!entry) return Promise.reject(Error("Asset-ID fehlt: " + id));
+    for (const path of [entry.file, ...[...Object.values(entry.animations ?? {}), ...(entry.variants ?? [])].map(clip => clip.file)].filter(Boolean)) {
+      files.set(path, id);
+    }
+  }
+  return Promise.all([...files].map(([path, id]) => {
+    if (!decodedImages.has(path)) {
+      const image = new Image();
+      image.src = path;
+      const decoded = image.decode().catch(() => {
+        decodedImages.delete(path);
+        throw Error(id + " · " + path);
+      });
+      decodedImages.set(path, decoded);
+    }
+    return decodedImages.get(path);
+  }));
 }
 
 export const comicSource = id => assets.get("story." + id)?.file ?? `assets/comics/${id}.webp`;

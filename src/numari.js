@@ -1,5 +1,5 @@
 import { animateLumi, playVisualClip } from "./animation.js";
-import { applyAsset, assets, islandForCapacity } from "./assets.js";
+import { applyAsset, assets, islandForCapacity, loadSceneAssets } from "./assets.js";
 import { action, canConfirm, equationChoices, movementZones, travelCount } from "./board-state.js";
 import { expected } from "./families.js";
 
@@ -31,13 +31,13 @@ function piece(token, task, paired, selected, actionable) {
   node.classList.toggle("celebrate", task.result === "correct");
   node.setAttribute("aria-pressed", String(selected || paired || traveler));
   if (!actionable) node.tabIndex = -1;
-  if (traveler && assets.get("effects.selection.ring")) {
+  if ((traveler || paired || selected) && assets.get("effects.selection.ring")) {
     const ring = make("span", { class: "selection-ring", "aria-hidden": "true" });
     node.append(ring);
     playVisualClip(ring, assets.get("effects.selection.ring").variants[0]);
   }
   node.append(make("span", { class: "sprite", "aria-hidden": "true" }));
-  animateLumi(node, task.result === "correct" ? "joy" : node.classList.contains("dropping") ? "drop" : "idle");
+  animateLumi(node, task.result === "correct" ? "joy" : node.classList.contains("dropping") ? "drop" : selected ? "wave" : "idle");
   return node;
 }
 
@@ -99,42 +99,39 @@ function connections(board, pairs) {
   }
 }
 
+function scenePlan(task) {
+  const visible = groups(task).map(group => ({ group, tokens: zoneTokens(group, task) }));
+  const counts = visible.map(({ tokens }) => tokens.length);
+  const islandId = islandForCapacity(Math.max(...counts));
+  if (!islandId) throw Error("Keine Originalinsel für " + Math.max(...counts) + " Lumis auf einer Fläche");
+  return { visible, islandId, portal: task.layout === "travel" && task.draft.phase !== "move" };
+}
+
+export async function prepareBoard(task) {
+  const plan = scenePlan(task);
+  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.burst-a", "effects.selection.ring"];
+  if (task.layout === "travel") ids.push("world.portal");
+  if (task.layout === "pair" || task.kind === "join") ids.push("effects.pairing.thread", "effects.pairing.ribbon");
+  await loadSceneAssets(ids);
+}
+
 export function renderBoard(board, task, controls, selected) {
   const d = task.draft;
   const { onToken, onZone, onAnswer, onConfirm, onNext } = controls;
-  const visible = groups(task);
+  const plan = scenePlan(task);
+  const { visible, islandId } = plan;
   const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
-  const largestGroup = Math.max(...visible.map(group => zoneTokens(group, task).length));
-  const movableCount = d.phase === "move" ? d.tokens.length : 0;
-  const structure = ["five", "mixed"].includes(task.layout) ? 10 : 0;
-  const rearranged = task.layout === "reordered" && largestGroup > 6 ? 20 : 0;
-  const islandId = islandForCapacity(Math.max(largestGroup, movableCount, structure, rearranged));
-  if (!islandId) throw Error("Keine Insel mit ausreichender Kapazität");
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
   const choosing = !task.result && ["compare", "select", "split-choice"].includes(task.kind) && d.phase === "answer" && task.mechanic !== "pair-number";
-  for (const group of visible) {
+  for (const { group, tokens } of visible) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
     const island = applyAsset(zone, islandId);
     zone.dataset.capacity = island.capacity;
-    zone.style.setProperty("--island-rows", island.rows ?? 2);
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
-    if (visible.length === 1 && task.family === "count-field" && assets.get("world.islands.candidates.island-plain")) {
-      applyAsset(floor, "world.islands.candidates.island-plain");
-      floor.classList.add("prefab-island");
-    }
-    const decor = [
-      [group === "goal" ? "world.vegetation.bushes.bush-01" : "world.vegetation.grass.grass-01", "grass"],
-      [group === "right" ? "world.vegetation.mushrooms.mushroom-01" : "world.vegetation.flowers.flower-02", "flower"]
-    ];
-    for (const [id, position] of decor) {
-      if (!assets.get(id)) continue;
-      const object = make("span", { class: "island-decoration " + position, "aria-hidden": "true" });
-      applyAsset(object, id);
-      floor.append(object);
-    }
+    if (group === "left" && plan.portal) zone.append(portal(task, onConfirm));
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
       (task.help >= 2 && group === "left" && task.kind === "five-add");
     if (five && task.help >= 2 && !task.result) zone.classList.add("hint-five");
@@ -162,7 +159,6 @@ export function renderBoard(board, task, controls, selected) {
     herd.classList.toggle("reordered", task.layout === "reordered" && d.rearranged);
     if (group === "wagon") zone.classList.add("source-island");
     if (task.layout === "swap") herd.classList.add("swap-row");
-    const tokens = zoneTokens(group, task);
     if (d.rearranged) tokens.reverse();
     for (const [i, token] of tokens.entries()) {
       const animal = piece(token, task, d.pairs.some(pair => pair.includes(token.id)), selected === token.id, actionable);
@@ -180,14 +176,6 @@ export function renderBoard(board, task, controls, selected) {
       equal.className = "equal";
       field.append(equal);
     }
-  }
-  if (task.layout === "travel" && d.phase !== "move") scene.append(portal(task, onConfirm));
-  const pond = assets.get("world.island.pond");
-  if (pond && task.family === "count-field") {
-    const distant = make("span", { class: "distant-island", "aria-hidden": "true" });
-    applyAsset(distant, "world.island.pond");
-    scene.append(distant);
-    playVisualClip(distant, pond.animations.idle);
   }
   scene.append(field);
   const actions = make("div", { class: "task-actions" });
@@ -227,6 +215,23 @@ export function renderBoard(board, task, controls, selected) {
   scene.append(actions);
   board.replaceChildren(scene);
   connections(board, d.pairs);
+  if (task.kind === "join" && selected) {
+    const source = board.querySelector(`[data-token="${selected}"]`)?.closest(".zone");
+    const goal = board.querySelector('[data-zone="goal"]');
+    if (source && source !== goal && goal) {
+      const area = board.getBoundingClientRect();
+      const from = source.getBoundingClientRect();
+      const to = goal.getBoundingClientRect();
+      const dx = to.x + to.width / 2 - from.x - from.width / 2;
+      const dy = to.y + to.height * .45 - from.y - from.height * .45;
+      const ribbon = make("span", { class: "pair-line island-link", "aria-hidden": "true" });
+      Object.assign(ribbon.style, { left: from.x + from.width / 2 - area.x + "px",
+        top: from.y + from.height * .45 - area.y + "px", width: Math.hypot(dx, dy) + "px",
+        transform: `rotate(${Math.atan2(dy, dx)}rad)` });
+      board.append(ribbon);
+      playVisualClip(ribbon, assets.get("effects.pairing.ribbon").variants[0]);
+    }
+  }
 }
 
 export function installDrag(board, move) {

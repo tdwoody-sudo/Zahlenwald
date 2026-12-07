@@ -514,3 +514,101 @@ body:has(#book-dialog[open]) .book-cover { visibility: hidden; }
   top: calc(50% - var(--unit) * 1.83);
 }
 [data-asset-pack="pixellab"] .zone[data-capacity="20"] .island-decoration { display: none; }
+
+/* Original organic ground. The camera scales the island and its projected board together. */
+body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-image); }
+[data-asset-pack="pixellab"] .island-world {
+  width: 100%;
+  gap: clamp(8px, 2cqw, 28px);
+  --island-width: min(58cqw, 114cqh, 780px);
+  --unit: calc(var(--island-width) / 7.4);
+}
+[data-asset-pack="pixellab"] .island-world[data-count="2"] {
+  --island-width: min(45cqw, 69cqh, 475px);
+}
+[data-asset-pack="pixellab"] .island-world[data-count="3"] {
+  --island-width: min(31cqw, 64cqh, 415px);
+}
+[data-asset-pack="pixellab"] .island-world .zone {
+  flex: 0 0 var(--island-width);
+  width: var(--island-width);
+  max-width: none;
+  min-height: 0;
+  aspect-ratio: 233 / 173;
+  padding: 0;
+}
+[data-asset-pack="pixellab"] .zone .island-surface {
+  inset: 0;
+  width: auto;
+  height: auto;
+  translate: none;
+  background-size: contain;
+}
+[data-asset-pack="pixellab"] .zone .herd {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  translate: -50% -50%;
+  width: calc(5 * var(--unit));
+  max-width: none;
+  min-height: 0;
+}
+[data-asset-pack="pixellab"] .zone .herd.five {
+  height: calc(1.76 * var(--unit));
+  grid-auto-rows: calc(.88 * var(--unit));
+}
+[data-asset-pack="pixellab"] .zone .five-grid {
+  top: 33%;
+  width: calc(5 * var(--unit));
+  height: calc(1.76 * var(--unit));
+  transform: translate(-50%, -50%);
+  mix-blend-mode: normal;
+}
+[data-asset-pack="pixellab"] .herd.scatter .numari:nth-child(3n+1) { translate: 0 calc(-.09 * var(--unit)); }
+[data-asset-pack="pixellab"] .herd.scatter .numari:nth-child(3n+2) { translate: 0 calc(.09 * var(--unit)); }
+[data-asset-pack="pixellab"] .numari::before {
+  content: "";
+  position: absolute;
+  inset: 72% 21% 15%;
+  background: #17231685;
+  border-radius: 50%;
+  pointer-events: none;
+}
+[data-asset-pack="pixellab"] .zone .hidden-part {
+  position: absolute;
+  top: 33%;
+  translate: 0 -50%;
+  width: 53%;
+  height: 32%;
+}
+[data-asset-pack="pixellab"] .zone > .portal {
+  top: 15%;
+  width: calc(1.7 * var(--unit));
+  translate: -50% -79%;
+}
+[data-asset-pack="pixellab"] .game-scene[data-layout="travel"] .island-world {
+  --island-width: min(58cqw, 101cqh, 725px);
+  padding-top: min(10cqh, 64px);
+}
+[data-asset-pack="pixellab"] .island-world > .equal {
+  position: absolute;
+  bottom: 3%;
+  z-index: 3;
+}
+@media (max-width: 620px) {
+  [data-asset-pack="pixellab"] .island-world[data-count="1"] { --island-width: min(78cqw, 77cqh); }
+  [data-asset-pack="pixellab"] .island-world[data-count="3"] { --island-width: min(43cqw, 43cqh); }
+}
+.volume-label { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+.volume-label input { min-width: 90px; accent-color: #537952; }
+#board [role="alert"] { margin: auto; overflow-wrap: anywhere; max-width: 95%; }
+
+.island-link { opacity: .7; height: 14px; }
+.scene-underlay { opacity: .53; pointer-events: none; }
+.scene-underlay .task-actions { visibility: hidden; }
+.scene-underlay + .companion-dialogue {
+  position: absolute;
+  inset: auto 0 2%;
+  z-index: 4;
+  min-height: 0;
+}

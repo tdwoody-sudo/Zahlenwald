@@ -59,7 +59,7 @@ test("unknown rescue state uses neutral lines while the confirmed journey versio
   await expect(page.locator(".caption")).toContainText(id==="luna"?"haben sich zu einem kleinen Fest versammelt":"Die Lumis haben uns eingeladen");
 });
 
-test("changing the test asset library preserves an in-progress transfer and release blocks missing production art", async ({page,isMobile}, info) => {
+test("reload preserves an in-progress transfer and release blocks missing production art", async ({page,isMobile}, info) => {
   const id=isMobile?"amelia":"luna";
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
@@ -68,15 +68,14 @@ test("changing the test asset library preserves an in-progress transfer and rele
   await saveFixture(page,id,0,["intro","arrival","I01"],undefined,task);
   await press(page,"Weiterspielen");
   const lumi=page.locator('[data-token="wagon0"]');
-  const before=await lumi.evaluate(node=>getComputedStyle(node).getPropertyValue("--asset-color"));
   await lumi.click();
   await press(page,"Erste Gemeinschaft");
   const saved=(await states(page)).profiles[id].learning.world.active;
   expect(saved.draft.tokens.find(token=>token.id==="wagon0").group).toBe("left");
-  await page.goto("/?skin=contrast");
+  await page.reload();
   await press(page,"Weiterspielen");
   expect((await states(page)).profiles[id].learning.world.active).toEqual(saved);
-  expect(await lumi.evaluate(node=>getComputedStyle(node).getPropertyValue("--asset-color"))).not.toBe(before);
+  await expect(lumi.locator(".sprite")).toHaveCSS("background-image",/pixellab.*idle\.png/);
   const widths=await page.locator(".numari").evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().width));
   expect(new Set(widths).size).toBe(1);
   await expect(page.locator(".island-surface")).toHaveCount(2);
