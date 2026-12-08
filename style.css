@@ -616,8 +616,6 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
 /* The drag layer keeps the real atlas, world size, and pointer-to-sprite offset. */
 .drag-proxy { translate: none; }
 .drag-source { visibility: hidden; }
-.numari[data-direction="left"] .sprite { transform: scaleX(-1) rotate(5deg); }
-.numari[data-direction="right"] .sprite { transform: rotate(5deg); }
 .numari[aria-pressed=true]:not(.paired) { outline: none; }
 .numari[aria-pressed=true] .sprite {
   filter: drop-shadow(0 0 2px #fff3a7af) drop-shadow(0 0 5px #ffe58d75);
@@ -703,8 +701,10 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
 [data-asset-pack="pixellab"] .source-prototype .zone[data-zone="wagon"] {
   width: min(72cqw, 88cqh, calc(var(--island-width) * 1.65));
   align-self: start;
+  aspect-ratio: 1;
+  translate: 0 -7%;
 }
-[data-asset-pack="pixellab"] .source-prototype .zone[data-zone="wagon"] .herd { top: 25%; }
+[data-asset-pack="pixellab"] .source-prototype .zone[data-zone="wagon"] .herd { top: 38%; }
 [data-asset-pack="pixellab"] .zone :is(.herd.five, .five-grid) {
   top: 35%;
   width: calc(4.55 * var(--unit));

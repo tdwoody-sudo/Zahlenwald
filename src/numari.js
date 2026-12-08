@@ -127,12 +127,15 @@ function scenePlan(task) {
   const counts = visible.map(({ tokens }) => tokens.length);
   const islandId = islandForCapacity(Math.max(...counts));
   if (!islandId) throw Error("Keine Originalinsel für " + Math.max(...counts) + " Lumis auf einer Fläche");
-  return { visible, islandId, portal: task.layout === "travel" && task.draft.phase !== "move" };
+  const sourcePrototype = visible.length === 2 && ["add", "five-add"].includes(task.kind)
+    && new URLSearchParams(location.search).get("quellinsel") === "1";
+  return { visible, islandId, sourcePrototype, portal: task.layout === "travel" && task.draft.phase !== "move" };
 }
 
 export async function prepareBoard(task) {
   const plan = scenePlan(task);
   const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.burst-a"];
+  if (plan.sourcePrototype) ids.push("world.island.pond");
   if (task.kind === "part") ids.push("world.vegetation.bushes.bush-01");
   if (task.layout === "travel") ids.push("world.portal");
   if (task.layout === "pair" || task.kind === "join") ids.push("effects.pairing.thread", "effects.pairing.ribbon");
@@ -146,9 +149,7 @@ export function renderBoard(board, task, controls, selected) {
   const { visible, islandId } = plan;
   const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
-  if (visible.length === 2 && ["add", "five-add"].includes(task.kind) && new URLSearchParams(location.search).get("quellinsel") === "1") {
-    field.classList.add("source-prototype");
-  }
+  field.classList.toggle("source-prototype", plan.sourcePrototype);
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
   const choosing = !task.result && ["compare", "select", "split-choice"].includes(task.kind) && d.phase === "answer" && task.mechanic !== "pair-number";
@@ -159,6 +160,10 @@ export function renderBoard(board, task, controls, selected) {
     if (visible.length > 1) zone.classList.add("community-mark");
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
+    if (plan.sourcePrototype && group === "wagon") {
+      const pond = applyAsset(floor, "world.island.pond");
+      void playVisualClip(floor, pond.animations.idle);
+    }
     if (group === "left" && plan.portal) zone.append(portal(task, onConfirm));
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
       (task.help >= 2 && group === "left" && task.kind === "five-add");
@@ -270,7 +275,7 @@ export function installDrag(board, move) {
     if (drag) return;
     const rect = token.getBoundingClientRect();
     drag = { token, pointer: event.pointerId, x: event.clientX, y: event.clientY,
-      offsetX: event.clientX - rect.x, offsetY: event.clientY - rect.y, lastX: event.clientX };
+      offsetX: event.clientX - rect.x, offsetY: event.clientY - rect.y };
   });
   const cleanup = () => {
     drag?.proxy?.remove();
@@ -287,15 +292,12 @@ export function installDrag(board, move) {
       Object.assign(drag.proxy.style, { width: rect.width + "px", height: rect.height + "px" });
       drag.proxy.style.setProperty("--unit", rect.width + "px");
       document.body.append(drag.proxy);
-      animateLumi(drag.proxy, "fly", event.clientX - drag.x);
+      animateLumi(drag.proxy, "fly");
       drag.token.classList.add("drag-source");
     }
     if (drag.proxy) {
       Object.assign(drag.proxy.style, { left: event.clientX - drag.offsetX + "px", top: event.clientY - drag.offsetY + "px" });
-      if (Math.abs(event.clientX - drag.lastX) > 2) {
-        drag.proxy.dataset.direction = event.clientX < drag.lastX ? "left" : "right";
-      }
-      drag.lastX = event.clientX;
+
     }
   });
   window.addEventListener("pointerup", event => {

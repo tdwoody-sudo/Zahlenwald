@@ -6,6 +6,9 @@ test("source island keeps sprite size through fly, drop and idle", async ({ page
   await page.goto("/?spieltest=1&quellinsel=1");
   await press(page, "Quellinsel-Prototyp");
   const source = page.locator('[data-zone="wagon"]');
+  const pond = source.locator(".island-surface");
+  await expect(pond).toHaveCSS("background-image", /pond-loop\.png/);
+  expect(await pond.evaluate(node => node.getAnimations()[0].effect.getTiming().iterations)).toBe(Infinity);
   const target = page.locator('[data-zone="left"]');
   const lumi = source.locator(".numari").first();
   const id = await lumi.getAttribute("data-token");
@@ -24,6 +27,7 @@ test("source island keeps sprite size through fly, drop and idle", async ({ page
   await expect(proxy).toHaveAttribute("data-animation", "fly");
   await expect(proxy).toHaveCSS("opacity", "1");
   await expect(proxy.locator(".sprite")).toHaveCSS("background-image", /fly\.png/);
+  await expect(proxy.locator(".sprite")).toHaveCSS("transform", "none");
   const position = await proxy.boundingBox();
   expect(position.width).toBeCloseTo(from.width, 1);
   expect(position.height).toBeCloseTo(from.height, 1);

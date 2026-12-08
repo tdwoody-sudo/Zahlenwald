@@ -19,12 +19,10 @@ export function animate(element, frames, options) {
     .finished.catch(() => {});
 }
 
-export function animateLumi(element, channel, direction = 0) {
+export function animateLumi(element, channel) {
   const descriptor = assets.get(element.dataset.asset);
   const sprite = element.querySelector(".sprite");
   element.dataset.animation = channel;
-  if (channel === "fly" && direction) element.dataset.direction = direction < 0 ? "left" : "right";
-  else delete element.dataset.direction;
   const playback = playVisualClip(sprite, descriptor?.animations?.[channel]);
   if (["wave", "drop", "joy"].includes(channel)) {
     void playback.then(finished => {
@@ -54,7 +52,7 @@ export function playVisualClip(sprite, clip) {
 
 export async function moveLumi(node, dx, dy) {
   if (Math.hypot(dx, dy) >= 2 && !reduced()) {
-    animateLumi(node, "fly", -dx);
+    animateLumi(node, "fly");
     await animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
       { duration: 240, easing: "ease-out" });
   }
@@ -109,7 +107,7 @@ export async function playDeparture(board) {
     const x = gateBox.left + gateBox.width * openingX - rect.left - rect.width / 2;
     const y = gateBox.top + gateBox.height * openingY - rect.top - rect.height / 2;
     piece.classList.add("flying");
-    animateLumi(piece, "fly", x);
+    animateLumi(piece, "fly");
     await animate(piece, [
       { transform: "translate(0,0)" },
       { transform: `translate(${x}px,${y}px)` }
