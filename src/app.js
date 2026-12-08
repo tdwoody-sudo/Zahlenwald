@@ -401,16 +401,22 @@ function onConfirm() {
   }
 }
 
-function onNext() {
+async function onNext() {
   const current = task();
+  if (!current?.result || board.inert) return;
   feedback = selected = null;
   if (sample) return home();
+  board.inert = true;
   if (current.result === "demonstrated") {
     learner().world.active = null;
     MissionSelector.next(learner(), Date.now(), current);
   } else MissionSelector.advance(learner());
   persist();
-  void continueChapter();
+  try {
+    await continueChapter();
+  } finally {
+    if (!preparing) board.inert = false;
+  }
 }
 
 function showBook() {

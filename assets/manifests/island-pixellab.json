@@ -2005,6 +2005,139 @@
       ],
       "source": "ui.png",
       "sha256": "7557dd98844d6932dc96d25437bd10d2ec9c4977f4e3ec9aa51fa53f4b42398f"
+    },
+    "world.island.02": {
+      "status": "candidate",
+      "size": [
+        256,
+        256
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/dec8/island02.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 135
+          },
+          "loop": true
+        }
+      }
+    },
+    "world.island.03": {
+      "status": "candidate",
+      "size": [
+        256,
+        256
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/dec8/island03.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 160
+          },
+          "loop": true
+        }
+      }
+    },
+    "world.decor.far-a": {
+      "status": "candidate",
+      "size": [
+        48,
+        48
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/dec8/farA.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 180
+          },
+          "loop": true
+        }
+      }
+    },
+    "world.decor.far-b": {
+      "status": "candidate",
+      "size": [
+        48,
+        48
+      ],
+      "animations": {
+        "idle": {
+          "file": "assets/pixellab/dec8/farB.png",
+          "atlas": {
+            "frames": 9,
+            "columns": 3,
+            "rows": 3,
+            "duration": 180
+          },
+          "loop": true
+        }
+      }
+    },
+    "effects.selection.spiral": {
+      "status": "candidate",
+      "size": [
+        25,
+        45
+      ],
+      "variants": [
+        {
+          "file": "assets/pixellab/dec8/spiral.png",
+          "atlas": {
+            "frames": 23,
+            "columns": 5,
+            "rows": 5,
+            "duration": 50
+          },
+          "loop": false
+        }
+      ]
+    },
+    "effects.success.twinkle": {
+      "status": "candidate",
+      "size": [
+        161,
+        139
+      ],
+      "variants": [
+        {
+          "file": "assets/pixellab/dec8/twinkle.png",
+          "atlas": {
+            "frames": 30,
+            "columns": 6,
+            "rows": 5,
+            "duration": 125
+          },
+          "loop": false
+        }
+      ]
+    },
+    "world.ambient.butterflies": {
+      "status": "candidate",
+      "size": [
+        200,
+        150
+      ],
+      "variants": [
+        {
+          "file": "assets/pixellab/dec8/butterflies.png",
+          "atlas": {
+            "frames": 48,
+            "columns": 7,
+            "rows": 7,
+            "duration": 83
+          },
+          "loop": true
+        }
+      ]
     }
   }
 }

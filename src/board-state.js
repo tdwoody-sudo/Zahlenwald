@@ -122,7 +122,8 @@ export function spokenTask(text) {
     .replaceAll("+", " plus ").replaceAll("−", " minus ").replaceAll("=", " ergibt ");
 }
 
-const lumis = n => n === 1 ? "1 Lumi" : `${n} Lumis`;
+const words = ["keine", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"];
+const lumis = n => `${words[n] ?? n} ${n === 1 ? "Lumi" : "Lumis"}`;
 const objectLumis = n => n === 1 ? "einen Lumi" : lumis(n);
 const are = n => n === 1 ? "ist" : "sind";
 const waits = n => n === 1 ? "wartet" : "warten";
@@ -159,7 +160,7 @@ export function prompt(task) {
     build: `${a === 0 ? "Lass die Zielinsel leer" : "Hole " + objectLumis(a) + " von der Quellinsel"} und bestätige deine Menge.`,
     split: `Bringe von ${lumis(a)} genau ${b} auf die zweite Insel.`,
     organize: `${a === 0 ? "Lass das Fünferfeld leer und bestätige." : "Ordne " + objectLumis(a) + " im Fünferfeld."}`,
-    redistribute: `Hier stehen ${a} und ${lumis(b)}. Verteile sie anders und bestätige.`,
+    redistribute: `Zu Beginn ${a === 1 ? "steht" : "stehen"} auf einer Insel ${lumis(a)}. Auf der anderen ${b === 1 ? "steht" : "stehen"} ${lumis(b)}. Verteile sie anders, ohne ihre Gesamtzahl zu verändern.`,
     "build-missing": `${lumis(b)} ${are(b)} da. Stelle getrennt die Menge her, die bis ${a} fehlt.`,
     "round-trip": task.family === "missing-inverse" ? `Ergänze von ${b} auf ${lumis(a)}.` : `Hole ${b} zu ${lumis(a)}.`,
     discover: d.splits.length ? `${d.splits[0]} + ${a - d.splits[0]} = ${a}. Finde eine andere Aufteilung.` : "Finde eine Aufteilung der Lumis.",
@@ -172,7 +173,7 @@ export function prompt(task) {
   if (mechanic.endsWith("equation")) return kind === "add" ? "Welche Rechnung beschreibt die Ankunft?" : "Welche Rechnung passt zu dem, was du gesehen hast?";
   return ({
     count: "Wie viele Lumis siehst du?",
-    select: task.layout === "mixed" ? "Welche Gemeinschaft hat genauso viele Lumis wie das Fünferfeld?" : `Welche Gemeinschaft hat ${objectLumis(a)}?`,
+    select: task.layout === "mixed" ? "Welche Gemeinschaft hat genauso viele Lumis wie das Fünferfeld?" : a === 0 ? "Auf welcher Insel sind keine Lumis?" : `Auf welcher Insel ${are(a)} ${lumis(a)}?`,
     "split-choice": `Wo stehen nach der Umordnung ${lumis(a)}? Zusammen sind es immer noch ${a + b}.`,
     part: task.family === "inverse-groups" && task.params[2] === 2 ?
       `Zuerst ${a === 1 ? "war es" : "waren es"} ${lumis(a)}. ${lumis(b)} ${are(b)} geblieben. Wie viele sind abgereist und jetzt verdeckt?` :

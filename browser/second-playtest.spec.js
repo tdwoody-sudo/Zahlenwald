@@ -7,7 +7,7 @@ test("source island keeps sprite size through fly, drop and idle", async ({ page
   await press(page, "Quellinsel-Prototyp");
   const source = page.locator('[data-zone="wagon"]');
   const pond = source.locator(".island-surface");
-  await expect(pond).toHaveCSS("background-image", /pond-loop\.png/);
+  await expect(pond).toHaveCSS("background-image", /island02\.png/);
   expect(await pond.evaluate(node => node.getAnimations()[0].effect.getTiming().iterations)).toBe(Infinity);
   const target = page.locator('[data-zone="left"]');
   const lumi = source.locator(".numari").first();
@@ -34,6 +34,17 @@ test("source island keeps sprite size through fly, drop and idle", async ({ page
   expect(await proxy.locator(".sprite").evaluate(node => node.getAnimations()[0].effect.getTiming().iterations)).toBe(Infinity);
   await page.evaluate(id => {
     window.lumiStages = [];
+    window.lumiVisibility = [];
+    const start = performance.now();
+    const sample = now => {
+      const visible = [...document.querySelectorAll(`[data-token="${id}"] .sprite`)].some(sprite => {
+        const style = getComputedStyle(sprite);
+        return style.visibility === "visible" && style.opacity !== "0" && style.backgroundImage !== "none";
+      });
+      window.lumiVisibility.push(visible);
+      if (now - start < 700) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
     new MutationObserver(records => records.forEach(record => {
       if (record.target.dataset?.token === id && record.attributeName === "data-animation") {
         window.lumiStages.push(record.oldValue, record.target.dataset.animation);
@@ -46,6 +57,7 @@ test("source island keeps sprite size through fly, drop and idle", async ({ page
   const moved = target.locator(`[data-token="${id}"]`);
   await expect(moved).toHaveAttribute("data-animation", "idle", {timeout:3000});
   expect(await page.evaluate(() => window.lumiStages)).toContain("drop");
+  expect(await page.evaluate(() => window.lumiVisibility)).not.toContain(false);
   await expect(proxy).toHaveCount(0);
 });
 
@@ -87,7 +99,10 @@ test("pair bands repeat the source graphic and the one-shot effect cleans itself
   const input = page.getByRole("textbox",{name:"Zahl"});
   await input.fill("0");
   await input.press("Enter");
-  await expect(page.locator(".zone .result-sparks")).toHaveCount(1);
+  const twinkle = page.locator(".zone .result-sparks");
+  await expect(twinkle).toHaveCount(1);
+  await expect(twinkle).toHaveCSS("background-image", /twinkle\.png/);
+  expect(await twinkle.evaluate(node => node.getAnimations()[0].effect.getTiming().duration)).toBe(3750);
   await expect(page.locator(".result-sparks")).toHaveCount(0);
 });
 

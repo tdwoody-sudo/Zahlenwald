@@ -16,6 +16,17 @@ export function button(text, fn, label = text) {
   return node;
 }
 
+const sceneDecor = ["world.decor.far-a", "world.decor.far-b", "world.ambient.butterflies",
+  "world.vegetation.bushes.bush-02", "world.vegetation.grass.grass-04"];
+
+function addScenery(parent, id, type, clip = "idle") {
+  const prop = make("span", { class: type, "aria-hidden": "true" });
+  const asset = applyAsset(prop, id);
+  parent.append(prop);
+  void playVisualClip(prop, asset.animations?.[clip] ?? asset.variants?.[0]);
+  return prop;
+}
+
 function piece(token, task, paired, selected, actionable) {
   const node = button("", () => {}, "Lumi " + (Number(token.id.match(/\d+$/)[0]) + 1));
   node.className = "numari";
@@ -31,6 +42,11 @@ function piece(token, task, paired, selected, actionable) {
   node.classList.toggle("celebrate", task.result === "correct");
   node.setAttribute("aria-pressed", String(selected || paired || traveler));
   if (!actionable) node.tabIndex = -1;
+  if (selected || traveler) {
+    const spiral = make("span", { class: "selection-spiral", "aria-hidden": "true" });
+    node.append(spiral);
+    void playVisualClip(spiral, assets.get("effects.selection.spiral").variants[0]).then(() => spiral.remove());
+  }
   node.append(make("span", { class: "sprite", "aria-hidden": "true" }));
   animateLumi(node, task.result === "correct" ? "joy" : node.classList.contains("dropping") ? "drop" : selected ? "wave" : "idle");
   return node;
@@ -134,8 +150,9 @@ function scenePlan(task) {
 
 export async function prepareBoard(task) {
   const plan = scenePlan(task);
-  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.burst-a"];
-  if (plan.sourcePrototype) ids.push("world.island.pond");
+  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.twinkle", "effects.selection.spiral", ...sceneDecor];
+  if (plan.sourcePrototype) ids.push("world.island.02");
+  if (plan.visible.length === 3) ids.push("world.island.03");
   if (task.kind === "part") ids.push("world.vegetation.bushes.bush-01");
   if (task.layout === "travel") ids.push("world.portal");
   if (task.layout === "pair" || task.kind === "join") ids.push("effects.pairing.thread", "effects.pairing.ribbon");
@@ -148,6 +165,8 @@ export function renderBoard(board, task, controls, selected) {
   const plan = scenePlan(task);
   const { visible, islandId } = plan;
   const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
+  addScenery(scene, sceneDecor[0], "distant-island distant-a");
+  addScenery(scene, sceneDecor[1], "distant-island distant-b");
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
   field.classList.toggle("source-prototype", plan.sourcePrototype);
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
@@ -157,12 +176,22 @@ export function renderBoard(board, task, controls, selected) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
     const island = applyAsset(zone, islandId);
     zone.dataset.capacity = island.capacity;
-    if (visible.length > 1) zone.classList.add("community-mark");
+
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
     if (plan.sourcePrototype && group === "wagon") {
-      const pond = applyAsset(floor, "world.island.pond");
+      const pond = applyAsset(floor, "world.island.02");
       void playVisualClip(floor, pond.animations.idle);
+    }
+    if (visible.length === 3 && group === (visible.some(item => item.group === "goal") ? "goal" : "reference")) {
+      zone.classList.add("island-with-trees");
+      const trees = applyAsset(floor, "world.island.03");
+      void playVisualClip(floor, trees.animations.idle);
+    } else if (!(plan.sourcePrototype && group === "wagon")) {
+      addScenery(zone, group === "right" ? sceneDecor[4] : sceneDecor[3], "edge-plant");
+    }
+    if (group === "left" || group === "forward") {
+      addScenery(zone, sceneDecor[2], "butterfly-layer");
     }
     if (group === "left" && plan.portal) zone.append(portal(task, onConfirm));
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
@@ -170,6 +199,7 @@ export function renderBoard(board, task, controls, selected) {
     if (five && task.help >= 2 && !task.result) zone.classList.add("hint-five");
     if (five) {
       const tiles = make("span", { class: "five-grid", "aria-hidden": "true" });
+      for (let i = 0; i < 10; i++) tiles.append(make("span"));
       zone.append(tiles);
     }
     const target = actionable && (d.phase === "travel" || d.phase === "move" && movementZones(task).includes(group)) || choosing && group !== "reference";
@@ -181,7 +211,7 @@ export function renderBoard(board, task, controls, selected) {
     if (group === "right" && task.kind === "part" && !task.result) {
       const cover = make("span", { class: "hidden-part", role: "img", "aria-label": "Verdeckte Teilmenge" });
       applyAsset(cover, "world.vegetation.bushes.bush-01");
-      cover.textContent = "?";
+
       zone.append(cover);
       field.append(zone);
       continue;
@@ -214,7 +244,7 @@ export function renderBoard(board, task, controls, selected) {
   scene.append(field);
   const actions = make("div", { class: "task-actions" });
   if (task.result) {
-    const burst = assets.get("effects.success.burst-a");
+    const burst = assets.get("effects.success.twinkle");
     if (task.result === "correct" && burst) {
       const spark = make("span", { class: "result-sparks", "aria-hidden": "true" });
       const target = task.kind === "join" ? "goal" : ["split", "build-missing"].includes(task.kind) ? "right" :

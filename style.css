@@ -617,13 +617,8 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
 .drag-proxy { translate: none; }
 .drag-source { visibility: hidden; }
 .numari[aria-pressed=true]:not(.paired) { outline: none; }
-.numari[aria-pressed=true] .sprite {
+.numari[aria-pressed=true]:not(:has(.selection-spiral)) .sprite {
   filter: drop-shadow(0 0 2px #fff3a7af) drop-shadow(0 0 5px #ffe58d75);
-}
-.zone.community-mark[data-zone="left"] .island-surface { border-bottom: 2px solid #e8bb5980; border-radius: 48%; }
-.zone.community-mark:is([data-zone="right"],[data-zone="wagon"]) .island-surface {
-  border-bottom: 2px dashed #7ed4f3a0;
-  border-radius: 48%;
 }
 [data-asset-pack="pixellab"] .zone .five-grid {
   border-radius: 10% / 25%;
@@ -717,3 +712,44 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
 [data-asset-pack="pixellab"] .numari:is(.counted,.hinted)::after { display: none; }
 [data-asset-pack="pixellab"] .numari:is(.counted,.hinted) .sprite { filter: drop-shadow(0 0 4px #fff3a7af); }
 [data-asset-pack="pixellab"] dialog::backdrop { background: transparent; }
+
+[data-asset-pack="pixellab"] .zone .five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  background: none;
+  border-radius: 0;
+}
+.five-grid span {
+  margin: 4%;
+  border: 1px solid #69512970;
+  border-radius: 24%;
+  background: #e9d0951d;
+}
+[data-asset-pack="pixellab"] .zone .hidden-part { filter: brightness(1.16) saturate(.8); }
+.game-scene .distant-island,
+.game-scene .edge-plant,
+.game-scene .butterfly-layer,
+.game-scene .selection-spiral { position: absolute; pointer-events: none; background-repeat: no-repeat; image-rendering: pixelated; }
+.game-scene .distant-island { z-index: 0; width: clamp(45px, 12cqw, 150px); aspect-ratio: 1; opacity: .44; }
+.game-scene .distant-a { left: 5%; top: 7%; }
+.game-scene .distant-b { right: 7%; bottom: 13%; width: clamp(36px, 9cqw, 115px); }
+.game-scene .island-world { z-index: 1; }
+.game-scene .edge-plant {
+  left: 15%; top: 18%;
+  width: min(12%, calc(.86 * var(--unit)));
+  aspect-ratio: 1.12;
+  background-image: var(--asset-image);
+  background-size: contain;
+  filter: drop-shadow(0 3px 2px #20261272);
+}
+.game-scene .butterfly-layer { right: -9%; top: -11%; width: 43%; aspect-ratio: 4 / 3; opacity: .55; z-index: 0; }
+.game-scene .selection-spiral { left: 50%; top: 28%; width: 46%; aspect-ratio: 25 / 45; translate: -50% -11%; z-index: 1; }
+.game-scene .selection-spiral + .sprite { z-index: 2; }
+[data-asset-pack="pixellab"] .zone.island-with-trees { aspect-ratio: 1; }
+[data-asset-pack="pixellab"] .zone.island-with-trees :is(.herd,.five-grid,.hidden-part) { top: 43%; }
+[data-asset-pack="pixellab"] .zone .result-sparks {
+  width: calc(3.3 * var(--unit));
+  aspect-ratio: 161 / 139;
+}
+.pair-line { z-index: 2; }

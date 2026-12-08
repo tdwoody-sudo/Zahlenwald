@@ -75,7 +75,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
       }));
       expect(evidence.length).toBeGreaterThan(0);
       for (const zone of evidence) {
-        expect(zone.asset).toContain("organic-ground.png");
+        expect(zone.asset).toMatch(/organic-ground\.png|dec8\/island03\.png/);
         expect(zone.size.every(value => value > 0)).toBe(true);
         for (const token of zone.tokens) {
           expect(token.asset).toMatch(/pixellab.*lumi.*\.png/);

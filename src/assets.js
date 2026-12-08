@@ -63,7 +63,7 @@ export function loadSceneAssets(ids) {
     if (!decodedImages.has(path)) {
       const image = new Image();
       image.src = path;
-      const decoded = image.decode().catch(() => {
+      const decoded = image.decode().then(() => image).catch(() => {
         decodedImages.delete(path);
         throw Error(id + " · " + path);
       });

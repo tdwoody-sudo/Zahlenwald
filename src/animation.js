@@ -45,7 +45,7 @@ export function playVisualClip(sprite, clip) {
   });
   atlasFrame(sprite, columns, rows, start);
   const animation = sprite.animate([...keyframes, keyframes.at(-1)], {
-    duration: frames * duration, iterations: clip.loop ? Infinity : 1, fill: "none"
+    duration: frames * duration, iterations: clip.loop ? Infinity : 1, fill: "both"
   });
   return animation.finished.then(() => true, () => false);
 }
