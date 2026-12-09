@@ -23,7 +23,8 @@ test("real intro audio plays in order and can be replayed, adjusted and muted", 
       const audio = new Native(...args);
       if (args[0]?.includes("/intro/")) {
         audio.playbackRate = 5;
-        audio.addEventListener("playing", () => window.recordings.push({ source:args[0], volume:audio.volume }));
+        // A buffered track can emit playing again when it resumes.
+        audio.addEventListener("playing", () => window.recordings.push({ source:args[0], volume:audio.volume }), { once:true });
       }
       return audio;
     };

@@ -4,7 +4,7 @@ import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector, TaskFamilyRegistry } from "./reference/learning-engine.js";
-import { action, canConfirm, confirmAction, count, initial, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
+import { action, canConfirm, confirmAction, count, initial, lumis, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
 import { button, installDrag, moveToken, prepareBoard, renderBoard } from "./numari.js";
 import { landingPath } from "./island-path.js";
 import { moveLumi, playDeparture } from "./animation.js";
@@ -300,8 +300,9 @@ function render(animateMovement = false, release = null) {
 function solution(current) {
   const answer = expected(current);
   if (current.kind === "compare" && current.mechanic === "compare") {
+    const larger = Math.max(current.a, current.b);
     return answer === 0 ? "Beide Gemeinschaften haben gleich viele Lumis." :
-      `Die Gemeinschaft mit ${Math.max(current.a, current.b)} Lumis ist größer.`;
+      `Die Gemeinschaft mit ${larger === 1 ? "einem Lumi" : lumis(larger)} ist größer.`;
   }
   if (current.kind === "discover" || current.kind === "split") {
     return `${count(current.draft, "left")} + ${count(current.draft, "right")} = ${current.a}`;
@@ -309,14 +310,14 @@ function solution(current) {
   if (current.kind === "swap") return `${current.a} + ${current.b} = ${current.a + current.b} und ${current.b} + ${current.a} = ${current.a + current.b}`;
   if (current.mechanic.includes("travel")) return `${current.a} − ${current.b} = ${current.a - current.b}`;
   if (current.kind === "story") return answer ? "Die Lumis kommen zu ihren Freunden auf die Insel." :
-    `${current.b} Lumis reisen weiter. ${current.a} Lumis bleiben auf der Insel.`;
+    `${lumis(current.b, true)} ${current.b === 1 ? "reist" : "reisen"} weiter. ${lumis(current.a, true)} ${current.a === 1 ? "bleibt" : "bleiben"} auf der Insel.`;
   if (current.kind === "round-trip") {
     const stay = keptAfterTravel(current);
     const away = travelCount(current);
     return `${stay} + ${away} = ${stay + away} und ${stay + away} − ${away} = ${stay}`;
   }
   if (current.kind === "redistribute") return `${count(current.draft, "left")} + ${count(current.draft, "right")} = ${answer}`;
-  return `${answer} Lumis`;
+  return lumis(answer, true);
 }
 
 function onToken(id) {

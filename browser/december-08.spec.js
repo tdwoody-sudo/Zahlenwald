@@ -149,3 +149,14 @@ test("K1 drag keeps the native sprite through flight and landing", async ({page,
   expect(await moved.evaluate(element => getComputedStyle(element, "::after").content)).toBe('"◇"');
   await page.screenshot({scale: "css", timeout: 20000, path: info.outputPath("nach-landung.png")});
 });
+
+test("the number result uses zero, singular and plural", async ({page}) => {
+  test.setTimeout(60_000);
+  for (const [amount, label] of [[0, "Keine Lumis"], [1, "Ein Lumi"], [2, "Zwei Lumis"]]) {
+    await openTask(page, "count-field", [amount, 0], 0);
+    const answer = page.getByRole("textbox", { name: "Zahl" });
+    await answer.fill(String(amount));
+    await answer.press("Enter");
+    await expect(page.locator("#task")).toHaveText(label);
+  }
+});

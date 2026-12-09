@@ -123,7 +123,10 @@ export function spokenTask(text) {
 }
 
 const words = ["keine", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"];
-const lumis = n => `${words[n] ?? n} ${n === 1 ? "Lumi" : "Lumis"}`;
+export function lumis(n, capitalized = false) {
+  const word = String(words[n] ?? n);
+  return `${capitalized ? word[0].toUpperCase() + word.slice(1) : word} ${n === 1 ? "Lumi" : "Lumis"}`;
+}
 const objectLumis = n => n === 1 ? "einen Lumi" : lumis(n);
 const are = n => n === 1 ? "ist" : "sind";
 const waits = n => n === 1 ? "wartet" : "warten";
@@ -154,7 +157,7 @@ export function prompt(task) {
   if (d.phase === "travel") return kind === "correct-travel"
     ? `Korrigiere die Reisegruppe. Genau ${lumis(b)} ${wants(b)} abreisen.`
     : b === 0 ? "Niemand reist ab. Bestätige die leere Reisegruppe." :
-      `Wähle ${b === 1 ? "einen Lumi" : b + " Lumis"} auf dieser Insel als Reisegruppe aus. Tippe dann auf das Lichttor.`;
+      `Wähle ${objectLumis(b)} auf dieser Insel als Reisegruppe aus. Tippe dann auf das Lichttor.`;
   if (d.phase === "pair") return "Verbinde je einen Lumi aus beiden Gemeinschaften. Schau, welche Lumis übrig bleiben.";
   if (d.phase === "move") return ({
     build: `${a === 0 ? "Lass die Zielinsel leer" : "Hole " + objectLumis(a) + " von der Quellinsel"} und bestätige deine Menge.`,
@@ -165,7 +168,7 @@ export function prompt(task) {
     "round-trip": task.family === "missing-inverse" ? `Ergänze von ${b} auf ${lumis(a)}.` : `Hole ${b} zu ${lumis(a)}.`,
     discover: d.splits.length ? `${d.splits[0]} + ${a - d.splits[0]} = ${a}. Finde eine andere Aufteilung.` : "Finde eine Aufteilung der Lumis.",
     join: "Bringe die beiden Gemeinschaften auf der mittleren Insel zusammen.",
-    add: `Auf der Insel ${waits(a)} ${lumis(a)}. Hole ${b === 1 ? "einen Lumi" : lumis(b)} von der Quellinsel dazu.`,
+    add: `Auf der Insel ${waits(a)} ${lumis(a)}. Hole ${objectLumis(b)} von der Quellinsel dazu.`,
     "five-add": `Hole ${objectLumis(b)} von der Quellinsel. Fülle zuerst die Fünferreihe.`,
     missing: `Ergänze die Gemeinschaft auf ${lumis(a)}.`,
     inverse: d.inverseReturning ? `Schicke ${objectLumis(a - b)} zurück zur Quellinsel.` : `Ergänze die Gemeinschaft auf ${lumis(a)}.`
