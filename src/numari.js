@@ -186,7 +186,7 @@ function position(node, [x, y], width, height = width, foot = [0, 0]) {
   style.zIndex = Math.max(1, Math.round(y));
 }
 
-function calibratedIsland(zone, floor, entry, covered) {
+function calibratedIsland(zone, floor, entry, conceal, revealed) {
   const { layout } = entry;
   floor.style.setProperty("--asset-image", `url("${entry.file}")`);
   const xs = layout.groundPolygon.map(point => point[0]);
@@ -199,23 +199,24 @@ function calibratedIsland(zone, floor, entry, covered) {
   position(floor, local([0, 0]), ...layout.worldSize);
   floor.style.zIndex = 0;
   if (entry.animations) void playVisualClip(floor, entry.animations.idle);
-  const props = covered ? [{ assetId: "bush-02", anchorWorld: concealment.bushAnchor }] : layout.vegetationAnchors;
+  const props = conceal ? (revealed ? [] : [{ assetId: "bush-02", anchorWorld: concealment.bushAnchor }]) :
+    layout.vegetationAnchors;
   for (const { assetId, anchorWorld } of props) {
-    const plant = make("span", { class: covered ? "concealment-bush" : "anchored-plant", "aria-hidden": "true" });
+    const plant = make("span", { class: conceal ? "concealment-bush" : "anchored-plant", "aria-hidden": "true" });
     const asset = applyAsset(plant, "world.k1.plant." + assetId);
-    const scale = covered ? 1 : asset.scale;
+    const scale = conceal ? 1 : asset.scale;
     const scaled = values => values.map(value => value * scale);
     // The source anchor is kept in pixels in the handoff manifest.
     plant.style.transformOrigin = "";
     position(plant, local(anchorWorld), ...scaled(asset.size), scaled(asset.foot));
-    if (covered) {
+    if (conceal) {
       plant.style.zIndex = "300";
       plant.setAttribute("role", "img");
       plant.setAttribute("aria-label", "Verdeckte Teilmenge");
       plant.removeAttribute("aria-hidden");
     }
     zone.append(plant);
-    if (!covered) void playVisualClip(plant, asset.animations?.idle);
+    if (!conceal) void playVisualClip(plant, asset.animations?.idle);
   }
   return local;
 }
@@ -226,8 +227,10 @@ export function renderBoard(board, task, controls, selected) {
   const plan = scenePlan(task);
   const { visible, islandId } = plan;
   const scene = make("div", { class: "game-scene", "data-layout": task.layout === "travel" && d.phase === "move" ? "scatter" : task.layout });
-  addScenery(scene, sceneDecor[0], "distant-island distant-a");
-  addScenery(scene, sceneDecor[1], "distant-island distant-b");
+  if (!plan.covered) {
+    addScenery(scene, sceneDecor[0], "distant-island distant-a");
+    addScenery(scene, sceneDecor[1], "distant-island distant-b");
+  }
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
   field.classList.toggle("source-prototype", Boolean(plan.sourcePrototype));
   if (k1Visual) {
@@ -245,7 +248,7 @@ export function renderBoard(board, task, controls, selected) {
 
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
-    const local = k1Visual ? calibratedIsland(zone, floor, island, plan.covered && !task.result) : null;
+    const local = k1Visual ? calibratedIsland(zone, floor, island, plan.covered, Boolean(task.result)) : null;
     if (plan.sourcePrototype && group === "wagon") {
       const pond = applyAsset(floor, "world.island.02");
       void playVisualClip(floor, pond.animations.idle);
@@ -257,7 +260,7 @@ export function renderBoard(board, task, controls, selected) {
     } else if (!k1Visual && !(plan.sourcePrototype && group === "wagon")) {
       addScenery(zone, group === "right" ? sceneDecor[4] : sceneDecor[3], "edge-plant");
     }
-    if (group === "left" || group === "forward") {
+    if (!plan.covered && (group === "left" || group === "forward")) {
       addScenery(zone, sceneDecor[2], "butterfly-layer");
     }
     if (group === "left" && plan.portal) zone.append(portal(task, onConfirm));

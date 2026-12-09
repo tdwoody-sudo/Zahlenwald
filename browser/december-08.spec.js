@@ -63,6 +63,7 @@ for (const [a, b] of [[0, 0], [5, 0], [5, 5], [10, 4]]) {
     const bush = page.getByRole("img", {name:"Verdeckte Teilmenge"});
     await expect(bush).toBeVisible();
     await expect(page.locator(".calibrated-island")).toHaveCount(1);
+    await expect(page.locator(".anchored-plant, .distant-island, .butterfly-layer")).toHaveCount(0);
     await expect(page.locator(".numari:not([hidden])")).toHaveCount(b);
     await expect(page.locator(".numari[hidden]:disabled")).toHaveCount(a - b);
     await expect(bush).toHaveCSS("z-index", "300");
