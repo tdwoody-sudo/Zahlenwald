@@ -1,3 +1,4 @@
+import visual from "../assets/manifests/k1-visual.json" with { type: "json" };
 import candidate from "../assets/manifests/island-pixellab.json" with { type: "json" };
 import development from "../assets/manifests/island-dev.json" with { type: "json" };
 import production from "../assets/manifests/island-production.json" with { type: "json" };
@@ -17,6 +18,11 @@ export function createLibrary(manifest, developmentMode) {
 
 const options = new URLSearchParams(globalThis.location?.search);
 export const releaseMode = options.get("release") === "1";
+export const k1Visual = !releaseMode && options.get("grafik") === "09";
+export const concealment = visual.concealment;
+export const portalId = k1Visual
+  ? options.get("portal") === "v4" ? "world.k1.portal-v4" : "world.k1.portal"
+  : "world.portal";
 export const pixelLab = !releaseMode;
 if (production.version !== development.version || production.worldUnit !== development.worldUnit) {
   throw Error("Inkompatibles Produktionsmanifest");
@@ -39,10 +45,10 @@ const portal = {
 
 export const assets = createLibrary({
   ...development,
-  assets: { ...development.assets, ...candidate.assets, [organicId]: organic, "world.portal": portal, ...production.assets }
+  assets: { ...development.assets, ...candidate.assets, [organicId]: organic, "world.portal": portal, ...production.assets, ...(k1Visual ? visual.assets : {}) }
 }, !releaseMode);
 export const islandIds = ["world.island.small", "world.island.medium", "world.island.large"];
-export const chapterAssets = ["world.sky", organicId, "character.lumi.gold", "character.lumi.blue", "world.portal"];
+export const chapterAssets = ["world.sky", organicId, "character.lumi.gold", "character.lumi.blue", portalId];
 
 export function islandForCapacity(count) {
   return assets.get(organicId)?.capacity >= count ? organicId : null;

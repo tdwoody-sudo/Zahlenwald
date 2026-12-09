@@ -22,6 +22,8 @@ async function solve(page, task) {
   }
 }
 
+const k1Visual = process.env.K1_VISUAL === "1";
+
 test("all families, story scenes, unlocks and chapter finale", async ({ page, isMobile }, info) => {
   test.setTimeout(360_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -30,7 +32,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("response", response => { if (response.status() >= 400) errors.push(response.url()); });
-  await page.goto("/");
+  await page.goto(k1Visual ? "/?grafik=09" : "/");
   await page.locator(".character").filter({ hasText: name }).getByRole("button", { name: "Beginnen" }).click();
   await expect(page.locator(".comic img")).toBeVisible();
   await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("intro.png") });
@@ -38,14 +40,25 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   const families = new Set();
   const cases = new Map();
   const starts = new Set();
+  const storyImages = new Set();
   for (let step = 0; step < 240; step++) {
     await expect(page.locator("#board")).not.toHaveAttribute("inert", "");
     await expect(page.locator(".comic, .game-scene:not(.scene-underlay), .chapter-end")).toBeVisible();
     if (await page.locator(".chapter-end").count()) break;
     if (await page.locator(".comic").count()) {
-      if (!(await page.locator(".comic img").count())) {
+      const image = page.locator(".comic img");
+      if (!(await image.count())) {
         await expect(page.locator(".companion-dialogue")).toBeVisible();
         await expect(page.locator(".story-spread")).toHaveCount(0);
+      } else if (k1Visual) {
+        const source = await image.getAttribute("src");
+        const id = source.match(/\/(C-N01|C-S0[1-4])\.webp$/)?.[1];
+        if (id && !storyImages.has(id)) {
+          expect(source).toBe(`assets/pixellab/k1/${id}.webp`);
+          await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth === 1600)).toBe(true);
+          storyImages.add(id);
+          await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath(id + ".png") });
+        }
       }
       await press(page, "Weiter");
       continue;
@@ -67,7 +80,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
         return {
           asset: getComputedStyle(surface).backgroundImage,
           size: [surface.offsetWidth, surface.offsetHeight],
-          tokens: [...zone.querySelectorAll(".sprite")].map(sprite => ({
+          tokens: [...zone.querySelectorAll(".numari:not([hidden]) .sprite")].map(sprite => ({
             asset: getComputedStyle(sprite).backgroundImage,
             size: [sprite.offsetWidth,sprite.offsetHeight]
           }))
@@ -75,7 +88,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
       }));
       expect(evidence.length).toBeGreaterThan(0);
       for (const zone of evidence) {
-        expect(zone.asset).toMatch(/organic-ground\.png|dec8\/island03\.png/);
+        expect(zone.asset).toMatch(k1Visual ? /k1\/island-[123]/ : /organic-ground\.png|dec8\/island03\.png/);
         expect(zone.size.every(value => value > 0)).toBe(true);
         for (const token of zone.tokens) {
           expect(token.asset).toMatch(/pixellab.*lumi.*\.png/);
@@ -90,6 +103,7 @@ test("all families, story scenes, unlocks and chapter finale", async ({ page, is
   await expect(page.getByText("Kapitel I abgeschlossen")).toBeVisible();
   await page.screenshot({ scale: "css", timeout: 20000, path: info.outputPath("abschluss.png") });
   expect(families.size).toBe(30);
+  if (k1Visual) expect(storyImages.size).toBe(5);
   await writeFile(info.outputPath("familieninteraktionen.json"), JSON.stringify(Object.fromEntries(cases), null, 2));
   const { profiles } = await read(page);
   expect(profiles[id].learning.world.completed).toHaveLength(9);

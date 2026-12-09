@@ -50,11 +50,18 @@ export function playVisualClip(sprite, clip) {
   return animation.finished.then(() => true, () => false);
 }
 
-export async function moveLumi(node, dx, dy) {
+export async function moveLumi(node, dx, dy, waypoints = []) {
   if (Math.hypot(dx, dy) >= 2 && !reduced()) {
     animateLumi(node, "fly");
-    await animate(node, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }],
-      { duration: 240, easing: "ease-out" });
+    const points = [[dx, dy], ...waypoints];
+    if (!waypoints.length) points.push([0, 0]);
+    const length = points.reduce((total, point, i) => i ? total + Math.hypot(point[0] - points[i-1][0], point[1] - points[i-1][1]) : 0, 0);
+    let elapsed = 0;
+    const frames = points.map(([x, y], i) => {
+      if (i) elapsed += Math.hypot(x - points[i-1][0], y - points[i-1][1]);
+      return { transform: `translate(${x}px,${y}px)`, offset: elapsed / length };
+    });
+    await animate(node, frames, { duration: waypoints.length ? 360 : 240, easing: "ease-out" });
   }
   if (node.isConnected) animateLumi(node, "drop");
 }
@@ -65,7 +72,11 @@ export async function playDeparture(board) {
   const frame = gate.querySelector(".portal-frame");
   const travelers = [...board.querySelectorAll("[data-traveler]")];
   const gateBox = gate.getBoundingClientRect();
-  const definition = assets.get("world.portal");
+  const definition = assets.get(gate.dataset.asset);
+  const calibrated = !definition.frame;
+  const halo = (from, to) => calibrated
+    ? animate(frame, [{ opacity: from }, { opacity: to }], { duration: definition.animations.opening.atlas.frames * definition.animations.opening.atlas.duration, fill: "both" })
+    : Promise.resolve();
   function phase(state, frames, duration) {
     gate.dataset.state = state;
     const clip = definition.animations?.[state];
@@ -81,9 +92,10 @@ export async function playDeparture(board) {
   }
   await Promise.all([
     phase("opening", [{ opacity: 0 }, { opacity: 1 }], 600),
-    playAtlas(frame, definition.frame)
+    calibrated ? halo(0, 1) : playAtlas(frame, definition.frame)
   ]);
   gate.getAnimations({ subtree: true }).filter(animation => animation.playState === "finished").forEach(animation => animation.cancel());
+  if (calibrated) frame.style.opacity = "1";
   gate.dataset.state = "active";
   const active = definition.animations?.active;
   let loop;
@@ -114,7 +126,7 @@ export async function playDeparture(board) {
     ], { duration: 570, delay: i * 95, fill: "forwards", easing: "ease-in-out" });
     piece.classList.remove("flying");
     piece.classList.add("glowing");
-    animateLumi(piece, "glow");
+    if (!calibrated) animateLumi(piece, "glow");
     await animate(piece, [
       { filter: "brightness(1.3)", opacity: 1 },
       { filter: "brightness(2.5)", opacity: 0 }
@@ -124,7 +136,7 @@ export async function playDeparture(board) {
   particles.forEach(mote => mote.remove());
   await Promise.all([
     phase("closing", [{ opacity: 1 }, { opacity: 0 }], 420),
-    playAtlas(frame, { ...definition.frame, reverse: true })
+    calibrated ? halo(1, 0) : playAtlas(frame, { ...definition.frame, reverse: true })
   ]);
   effect.style.opacity = "";
   effect.style.backgroundImage = "";

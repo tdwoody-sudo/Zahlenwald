@@ -1,11 +1,12 @@
 import { playtestProfile, playtestScenes, sourceIslandPrototype } from "./playtest-scenes.js";
-import { assets, chapterAssets, pixelLab, releaseMode } from "./assets.js";
+import { assets, chapterAssets, k1Visual, pixelLab, releaseMode } from "./assets.js";
 import { numberBook, storyBook } from "./books.js";
 import { characters, load, save, reset } from "./store.js";
 import { chapterMissions, expected } from "./families.js";
 import { AttemptEvaluator, LearnerProfile, MissionSelector, TaskFamilyRegistry } from "./reference/learning-engine.js";
 import { action, canConfirm, confirmAction, count, initial, prompt, keptAfterTravel, travelCount, moveGoal, movementZones, spokenTask } from "./board-state.js";
 import { button, installDrag, moveToken, prepareBoard, renderBoard } from "./numari.js";
+import { landingPath } from "./island-path.js";
 import { moveLumi, playDeparture } from "./animation.js";
 import { playGameSound, storyLibrary } from "./story-scenes.js";
 import { narrateComic } from "./reference/comic-audio.js";
@@ -21,6 +22,15 @@ if (pixelLab) {
   for (const key of ["frame","panel","button","confirm","next","star","settings","magic","progress"]) {
     const ui = assets.get("ui.pixel." + key);
     document.documentElement.style.setProperty("--pixel-" + key, `url("${ui.file}")`);
+  }
+}
+if (k1Visual) {
+  const root = document.documentElement;
+  root.dataset.visual = "k1";
+  for (const key of ["square", "wide", "small", "dialog"]) {
+    const frame = assets.get("ui.k1." + key);
+    root.style.setProperty("--k1-" + key, `url("${frame.file}") ${frame.slice.join(" ")} fill round`);
+    root.style.setProperty("--k1-" + key + "-width", frame.slice.map(px => px + "px").join(" "));
   }
 }
 const board = $("board");
@@ -250,9 +260,9 @@ function render(animateMovement = false, release = null) {
   const current = task();
   $("help").hidden = Boolean(current.result);
   const before = new Map(animateMovement ? [...board.querySelectorAll("[data-token]")].map(node =>
-    [node.dataset.token, node.getBoundingClientRect()]
+    [node.dataset.token, { rect: node.getBoundingClientRect(), zone: node.closest(".zone").dataset.zone }]
   ) : []);
-  if (release) before.set(release.id, release.rect);
+  if (release && before.has(release.id)) before.get(release.id).rect = release.rect;
   const focus = document.activeElement?.dataset.token;
   $("task").textContent = current.result === "demonstrated" ? "Schau dir die Lösung an. " + solution(current) + " Danach probierst du eine ähnliche Aufgabe." :
     current.result === "correct" ? solution(current) : feedback || prompt(current);
@@ -267,8 +277,21 @@ function render(animateMovement = false, release = null) {
       const start = before.get(node.dataset.token);
       if (!start) continue;
       const end = node.getBoundingClientRect();
-      const dx = start.x - end.x, dy = start.y - end.y;
-      if (Math.hypot(dx, dy) >= 2 || current.draft.dropped === node.dataset.token) void moveLumi(node, dx, dy);
+      const dx = start.rect.x - end.x, dy = start.rect.y - end.y;
+      const zone = node.closest(".zone");
+      const points = [];
+      if (k1Visual && start.zone !== zone.dataset.zone && node.dataset.anchor && !node.hidden &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const island = assets.get(zone.dataset.asset);
+        const point = element => element.dataset.anchor.split(",").map(Number);
+        const occupied = [...zone.querySelectorAll("[data-anchor]:not([hidden])")].filter(other => other !== node).map(point);
+        const target = point(node);
+        const scale = end.width / 19;
+        for (const [x, y] of landingPath(island.navigation, island.layout.landingReserve, target, occupied, island.layout.worldSize[0])) {
+          points.push([(x - target[0]) * scale, (y - target[1]) * scale]);
+        }
+      }
+      if (Math.hypot(dx, dy) >= 2 || current.draft.dropped === node.dataset.token) void moveLumi(node, dx, dy, points);
     }
   }
   if (focus) board.querySelector(`[data-token="${focus}"]`)?.focus({ preventScroll: true });

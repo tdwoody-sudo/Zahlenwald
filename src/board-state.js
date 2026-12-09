@@ -177,7 +177,7 @@ export function prompt(task) {
     "split-choice": `Wo stehen nach der Umordnung ${lumis(a)}? Zusammen sind es immer noch ${a + b}.`,
     part: task.family === "inverse-groups" && task.params[2] === 2 ?
       `Zuerst ${a === 1 ? "war es" : "waren es"} ${lumis(a)}. ${lumis(b)} ${are(b)} geblieben. Wie viele sind abgereist und jetzt verdeckt?` :
-      `Insgesamt ${are(a)} es ${lumis(a)}. Du siehst ${b}. Wie viele sind verborgen?`,
+      `Insgesamt ${are(a)} es ${lumis(a)}. Du siehst ${objectLumis(b)}. Wie viele sind verborgen?`,
     whole: `${lumis(a-b)} ${are(a-b)} abgereist. ${lumis(b)} ${are(b)} geblieben. Wie viele waren zuerst da?`,
     redistribute: "Wie viele Lumis sind es jetzt zusammen?",
     add: "Wie viele Lumis sind es jetzt zusammen?",

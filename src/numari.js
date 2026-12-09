@@ -1,5 +1,5 @@
 import { animateLumi, atlasFrame, moveLumi, playVisualClip } from "./animation.js";
-import { applyAsset, assets, islandForCapacity, loadSceneAssets } from "./assets.js";
+import { applyAsset, assets, concealment, islandForCapacity, k1Visual, loadSceneAssets, portalId } from "./assets.js";
 import { action, canConfirm, equationChoices, movementZones, travelCount } from "./board-state.js";
 import { expected } from "./families.js";
 
@@ -87,9 +87,9 @@ function portal(task, onConfirm) {
   const gate = button("", onConfirm, "Lichttor");
   gate.className = "portal";
   gate.dataset.state = canConfirm(task) && travelCount(task) > 0 ? "ready" : "idle";
-  const portal = applyAsset(gate, "world.portal");
+  const portal = applyAsset(gate, portalId);
   const frame = make("span", { class: "portal-frame", "aria-hidden": "true" });
-  atlasFrame(frame, portal.frame.columns, portal.frame.rows, 0);
+  if (portal.frame) atlasFrame(frame, portal.frame.columns, portal.frame.rows, 0);
   gate.append(frame, make("span", { class: "portal-effect", "aria-hidden": "true" }));
   gate.disabled = task.draft.phase !== "travel" || Boolean(task.result);
   return gate;
@@ -139,6 +139,17 @@ function connections(board, pairs) {
 }
 
 function scenePlan(task) {
+  if (k1Visual) {
+    const covered = task.kind === "part";
+    const names = groups(task);
+    const visible = covered
+      ? [{ group: "left", tokens: task.draft.tokens }]
+      : names.map(group => ({ group, tokens: zoneTokens(group, task) }));
+    for (const item of visible) {
+      item.id = "world.k1." + (item.group === "wagon" ? 2 : ["goal", "reference", "right", "reverse"].includes(item.group) ? 3 : 1);
+    }
+    return { visible, covered, portal: task.layout === "travel" && task.draft.phase !== "move" };
+  }
   const visible = groups(task).map(group => ({ group, tokens: zoneTokens(group, task) }));
   const counts = visible.map(({ tokens }) => tokens.length);
   const islandId = islandForCapacity(Math.max(...counts));
@@ -150,13 +161,63 @@ function scenePlan(task) {
 
 export async function prepareBoard(task) {
   const plan = scenePlan(task);
-  const ids = [plan.islandId, "character.lumi.gold", "character.lumi.blue", "effects.success.twinkle", "effects.selection.spiral", ...sceneDecor];
+  const ids = ["character.lumi.gold", "character.lumi.blue", "effects.success.twinkle", "effects.selection.spiral", ...sceneDecor];
+  if (k1Visual) {
+    for (const { id } of plan.visible) {
+      ids.push(id);
+      if (!plan.covered) ids.push(...assets.get(id).layout.vegetationAnchors.map(item => "world.k1.plant." + item.assetId));
+    }
+    if (plan.covered) ids.push("world.k1.plant.bush-02");
+  } else ids.push(plan.islandId);
   if (plan.sourcePrototype) ids.push("world.island.02");
-  if (plan.visible.length === 3) ids.push("world.island.03");
-  if (task.kind === "part") ids.push("world.vegetation.bushes.bush-01");
-  if (task.layout === "travel") ids.push("world.portal");
+  if (!k1Visual && plan.visible.length === 3) ids.push("world.island.03");
+  if (!k1Visual && task.kind === "part") ids.push("world.vegetation.bushes.bush-01");
+  if (task.layout === "travel") ids.push(portalId);
   if (task.layout === "pair" || task.kind === "join") ids.push("effects.pairing.thread", "effects.pairing.ribbon");
   await loadSceneAssets(ids);
+}
+
+function position(node, [x, y], width, height = width, foot = [0, 0]) {
+  const style = node.style;
+  style.left = `calc(var(--world-unit) * ${x - foot[0]})`;
+  style.top = `calc(var(--world-unit) * ${y - foot[1]})`;
+  style.width = `calc(var(--world-unit) * ${width})`;
+  style.height = `calc(var(--world-unit) * ${height})`;
+  style.zIndex = Math.max(1, Math.round(y));
+}
+
+function calibratedIsland(zone, floor, entry, covered) {
+  const { layout } = entry;
+  floor.style.setProperty("--asset-image", `url("${entry.file}")`);
+  const xs = layout.groundPolygon.map(point => point[0]);
+  const ys = layout.groundPolygon.map(point => point[1]);
+  const originX = (Math.min(...xs) + Math.max(...xs)) / 2 - layout.worldSize[0] / 2;
+  const originY = (Math.min(...ys) + Math.max(...ys)) / 2 - 85;
+  const local = ([x, y]) => [x - originX, y - originY];
+  zone.classList.add("calibrated-island");
+  zone.style.setProperty("--island-units", layout.worldSize[0]);
+  position(floor, local([0, 0]), ...layout.worldSize);
+  floor.style.zIndex = 0;
+  if (entry.animations) void playVisualClip(floor, entry.animations.idle);
+  const props = covered ? [{ assetId: "bush-02", anchorWorld: concealment.bushAnchor }] : layout.vegetationAnchors;
+  for (const { assetId, anchorWorld } of props) {
+    const plant = make("span", { class: covered ? "concealment-bush" : "anchored-plant", "aria-hidden": "true" });
+    const asset = applyAsset(plant, "world.k1.plant." + assetId);
+    const scale = covered ? 1 : asset.scale;
+    const scaled = values => values.map(value => value * scale);
+    // The source anchor is kept in pixels in the handoff manifest.
+    plant.style.transformOrigin = "";
+    position(plant, local(anchorWorld), ...scaled(asset.size), scaled(asset.foot));
+    if (covered) {
+      plant.style.zIndex = "300";
+      plant.setAttribute("role", "img");
+      plant.setAttribute("aria-label", "Verdeckte Teilmenge");
+      plant.removeAttribute("aria-hidden");
+    }
+    zone.append(plant);
+    if (!covered) void playVisualClip(plant, asset.animations?.idle);
+  }
+  return local;
 }
 
 export function renderBoard(board, task, controls, selected) {
@@ -168,26 +229,32 @@ export function renderBoard(board, task, controls, selected) {
   addScenery(scene, sceneDecor[0], "distant-island distant-a");
   addScenery(scene, sceneDecor[1], "distant-island distant-b");
   const field = make("div", { class: "groups island-world", "data-count": visible.length });
-  field.classList.toggle("source-prototype", plan.sourcePrototype);
+  field.classList.toggle("source-prototype", Boolean(plan.sourcePrototype));
+  if (k1Visual) {
+    const widths = visible.map(({ id }) => assets.get(id).layout.worldSize[0]);
+    field.style.setProperty("--island-row-units", widths.reduce((a, b) => a + b, 0));
+    field.style.setProperty("--widest-island-units", Math.max(...widths));
+  }
   const countHelp = !task.result && task.family === "count-field" && task.help >= 2;
   const actionable = !task.result && (["move", "travel", "pair"].includes(d.phase) || countHelp);
   const choosing = !task.result && ["compare", "select", "split-choice"].includes(task.kind) && d.phase === "answer" && task.mechanic !== "pair-number";
-  for (const { group, tokens } of visible) {
+  for (const { group, tokens, id } of visible) {
     const zone = make("section", { class: "zone", "data-zone": group, "aria-label": zones[group] });
-    const island = applyAsset(zone, islandId);
+    const island = applyAsset(zone, id ?? islandId);
     zone.dataset.capacity = island.capacity;
 
     const floor = make("span", { class: "island-surface", "aria-hidden": "true" });
     zone.append(floor);
+    const local = k1Visual ? calibratedIsland(zone, floor, island, plan.covered && !task.result) : null;
     if (plan.sourcePrototype && group === "wagon") {
       const pond = applyAsset(floor, "world.island.02");
       void playVisualClip(floor, pond.animations.idle);
     }
-    if (visible.length === 3 && group === (visible.some(item => item.group === "goal") ? "goal" : "reference")) {
+    if (!k1Visual && visible.length === 3 && group === (visible.some(item => item.group === "goal") ? "goal" : "reference")) {
       zone.classList.add("island-with-trees");
       const trees = applyAsset(floor, "world.island.03");
       void playVisualClip(floor, trees.animations.idle);
-    } else if (!(plan.sourcePrototype && group === "wagon")) {
+    } else if (!k1Visual && !(plan.sourcePrototype && group === "wagon")) {
       addScenery(zone, group === "right" ? sceneDecor[4] : sceneDecor[3], "edge-plant");
     }
     if (group === "left" || group === "forward") {
@@ -197,7 +264,14 @@ export function renderBoard(board, task, controls, selected) {
     const five = group === "reference" || (group === "left" && task.layout === "five") ||
       (task.help >= 2 && group === "left" && task.kind === "five-add");
     if (five && task.help >= 2 && !task.result) zone.classList.add("hint-five");
-    if (five) {
+    if (five && k1Visual) {
+      for (const anchor of island.layout.tenFields[0]) {
+        const cell = make("span", { class: "anchored-cell", "aria-hidden": "true" });
+        position(cell, local(anchor), 16, 14, [8, 10]);
+        cell.style.zIndex = "1";
+        zone.append(cell);
+      }
+    } else if (five) {
       const tiles = make("span", { class: "five-grid", "aria-hidden": "true" });
       for (let i = 0; i < 10; i++) tiles.append(make("span"));
       zone.append(tiles);
@@ -208,7 +282,7 @@ export function renderBoard(board, task, controls, selected) {
       hit.className = "zone-target";
       zone.append(hit);
     }
-    if (group === "right" && task.kind === "part" && !task.result) {
+    if (!k1Visual && group === "right" && task.kind === "part" && !task.result) {
       const cover = make("span", { class: "hidden-part", role: "img", "aria-label": "Verdeckte Teilmenge" });
       applyAsset(cover, "world.vegetation.bushes.bush-01");
 
@@ -224,6 +298,8 @@ export function renderBoard(board, task, controls, selected) {
     if (group === "wagon") zone.classList.add("source-island");
     if (task.layout === "swap") herd.classList.add("swap-row");
     if (d.rearranged) tokens.reverse();
+    const points = island.layout?.tenFields.flat();
+    const concealedIndex = { left: 0, right: 0 };
     for (const [i, token] of tokens.entries()) {
       const animal = piece(token, task, d.pairs.some(pair => pair.includes(token.id)), selected === token.id, actionable);
       animal.style.setProperty("--i", i);
@@ -231,9 +307,22 @@ export function renderBoard(board, task, controls, selected) {
       if (countHelp && d.marked?.includes(token.id)) animal.classList.add("counted");
       if (actionable && task.help >= 3 && d.hintToken === token.id) animal.classList.add("hinted");
       animal.onclick = () => actionable ? onToken(token.id) : choosing && group !== "reference" && onZone(group);
-      herd.append(animal);
+      if (local) {
+        const hidden = plan.covered && token.group === "right";
+        const anchors = hidden ? concealment.hiddenAnchors : concealment.visibleAnchors;
+        const index = d.rearranged && !five ? (i + 5) % points.length : i;
+        const anchor = plan.covered ? anchors[concealedIndex[token.group]++] : points[index];
+        animal.dataset.anchor = anchor.join(",");
+        position(animal, local(anchor), 19, 19, [9.5, 15]);
+        animal.classList.add("anchored-lumi");
+        if (hidden && !task.result) {
+          animal.hidden = true;
+          animal.disabled = true;
+        }
+        zone.append(animal);
+      } else herd.append(animal);
     }
-    zone.append(herd);
+    if (!local) zone.append(herd);
     field.append(zone);
     if (group === "left" && choosing && task.kind === "compare" && task.mechanic === "compare") {
       const equal = button("=", () => onAnswer(0), "Gleich viele");
