@@ -19,3 +19,11 @@ K1_VISUAL=1 npm run test:browser -- browser/chapter.spec.js browser/december-08.
 ```
 
 Der Kapiteltest legt je Browserprofil Start-, Erfolgs- und Storyscreenshots und eine JSON-Datei mit den erreichten Runtime-IDs ab. Die Entwicklungsroute ist ein Teststand. Die visuelle Freigabe und die pädagogische Erprobung stehen aus.
+
+## Technische Prüfergebnisse
+
+- 53 automatisierte Tests bestanden. Darin geprüft sind alle 66 Zahlenpaare für I03.2 und 360 Verbindungen zwischen Lande- und Standpunkten auf freien Inseln.
+- Kapitel I wurde in Chromium auf Desktop, Touch-Telefon und Tablet-Emulation mit allen 30 Aufgabenfamilien durchgespielt. Der Desktopdurchlauf nutzte Luna/Lottel, beide Touch-Durchläufe Amelia/Yoto. Die Tests prüften den Kapitelabschluss und die Wiederaufnahme je Profil.
+- Portal- und Drag-and-drop-Tests protokollieren die tatsächlich durchlaufenen Zustände. Die zeitweiligen Fehler früherer Durchläufe bei Screenshots und beim Erfassen kurzer Animationszustände wurden durch Browserbeobachtung der Zustandswechsel und explizite Screenshot-Zeitgrenzen behoben. Beide Portalvarianten wurden zusätzlich manuell per Browserautomation ausgelöst.
+- Die I03.2-Browserfälle prüfen null sichtbare und null verdeckte Lumis, vollständig sichtbare oder vollständig verdeckte Mengen sowie eine gemischte Menge mit falscher und richtiger Antwort. Die separate Geometrieprobe mit 5, 10 und 20 Lumis ergab auf dem emulierten Tablet jeweils 22,015625 CSS-Pixel Spritebreite und unterschiedliche Standanker für alle Figuren.
+- Bildschirmgrößen, Storyränder und Farben sind stichprobenartig anhand der tatsächlichen Screenshots geprüft. Die 20-Lumi-Probe prüft die Geometrie außerhalb des regulären Kapitelumfangs.

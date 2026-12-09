@@ -299,6 +299,7 @@ export function renderBoard(board, task, controls, selected) {
     if (task.layout === "swap") herd.classList.add("swap-row");
     if (d.rearranged) tokens.reverse();
     const points = island.layout?.tenFields.flat();
+    const scattered = herd.classList.contains("scatter");
     const concealedIndex = { left: 0, right: 0 };
     for (const [i, token] of tokens.entries()) {
       const animal = piece(token, task, d.pairs.some(pair => pair.includes(token.id)), selected === token.id, actionable);
@@ -310,11 +311,13 @@ export function renderBoard(board, task, controls, selected) {
       if (local) {
         const hidden = plan.covered && token.group === "right";
         const anchors = hidden ? concealment.hiddenAnchors : concealment.visibleAnchors;
-        const index = d.rearranged && !five ? (i + 5) % points.length : i;
+        // Spread scattered groups across the calibrated area without using unsafe ground.
+        const index = scattered ? (d.rearranged ? i * 9 + 9 : i * 7) % points.length : i;
         const anchor = plan.covered ? anchors[concealedIndex[token.group]++] : points[index];
         animal.dataset.anchor = anchor.join(",");
         position(animal, local(anchor), 19, 19, [9.5, 15]);
         animal.classList.add("anchored-lumi");
+        if (five && i < 5) animal.classList.add("first-five");
         if (hidden && !task.result) {
           animal.hidden = true;
           animal.disabled = true;

@@ -848,3 +848,4 @@ body { background-image: linear-gradient(#162d4545, #162d4578), var(--forest-ima
   text-shadow: 0 1px 2px #312013;
 }
 [data-visual="k1"] #forest .number-answer input { color: #382b19; background: #fff0c8; }
+[data-visual="k1"] .hint-five .first-five .sprite { filter: drop-shadow(0 0 5px #fff3a7); }
